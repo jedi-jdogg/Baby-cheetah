@@ -604,6 +604,7 @@ img.bear,img.cheetah,img.deer,img.baby{width:1em;height:1em;vertical-align:-.14e
   <button class="btn setrow" id="setImport">Load a saved game file</button>
   <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
   <p class="sethead">Grown-ups: tap a game to hide it (fewer choices on busy days)</p><div class="sethide" id="setHide"></div>
+  <button class="btn setrow" id="setTilt">Safari Drive: re-learn which way is left</button>
   <button class="btn setrow" id="setRate"></button>
   <button class="btn setrow" id="setCap"></button>
   <button class="btn setrow" id="setPay"></button>
@@ -2224,7 +2225,7 @@ const SAF_THEME={farm:{name:'Farm road',g:'#9BD37A',r:'#CFAE7E',side:['🌾','�
  mix:{name:'Big safari',g:'#C7D97A',r:'#C49A62',side:['🌴','🌳','🌻','🪨','🏝️'],v:'jeep'}};
 const SAF_KINDS=['mammal','bird','fish','reptile','amphibian','insect'];
 const SAF_RUN=8,GEM_STAR=100;
-const safLines=()=>['Tilt the iPad to steer!','Drive to','Who am I?','Try again!','New card!','You made it to camp!','Get ready! Steer into the right sign.','Find me on a safari drive!','You earned a star!','A hundred gems! You earned a star!',
+const safLines=()=>['Tilt the iPad to steer!','Lean the iPad to the left!','Great! Now hold it straight.','Drive to','Who am I?','Try again!','New card!','You made it to camp!','Get ready! Steer into the right sign.','Find me on a safari drive!','You earned a star!','A hundred gems! You earned a star!',
   ...natAll().filter(a=>a.eats).map(a=>'What does '+a.say+' eat?'),...natAll().filter(a=>SAF_KINDS.includes(a.grp)).map(a=>'What kind of animal is '+a.say+'?')];
 const cardsHave=()=>natAll().filter(a=>S.seen.includes(a.e+a.n)).length;
 /* add gems; every 100 gems in his lifetime total turns into a star */
@@ -2262,7 +2263,7 @@ function safQ(it,pool){const others=n=>sample(pool.filter(o=>o.e!==it.e),n);
   if(k==='eats'){const t='What does '+it.say+' eat?';return{it,text:t,parts:[t],show:it.e,gates:shuffle([['🌿','Plants','P'],['🍖','Meat','M'],['🍽️','Both','B']]).map(x=>({e:x[0],t:x[1],ok:x[2]===it.eats,name:x[1]}))}}
   const t='What kind of animal is '+it.say+'?',ks=shuffle([it.grp,...sample(SAF_KINDS.filter(x=>x!==it.grp),2)]);
   return{it,text:t,parts:[t],show:it.e,gates:ks.map(x=>{const lab=NAT_GROUPS[x];return{e:lab.split(' ')[0],t:lab.split(' ').slice(1).join(' '),ok:x===it.grp,name:lab.split(' ').slice(1).join(' ')}})}}
-let safTilt=false;
+let safTilt=false;const safCalMem={};
 const SAF={};/* live state, also read by the tests */
 function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari').hidden;
   const th=SAF_THEME[id],pool=id==='mix'?natAll().filter(a=>a.cat.kind==='animal'):natAll().filter(a=>a.cat.id===id);
@@ -2289,17 +2290,28 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
   cv.addEventListener('pointerup',()=>{sx=null});
   tl.onclick=()=>steer(-1);tr.onclick=()=>steer(1);
   const key=e=>{if(e.key==='ArrowLeft'){steer(-1);e.preventDefault()}if(e.key==='ArrowRight'){steer(1);e.preventDefault()}};document.addEventListener('keydown',key);
-  /* tilt is how he steers: "straight" is however he is holding the iPad when he taps Start; lean about 9 degrees left or right
-     to change lanes (and back under 5 degrees to come back to the middle, so it does not flicker between lanes) */
-  let lastT=null,base=0,gotTilt=false;
-  const orient=e=>{if(e.gamma==null)return;gotTilt=true;const ang=(screen.orientation&&screen.orientation.angle!=null)?screen.orientation.angle:(window.orientation||0);
-    lastT=ang===90?e.beta:(ang===-90||ang===270)?-e.beta:ang===180?-e.gamma:e.gamma;if(!safTilt||SAF.done)return;
-    const t=lastT-base,cur=SAF.lane;let n=cur;if(cur===1){if(t<-9)n=0;else if(t>9)n=2}else if(cur===0){if(t>9)n=2;else if(t>-5)n=1}else{if(t<-9)n=0;else if(t<5)n=1}setLane(n)};
+  /* tilt is how he steers. Devices disagree on which way is "left" (iPad vs Android, portrait vs landscape), so the game
+     learns it: the first time, he leans the device left, and the game remembers which sensor moved and which way, for that
+     way of holding it (SAF_CAL, kept on this device). "Straight" is however he holds it when he starts.
+     Lean about 9 degrees to change lanes; come back under 5 degrees to return to the middle (no flicker). */
+  let lastB=null,lastG=null,base=0,cal=null,gotTilt=false;
+  const angNow=()=>(screen.orientation&&screen.orientation.angle!=null)?screen.orientation.angle:(window.orientation||0);
+  const val=()=>cal?(cal.axis==='b'?lastB:lastG)*cal.sgn:0;
+  const orient=e=>{if(e.gamma==null)return;gotTilt=true;lastB=e.beta;lastG=e.gamma;if(!safTilt||!cal||SAF.done)return;
+    const t=val()-base,cur=SAF.lane;let n=cur;if(cur===1){if(t<-9)n=0;else if(t>9)n=2}else if(cur===0){if(t>9)n=2;else if(t>-5)n=1}else{if(t<-9)n=0;else if(t<5)n=1}setLane(n)};
   addEventListener('deviceorientation',orient);
   const useArrows=why=>{safTilt=false;ctl.hidden=false;if(why)toast(why)};
-  /* the first tap: ask for motion (iPads need a tap for this), then start driving */
-  const startDrive=async()=>{try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){useArrows('Tilt is turned off, so use the arrows.');return true}}}catch(e){}
-    await wait(500);if(!gotTilt||lastT==null){useArrows();return true}base=lastT;safTilt=true;ctl.hidden=true;return true};
+  /* the first tap: ask for motion (iPads need a tap for this), learn which way is left if needed, then start */
+  const startDrive=async(card)=>{try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){useArrows('Tilt is turned off, so use the arrows.');return}}}catch(e){}
+    await wait(500);if(!gotTilt||lastG==null){useArrows();return}
+    let saved={};try{saved=JSON.parse(localStorage.getItem(KEY+'-tilt')||'{}')}catch(e){}const key=String(angNow());cal=saved[key]||safCalMem[key]||null;
+    if(!cal){card.innerHTML='';card.append(el('div','ce','⬅️📱'),el('b','','Lean it to the LEFT!'),el('p','','Tilt the iPad toward the arrow, like turning a steering wheel.'));say('Lean the iPad to the left!');
+      const b0=lastB,g0=lastG,t0=Date.now();
+      while(alive()&&Date.now()-t0<20000){await wait(60);const db=lastB-b0,dg=lastG-g0;if(Math.max(Math.abs(db),Math.abs(dg))>12){const ax=Math.abs(db)>Math.abs(dg)?'b':'g',d=ax==='b'?db:dg;cal={axis:ax,sgn:d<0?1:-1};break}}
+      if(!cal){useArrows('Use the arrows to steer.');return}
+      saved[key]=cal;safCalMem[key]=cal;try{localStorage.setItem(KEY+'-tilt',JSON.stringify(saved))}catch(e){}sfx.good();
+      card.innerHTML='';card.append(el('div','ce','👍📱'),el('b','','Great! Now hold it straight.'));await say('Great! Now hold it straight.');await wait(1200)}
+    base=val();safTilt=true;ctl.hidden=true};
   const ro=()=>size();addEventListener('resize',ro);
   let raf=0;addCleanup(()=>{cancelAnimationFrame(raf);document.removeEventListener('keydown',key);removeEventListener('deviceorientation',orient);removeEventListener('resize',ro);O.hidden=true;O.innerHTML='';try{freeCanvas(cv)}catch(e){}});
   bk.onclick=()=>{sfx.tap();openSafari()};
@@ -2379,7 +2391,7 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
   banT.textContent='Get ready! Steer into the right sign.';banE.hidden=true;
   pop.innerHTML='';pop.className='safpop';const sc=el('div','safcard');sc.append(el('div','ce','📱🚙'),el('b','','Tilt to steer!'),el('p','','Hold the iPad in front of you. Lean it left or right to drive into the right sign.'));
   const sb=el('button','btn go townnext','Start driving 🚙');sc.append(sb);pop.append(sc);pop.hidden=false;say('Tilt the iPad to steer!');
-  sb.onclick=async()=>{sfx.tap();sb.disabled=true;await startDrive();if(!alive())return;pop.hidden=true;await say('Get ready! Steer into the right sign.');if(!alive())return;SAF.paused=false;setTimeout(ask,600)}}
+  sb.onclick=async()=>{sfx.tap();sb.disabled=true;await startDrive(sc);if(!alive())return;pop.hidden=true;await say('Get ready! Steer into the right sign.');if(!alive())return;SAF.paused=false;setTimeout(ask,600)}}
 
 $('#goNat').onclick=()=>{sfx.tap();openSafari()};
 $('#goSoc').onclick=()=>{sfx.tap();openTown()};
@@ -2390,6 +2402,7 @@ function drawSettings(){$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off
   {const y=$('#setSync');y.hidden=!SYNC_URL;y.textContent=familyCode?'Saving to the family server: on':'Save on every device: off'}
   drawHide();$('#setRate').textContent='Trade rate: '+S.rate+(S.rate===1?' star':' stars')+' = $1';$('#setCap').textContent=S.replayCap?'Replay stars: up to '+S.replayCap+' a day':'Replay stars: off';
   const o=S.cash-S.paidOut,p=$('#setPay');delete p.dataset.arm;p.textContent=o>0?'Owed: '+usd(o)+' · tap when paid':'Nothing owed right now'}
+$('#setTilt').onclick=()=>{try{localStorage.removeItem(KEY+'-tilt')}catch(e){}for(const k in safCalMem)delete safCalMem[k];toast('Next drive will ask him to lean left again.')};
 $('#setRate').onclick=()=>{const o=[1,2,5,10,20];S.rate=o[(o.indexOf(S.rate)+1)%o.length];save();drawSettings()};
 $('#setCap').onclick=()=>{const o=[0,3,5,10];S.replayCap=o[(o.indexOf(S.replayCap)+1)%o.length];save();drawSettings()};
 $('#setPay').onclick=e=>{const o=S.cash-S.paidOut;if(o<=0)return;if(!e.target.dataset.arm){e.target.dataset.arm=1;e.target.textContent='Tap again: I paid '+usd(o);return}S.paidOut=S.cash;save();drawSettings();toast('Marked as paid')};
