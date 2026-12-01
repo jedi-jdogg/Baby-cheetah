@@ -2224,7 +2224,7 @@ const SAF_THEME={farm:{name:'Farm road',g:'#9BD37A',r:'#CFAE7E',side:['🌾','�
  mix:{name:'Big safari',g:'#C7D97A',r:'#C49A62',side:['🌴','🌳','🌻','🪨','🏝️'],v:'jeep'}};
 const SAF_KINDS=['mammal','bird','fish','reptile','amphibian','insect'];
 const SAF_RUN=8,GEM_STAR=100;
-const safLines=()=>['Drive to','Who am I?','Try again!','New card!','You made it to camp!','Get ready! Steer into the right sign.','Find me on a safari drive!','You earned a star!','A hundred gems! You earned a star!',
+const safLines=()=>['Tilt the iPad to steer!','Drive to','Who am I?','Try again!','New card!','You made it to camp!','Get ready! Steer into the right sign.','Find me on a safari drive!','You earned a star!','A hundred gems! You earned a star!',
   ...natAll().filter(a=>a.eats).map(a=>'What does '+a.say+' eat?'),...natAll().filter(a=>SAF_KINDS.includes(a.grp)).map(a=>'What kind of animal is '+a.say+'?')];
 const cardsHave=()=>natAll().filter(a=>S.seen.includes(a.e+a.n)).length;
 /* add gems; every 100 gems in his lifetime total turns into a star */
@@ -2273,8 +2273,8 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
   const top=el('div','saftop'),bk=el('button','btn round','←');bk.setAttribute('aria-label','Back');top.append(bk,safHud());
   const ban=el('div','safban'),banE=el('span','safbanE'),banT=el('b'),again=el('button','btn round','🔊');again.setAttribute('aria-label','Say it again');ban.append(banE,banT,again);
   const prog=el('div','safprog');for(let k=0;k<SAF_RUN;k++)prog.append(el('i'));
-  const cv=el('canvas','safcv'),ctl=el('div','safctl'),tl=el('button','btn safarrow','◀'),tr=el('button','btn safarrow','▶'),tilt=el('button','btn safTilt',safTilt?'📱 Tilt: on':'📱 Tilt to steer');
-  ctl.append(tl,tilt,tr);const pop=el('div','safpop');pop.hidden=true;
+  const cv=el('canvas','safcv'),ctl=el('div','safctl'),tl=el('button','btn safarrow','◀'),tr=el('button','btn safarrow','▶'),tilt=el('span','safTilt','');
+  ctl.append(tl,tilt,tr);ctl.hidden=true;const pop=el('div','safpop');pop.hidden=true;
   O.append(top,ban,prog,cv,ctl,pop);
   const cx=cv.getContext('2d');let W=0,H=0,dpr=1;
   const size=()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)};size();
@@ -2285,16 +2285,21 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
   const setLane=n=>{if(n!==SAF.lane&&!SAF.done){SAF.lane=n;tone(660+n*110,.06)}};
   SAF.steer=steer;SAF.setLane=setLane;
   /* touch: tap the left or right side of the road, or swipe */
-  let sx=null;cv.addEventListener('pointerdown',e=>{sx=e.clientX;const r=cv.getBoundingClientRect(),x=e.clientX-r.left;steer(x<W/2?-1:1)});
+  let sx=null;cv.addEventListener('pointerdown',e=>{if(safTilt)return;sx=e.clientX;const r=cv.getBoundingClientRect(),x=e.clientX-r.left;steer(x<W/2?-1:1)});
   cv.addEventListener('pointerup',()=>{sx=null});
   tl.onclick=()=>steer(-1);tr.onclick=()=>steer(1);
   const key=e=>{if(e.key==='ArrowLeft'){steer(-1);e.preventDefault()}if(e.key==='ArrowRight'){steer(1);e.preventDefault()}};document.addEventListener('keydown',key);
-  /* tilt: lean left for the left lane, hold it flat for the middle, lean right for the right lane */
-  const orient=e=>{if(!safTilt||e.gamma==null)return;const ang=(screen.orientation&&screen.orientation.angle!=null)?screen.orientation.angle:(window.orientation||0);
-    const t=ang===90?e.beta:(ang===-90||ang===270)?-e.beta:ang===180?-e.gamma:e.gamma;setLane(t<-11?0:t>11?2:1)};
+  /* tilt is how he steers: "straight" is however he is holding the iPad when he taps Start; lean about 9 degrees left or right
+     to change lanes (and back under 5 degrees to come back to the middle, so it does not flicker between lanes) */
+  let lastT=null,base=0,gotTilt=false;
+  const orient=e=>{if(e.gamma==null)return;gotTilt=true;const ang=(screen.orientation&&screen.orientation.angle!=null)?screen.orientation.angle:(window.orientation||0);
+    lastT=ang===90?e.beta:(ang===-90||ang===270)?-e.beta:ang===180?-e.gamma:e.gamma;if(!safTilt||SAF.done)return;
+    const t=lastT-base,cur=SAF.lane;let n=cur;if(cur===1){if(t<-9)n=0;else if(t>9)n=2}else if(cur===0){if(t>9)n=2;else if(t>-5)n=1}else{if(t<-9)n=0;else if(t<5)n=1}setLane(n)};
   addEventListener('deviceorientation',orient);
-  tilt.onclick=async()=>{sfx.tap();if(!safTilt){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){toast('Tilt needs permission. Tap the sides instead!');return}}}catch(e){toast('Tilt is not available here. Tap the sides instead!');return}
-      safTilt=true;tilt.textContent='📱 Tilt: on';toast('Lean the iPad left or right to steer!')}else{safTilt=false;tilt.textContent='📱 Tilt to steer'}};
+  const useArrows=why=>{safTilt=false;ctl.hidden=false;if(why)toast(why)};
+  /* the first tap: ask for motion (iPads need a tap for this), then start driving */
+  const startDrive=async()=>{try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){useArrows('Tilt is turned off, so use the arrows.');return true}}}catch(e){}
+    await wait(500);if(!gotTilt||lastT==null){useArrows();return true}base=lastT;safTilt=true;ctl.hidden=true;return true};
   const ro=()=>size();addEventListener('resize',ro);
   let raf=0;addCleanup(()=>{cancelAnimationFrame(raf);document.removeEventListener('keydown',key);removeEventListener('deviceorientation',orient);removeEventListener('resize',ro);O.hidden=true;O.innerHTML='';try{freeCanvas(cv)}catch(e){}});
   bk.onclick=()=>{sfx.tap();openSafari()};
@@ -2302,7 +2307,7 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
   /* roadside things and gems */
   for(let k=0;k<10;k++)SAF.deco.push({y:Math.random()*H,side:k%2,e:pick(th.side),o:Math.random()});
   const ask=()=>{if(!alive())return;const q=SAF.qs[SAF.q];banT.textContent=q.text;banE.textContent=q.show||'';banE.hidden=!q.show;ban.classList.remove('bpop');void ban.offsetWidth;ban.classList.add('bpop');
-    say(...q.parts);SAF.gates={y:-120,list:q.gates,hit:-1};
+    SAF.gates={y:96,list:q.gates,hit:-1,hold:true};const G0=SAF.gates;(async()=>{await say(...q.parts);await wait(1500);G0.hold=false})();
     /* a short line of gems in one lane before the signs */
     const gl=rnd(3);for(let k=0;k<4;k++)SAF.gems.push({lane:gl,y:-260-k*70,got:false})};
   again.onclick=()=>{const q=SAF.qs[SAF.q];if(q)say(...q.parts)};
@@ -2318,7 +2323,7 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
     if(extra)setTimeout(()=>{toast('100 gems! You earned a star! ⭐');sfx.win()},400);
     await say(...(isNew?['New card!','This is',it.say,it.clue]:['This is',it.say,it.clue]));if(alive()&&!left)setTimeout(on,1800)};
   const wrong=g=>{sfx.oops();SAF.wrong++;SAF.paused=true;SAF.shake=.5;banT.textContent='That one is '+g.name.toLowerCase()+'. Try again!';say('Try again!');
-    setTimeout(()=>{if(!alive())return;const q=SAF.qs[SAF.q];q.gates=shuffle(q.gates);SAF.paused=false;banT.textContent=q.text;SAF.gates={y:-120,list:q.gates,hit:-1};say(...q.parts)},1600)};
+    setTimeout(()=>{if(!alive())return;const q=SAF.qs[SAF.q];q.gates=shuffle(q.gates);SAF.paused=false;banT.textContent=q.text;SAF.gates={y:96,list:q.gates,hit:-1,hold:true};const G0=SAF.gates;(async()=>{await say(...q.parts);await wait(1500);G0.hold=false})()},1600)};
   const finish=async()=>{SAF.done=true;SAF.paused=true;const rid='nat:drive:'+id,first=!S.learn.includes(rid);let star=false;
     if(first){S.learn.push(rid);S.stars++;star=true}else{const day=new Date().toDateString();if(!S.replay||S.replay.day!==day)S.replay={day,n:0};if(S.replay.n<S.replayCap){S.replay.n++;S.stars++;star=true}}
     const bonus=SAF.wrong===0?10:0;if(bonus){addGems(bonus);SAF.runGems+=bonus}save();refreshHud();sfx.win();
@@ -2352,7 +2357,7 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
     cx.fillStyle='#8A5A3C';cx.fillRect(x+8,y+h/2,6,14);cx.fillRect(x+w-14,y+h/2,6,14);cx.restore()};
   let last=performance.now();
   const frame=now=>{if(!alive())return;raf=requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000)*SAF.speed;last=now;
-    const sp=H/6.5;if(!SAF.paused&&!SAF.done)SAF.scroll+=sp*dt;const moving=!SAF.paused&&!SAF.done;
+    const sp=H/10;if(!SAF.paused&&!SAF.done)SAF.scroll+=sp*dt;const moving=!SAF.paused&&!SAF.done;
     SAF.x+=(laneX(SAF.lane)-SAF.x)*Math.min(1,dt*10);if(SAF.shake>0)SAF.shake-=dt;
     cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=th.g;cx.fillRect(0,0,W,H);
     const rw=roadW(),rx=(W-rw)/2;cx.fillStyle=th.r;cx.fillRect(rx,0,rw,H);
@@ -2365,14 +2370,16 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
     for(const gm of SAF.gems){if(moving)gm.y+=sp*dt;if(!gm.got&&Math.abs(gm.y-cy)<34&&gm.lane===SAF.lane){gm.got=true;SAF.runGems++;tone(1175+rnd(4)*80,.07,'sine',.05);const ex=addGems(1);if(ex){toast('100 gems! You earned a star! ⭐');sfx.win()}refreshHud()}
       if(!gm.got)emo('💎',laneX(gm.lane),gm.y,30)}
     SAF.gems=SAF.gems.filter(g=>g.y<H+40&&!g.got);
-    if(SAF.gates){const G=SAF.gates;if(moving)G.y+=sp*dt;G.list.forEach((g,i)=>drawGate(g,i,G.y));
+    if(SAF.gates){const G=SAF.gates;if(moving&&!G.hold)G.y+=sp*dt;G.list.forEach((g,i)=>drawGate(g,i,G.y));
       if(G.hit<0&&G.y>=cy-40){G.hit=SAF.lane;const g=G.list[SAF.lane];if(g.ok)right(g);else wrong(g)}}
     if(SAF.done)emo('🏁',W/2,cy-110,60);
     drawCar(SAF.x,cy);
     SAF.fx=SAF.fx.filter(p=>(p.t+=dt)<1.2);for(const p of SAF.fx){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;cx.globalAlpha=1-p.t/1.2;emo(p.e,p.x,p.y,22)}cx.globalAlpha=1};
   raf=requestAnimationFrame(frame);
   banT.textContent='Get ready! Steer into the right sign.';banE.hidden=true;
-  (async()=>{await say('Get ready! Steer into the right sign.');if(!alive())return;SAF.paused=false;setTimeout(ask,600)})()}
+  pop.innerHTML='';pop.className='safpop';const sc=el('div','safcard');sc.append(el('div','ce','📱🚙'),el('b','','Tilt to steer!'),el('p','','Hold the iPad in front of you. Lean it left or right to drive into the right sign.'));
+  const sb=el('button','btn go townnext','Start driving 🚙');sc.append(sb);pop.append(sc);pop.hidden=false;say('Tilt the iPad to steer!');
+  sb.onclick=async()=>{sfx.tap();sb.disabled=true;await startDrive();if(!alive())return;pop.hidden=true;await say('Get ready! Steer into the right sign.');if(!alive())return;SAF.paused=false;setTimeout(ask,600)}}
 
 $('#goNat').onclick=()=>{sfx.tap();openSafari()};
 $('#goSoc').onclick=()=>{sfx.tap();openTown()};
