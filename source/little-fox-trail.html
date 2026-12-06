@@ -490,18 +490,119 @@ img.bear,img.cheetah,img.deer,img.baby{width:1em;height:1em;vertical-align:-.14e
 .stamp span{font:40px/1.1 var(--emoji)}
 .stamp.has{border:3px solid var(--berry);background:#F3EEFB;transform:rotate(-3deg)}
 .sethead{margin:10px 0 4px;color:var(--soft);text-align:center}
+/* ---------- Christmas (body.xmas from Dec 1 to Jan 6, or when a grown-up turns it on) ---------- */
+body:not(.xmas) .xonly{display:none!important}
+body.xmas #home,body.xmas #door{background:linear-gradient(#BFD9F2,#E3EFFA 62%,#fff)}
+#home{position:relative;isolation:isolate;overflow:hidden}
+#snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+body.nosnow #snow{display:none}
+#snow i{position:absolute;top:-30px;color:#fff;font-style:normal;text-shadow:0 0 3px rgba(60,100,160,.55);animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate(40px,calc(100vh + 60px)) rotate(200deg)}}
+@media (prefers-reduced-motion:reduce){#snow i{animation-duration:45s!important}}
+.hw{position:relative;display:inline-block}
+.hat{position:absolute;left:50%;top:-24%;width:70%;height:56%;transform:translateX(-42%) rotate(12deg);pointer-events:none;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M12 70Q20 22 58 12Q86 6 92 42L80 46Q76 32 66 32Q50 36 46 70Z' fill='%23D62F35'/%3E%3Crect x='4' y='62' width='74' height='18' rx='9' fill='%23fff'/%3E%3Ccircle cx='88' cy='48' r='10' fill='%23fff'/%3E%3C/svg%3E")}
+#home .xmasline{color:#C8323A;font:800 clamp(1.2rem,3.2vw,1.6rem) var(--display);margin:-12px 0 -6px;max-width:none}
+body.xmas .d-trail{background:#D7443E}body.xmas .d-art{background:#2E8B57}body.xmas .d-learn{background:#C98A1E}body.xmas .d-games{background:#2F6DB5}
+.d-tree{background:#2E8B57}.d-sleigh{background:#C8323A}.d-elf{background:#B9772A}
+body.xmas .door{position:relative}
+body.xmas .door::before{content:'';position:absolute;top:-7px;left:16px;right:16px;height:18px;background:#fff;border-radius:14px 14px 12px 12px/14px 14px 9px 9px;box-shadow:0 2px 0 rgba(31,48,68,.08)}
+.lights{position:relative;display:flex;justify-content:space-between;width:min(100%,560px);height:30px;margin:-10px 0 -12px;padding:0 6px}
+.lights::before{content:'';position:absolute;left:0;right:0;top:-10px;height:22px;border-bottom:2px solid #2C5A3A;border-radius:0 0 50% 50%}
+.lights i{width:13px;height:19px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 10px var(--c);animation:twinkle 1.6s infinite alternate;position:relative}
+.lights i:nth-child(4n+1){--c:#FF4D4D}.lights i:nth-child(4n+2){--c:#3DDC6B;animation-delay:.4s}.lights i:nth-child(4n+3){--c:#FFD84D;animation-delay:.8s}.lights i:nth-child(4n){--c:#4DA3FF;animation-delay:1.2s}
+.lights i:nth-child(odd){top:6px}.lights i:nth-child(even){top:10px}
+@keyframes twinkle{from{opacity:.45;box-shadow:none}to{opacity:1}}
+.rw.due{background:#FFE9A8;animation:advpulse 1.6s infinite}
+@keyframes advpulse{50%{box-shadow:0 4px 0 var(--line),0 0 0 8px rgba(242,182,32,.35)}}
+body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.85;
+  background:radial-gradient(circle,#fff 1.6px,transparent 2.4px) 0 0/58px 58px,radial-gradient(circle,rgba(255,255,255,.85) 1.2px,transparent 2px) 29px 31px/58px 58px}
+/* advent calendar */
+.advhub{padding:8px 16px 24px}
+.advhead{text-align:center;font:800 1.5rem var(--display);color:#C8323A;margin:6px 0 12px}
+.advgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:min(100%,680px);margin:0 auto}
+.adv{aspect-ratio:1;border:0;border-radius:16px;background:#2E8B57;color:#fff;font:800 clamp(1.3rem,3.4vw,1.9rem)/1 var(--display);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer;position:relative;padding:4px}
+.adv:nth-child(3n+2){background:#C8323A}.adv:nth-child(3n){background:#2F6DB5}
+.adv.lock{opacity:.45}.adv.lock small{font-size:.8rem}
+.adv.due{outline:4px solid #F2B620;outline-offset:2px;animation:advwig 1.8s infinite}
+@keyframes advwig{0%,70%,100%{transform:none}78%{transform:rotate(-5deg)}86%{transform:rotate(5deg)}94%{transform:rotate(-2deg)}}
+.adv.open{background:#FFFDF7;color:var(--ink)}
+.adv.open small{position:absolute;top:4px;left:7px;font-size:.75rem;color:var(--soft)}
+.adv.big{grid-column:1/-1;aspect-ratio:auto;min-height:96px;flex-direction:row;gap:12px}
+.adv.big.open .advpic{width:84px;height:84px}
+.adv.swing{animation:advswing .55s forwards;transform-origin:left center}
+@keyframes advswing{to{transform:perspective(500px) rotateY(-80deg)}}
+.advpic{display:block;width:80%;height:80%}.advpic svg,.advbig svg{width:100%;height:100%}
+.advpic path,.advbig path{fill:none;stroke:#C8323A;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.advbig{display:block;width:min(46vw,200px);height:min(46vw,200px)}.advbig path{stroke-width:3}
+.advpop .safcard{position:relative}
+/* Decorate the Tree */
+.treestage{background:linear-gradient(#1D2D55,#3C5A92);height:clamp(300px,52vh,580px)}
+.treestage::before{content:'';position:absolute;left:-10%;right:-10%;bottom:-7%;height:17%;background:#F4F8FF;border-radius:50%}
+.treebox{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:1;height:100%;container-type:size}
+.treesvg{position:absolute;inset:0;width:100%;height:100%}
+.orn{position:absolute;transform:translate(-50%,-50%);font:40px/1 var(--emoji);font-size:7.4cqh;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.orn.ball{width:40px;height:40px;width:7.4cqh;height:7.4cqh;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75) 0 16%,transparent 21%),var(--c)}
+.orn.drop{animation:orndrop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes orndrop{from{transform:translate(-50%,-170%) scale(.3);opacity:0}}
+.lit .orn{animation:ornglow 1.3s infinite alternate}
+@keyframes ornglow{to{filter:drop-shadow(0 0 8px #FFE58A)}}
+.bulbs circle{filter:drop-shadow(0 0 1px #fff)}
+.lit .bulbs circle{animation:twk .9s infinite alternate}
+@keyframes twk{from{opacity:.3}to{opacity:1}}
+.topstar{position:absolute;left:50%;top:9%;transform:translate(-50%,-50%);font:60px/1 var(--emoji);font-size:13cqh;animation:starin .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes starin{from{transform:translate(-50%,250%) scale(.4) rotate(-200deg)}}
+.lit .topstar{filter:drop-shadow(0 0 14px #FFD84D)}
+.gift{position:absolute;bottom:1%;transform:translateX(-50%);font:50px/1 var(--emoji);font-size:10cqh;animation:giftin .5s backwards}
+@keyframes giftin{from{transform:translate(-50%,-60%);opacity:0}}
+.tray{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.trayb{width:76px;height:76px;padding:0;display:grid;place-items:center;font:44px/1 var(--emoji)}
+.trayb .orn{position:static;transform:none;font-size:44px;filter:none}.trayb .orn.ball{width:46px;height:46px}
+.trayb.num{font:800 2.2rem var(--display)}
+.trayb.starb{width:100px;height:100px;font-size:62px;animation:advwig 1.6s infinite}
+.nope{animation:wob .35s}
+.pat{display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
+.bulb{width:38px;height:50px;border-radius:50% 50% 46% 46%;background:var(--c,#ddd);display:grid;place-items:center;font:800 1.4rem var(--display);font-style:normal;color:var(--soft);box-shadow:0 0 12px var(--c)}
+.bulb.q{background:#fff;border:3px dashed var(--soft);box-shadow:none}
+/* Elf Workshop */
+.elfsteps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.elfsteps span{padding:4px 12px;border-radius:99px;background:var(--paper);opacity:.5;font-weight:800}
+.elfsteps .on{opacity:1;outline:3px solid var(--sun)}.elfsteps .did{opacity:.85;background:#DFF3E4}
+.elfstage{background:linear-gradient(#FBEFD9,#F3DDB8)}
+.elfshelf{position:absolute;left:4%;top:8%;width:52%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.elftoy{border:0;background:rgba(255,255,255,.6);border-radius:16px;font:clamp(34px,6vh,58px)/1.25 var(--emoji);cursor:pointer;padding:0;transition:opacity .3s,transform .3s}
+.elftoy.gone{opacity:.12;transform:scale(.6)}
+.elfshelf.away{opacity:0;pointer-events:none;transition:opacity .5s}
+.elfbox{position:absolute;right:6%;bottom:10%;width:34%;aspect-ratio:1.1;background:#C99A5B;border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:all .6s}
+.elfin{position:absolute;inset:8%;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:2px;font:clamp(22px,4vh,38px)/1 var(--emoji);overflow:hidden;transition:opacity .4s}
+.elfbox.shut .elfin{opacity:0}
+.elfbox.shut::before{content:'';position:absolute;left:45%;width:10%;top:0;bottom:0;background:#E9D3A8}
+.elfbox.wrapped::before{background:#fff}.elfbox.wrapped::after{content:'';position:absolute;top:45%;height:10%;left:0;right:0;background:#fff}
+.elfbow{position:absolute;left:50%;top:-24%;transform:translateX(-50%);font:clamp(40px,7vh,66px)/1 var(--emoji);z-index:1}
+.elfbox.small{width:17%;right:41.5%;bottom:62%}
+.elfbox.fly{transform:translateY(120%) scale(.3);opacity:0}
+.elfstreet{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:space-around;padding:0 3%}
+.elfhouse{border:0;background:none;width:28%;cursor:pointer;display:flex;flex-direction:column;align-items:center;position:relative;padding:0}
+.elfhouse .roof{width:100%;height:0;padding-bottom:38%;background:#C8323A;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.elfhouse .wall{width:84%;height:0;padding-bottom:58%;background:#FFF3DC;border-radius:0 0 8px 8px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.elfhouse b{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:#2F6DB5;color:#fff;font:800 clamp(1.5rem,4vh,2.4rem)/1 var(--display);width:1.7em;height:1.9em;border-radius:.6em .6em 4px 4px;display:grid;place-items:center}
+.elfhouse.yes .wall{background:#FFE58A;box-shadow:0 0 30px #FFD84D}
+.paper{width:100px;height:100px;border-radius:18px;border:4px solid #fff;box-shadow:0 4px 0 var(--line);padding:0}
 </style>
 
 <section class="screen" id="home">
   <button class="btn round" id="gear" aria-label="Settings for grown-ups">⚙️</button>
-  <div class="hero" aria-hidden="true"><img class="cheetah" alt=""><img class="baby" alt=""></div>
+  <div id="snow" class="xonly" aria-hidden="true"></div>
+  <div class="hero" aria-hidden="true"><span class="hw"><img class="cheetah" alt=""><i class="hat xonly"></i></span><span class="hw"><img class="baby" alt=""><i class="hat xonly"></i></span></div>
   <h1>Baby Cheetah</h1>
-  <div class="rewards"><button class="rw" id="rwStars">⭐ <b id="homeStars">0</b></button><button class="rw" id="goBank">🐷 <b id="homeCash">$0</b></button><button class="rw" id="goBook">📒 Stickers</button></div>
+  <p class="xonly xmasline">🎄 Merry Christmas! 🎄</p>
+  <div class="rewards"><button class="rw" id="rwStars">⭐ <b id="homeStars">0</b></button><button class="rw" id="goBank">🐷 <b id="homeCash">$0</b></button><button class="rw" id="goBook">📒 Stickers</button><button class="rw xonly" id="goAdvent">🗓️ <b>Calendar</b></button></div>
+  <div class="lights xonly" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="doors">
     <button class="door d-trail" id="goMap"><span class="di">▶️</span><b>Trail</b><small id="mapSub">Play a game at every stop</small></button>
     <button class="door d-art" id="goStudio"><span class="di">🎨</span><b>Art</b><small>Draw and trace</small></button>
     <button class="door d-learn" id="goLearn"><span class="di">📚</span><b>Learn</b><small>ABC · Math · USA</small></button>
-    <button class="door d-games" id="goGames"><span class="di">🎮</span><b>Games</b><small>Safari · Lab · Town</small></button>
+    <button class="door d-games" id="goGames"><span class="di">🎮</span><b>Games</b><small id="gamesSub">Safari · Lab · Town</small></button>
   </div>
 </section>
 
@@ -513,6 +614,9 @@ img.bear,img.cheetah,img.deer,img.baby{width:1em;height:1em;vertical-align:-.14e
     <button class="door d-usa" id="goUsa"><span class="di">🗺️</span><b>USA Map</b><small>Find the states</small></button>
   </div>
   <div class="doorgrid" id="doorGames">
+    <button class="door d-tree xonly" id="goTree"><span class="di">🎄</span><b>Decorate the Tree</b><small>Hang ornaments, light it up</small></button>
+    <button class="door d-sleigh xonly" id="goSleigh"><span class="di">🛷</span><b>Sleigh Ride</b><small>Tilt to deliver presents</small></button>
+    <button class="door d-elf xonly" id="goElf"><span class="di">🧝</span><b>Elf Workshop</b><small>Count, wrap and deliver</small></button>
     <button class="door d-nat" id="goNat"><span class="di">🚙</span><b>Safari Drive</b><small>Animals and plants</small></button>
     <button class="door d-sci" id="goSci"><span class="di">🔬</span><b>Science Lab</b><small>Do experiments</small></button>
     <button class="door d-soc" id="goSoc"><span class="di">🏘️</span><b>My Town</b><small>Build a town, help people</small></button>
@@ -604,6 +708,8 @@ img.bear,img.cheetah,img.deer,img.baby{width:1em;height:1em;vertical-align:-.14e
   <button class="btn setrow" id="setImport">Load a saved game file</button>
   <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
   <p class="sethead">Grown-ups: tap a game to hide it (fewer choices on busy days)</p><div class="sethide" id="setHide"></div>
+  <button class="btn setrow" id="setXmas"></button>
+  <button class="btn setrow" id="setSnow"></button>
   <button class="btn setrow" id="setTilt">Safari Drive: re-learn which way is left</button>
   <button class="btn setrow" id="setRate"></button>
   <button class="btn setrow" id="setCap"></button>
@@ -753,7 +859,7 @@ const pushRemote=now=>{if(!remote)return;clearTimeout(pushTimer);const go=()=>{c
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}pushRemote()};
 /* fold a saved record into this device's: finished things are combined, counters take the larger number */
 function mergeRemote(c){if(!c||!Array.isArray(c.done))return false;const merged=[...new Set([...c.done,...S.done])].filter(n=>Number.isInteger(n)&&n>=0&&n<N);let grew=merged.length>S.done.length;S.done=merged;
-  for(const k of['stars','spent','cash','paidOut','gems','gemStars','tcEarn','tcSpent']){const m=Math.max(S[k]||0,+c[k]||0);if(m!==S[k]){S[k]=m;grew=true}}
+  for(const k of['stars','spent','cash','paidOut','gems','gemStars','tcEarn','tcSpent','gifts']){const m=Math.max(S[k]||0,+c[k]||0);if(m!==S[k]){S[k]=m;grew=true}}
   if(c.stars==null&&S.stars<merged.length){S.stars=merged.length;grew=true}
   for(const k of['abc','math','geo','learn','seen','artGone'])if(Array.isArray(c[k])){const u=[...new Set([...c[k],...S[k]])];if(u.length>S[k].length){S[k]=u;grew=true}}
   if(c.rate&&c.rate!==S.rate){S.rate=c.rate;grew=true}if(c.replayCap!=null)S.replayCap=c.replayCap;return grew}
@@ -1371,6 +1477,31 @@ const TRACE=(()=>{const n=v=>+v.toFixed(1),E=(x,y,a,b)=>`M${x-a} ${y}a${a} ${b} 
   ['a zoo',tf(P('a giraffe'),.52,-4,16)+tf(P('an elephant'),.46,42,44)+'M2 92H98M2 82H98M10 78V96M30 78V96M50 78V96M70 78V96M90 78V96',4],
   ['a rainy day',tf(P('an umbrella'),.6,20,0)+'M10 10L6 22M26 6L22 18M74 6L70 18M90 12L86 24M14 40L10 52M86 40L82 52'+E(50,92,30,4),4],
   ['an underwater castle','M2 96H98'+tf(P('a castle'),.5,25,40)+tf(P('a seahorse'),.32,0,30)+tf(P('a jellyfish'),.3,70,4)+C(20,20,2)+C(24,12,1.5),4]);
+  /* Christmas pictures (the Christmas group in "Things to draw" shows these first in December) */
+  all.push(
+  ['a Christmas tree','M50 18L30 42H40L22 64H36L14 86H86L64 64H78L60 42H70ZM44 86V96H56V86'+ST(50,12,.16),2],
+  ['a present','M18 42H82V90H18ZM12 30H88V42H12ZM50 30V90M50 30Q34 10 26 20Q22 30 50 30Q66 10 74 20Q78 30 50 30',1],
+  ['a candy cane','M38 92V32A17 17 0 0 1 72 32V44H60V32A5 5 0 0 0 50 32V92ZM38 84L50 78M38 70L50 64M38 56L50 50M38 42L50 36M58 18L54 27M70 26L61 31',2],
+  ['a stocking','M34 10H66V22H34ZM38 22V58L20 70Q10 80 18 88Q26 96 38 90L62 70V22',1],
+  ['an ornament',C(52,60,30)+'M44 22H60V30H44ZM52 22Q46 14 52 8Q58 14 52 22M24 52Q52 62 80 52M24 68Q52 78 80 68',1],
+  ['a gingerbread man',C(50,20,12)+'M41 32Q28 34 18 42Q12 50 20 54L35 50L30 84Q31 94 41 92L50 74L59 92Q69 94 70 84L65 50L80 54Q88 50 82 42Q72 34 59 32Z'+C(45,18,1.6)+C(55,18,1.6)+'M45 24Q50 28 55 24'+C(50,46,2)+C(50,58,2),2],
+  ['a reindeer',E(50,62,18,22)+'M40 44Q30 28 34 10M34 24L22 20M36 34L24 34M60 44Q70 28 66 10M66 24L78 20M64 34L76 34M33 50Q22 46 20 54Q28 58 35 56M67 50Q78 46 80 54Q72 58 65 56'+C(43,58,2.5)+C(57,58,2.5)+C(50,78,6),2],
+  ['a Santa hat','M12 74H86V90H12ZM18 74Q30 30 62 22Q80 20 84 42Q76 54 78 74'+C(84,46,8),1],
+  ['a wreath',C(50,48,36)+C(50,48,20)+'M50 78Q36 66 36 82Q42 88 50 78Q64 66 64 82Q58 88 50 78ZM50 78L42 96M50 78L58 96'+C(26,30,3)+C(74,30,3)+C(20,56,3)+C(80,56,3)+C(50,16,3),2],
+  ['a mitten','M30 92V76Q22 52 28 32Q34 12 52 14Q70 16 70 38V54L80 46Q92 44 88 58L72 78V92ZM28 80H74',1],
+  ['a sled','M18 38H72V56H18ZM26 56V70M64 56V70M8 70H80Q94 70 92 54',1],
+  ['a snow globe',C(50,42,32)+'M26 68H74L80 92H20ZM50 22L38 50H62ZM50 50V58'+C(32,32,1.6)+C(68,36,1.6)+C(62,56,1.6)+C(36,54,1.6),2],
+  ['a gingerbread house','M20 92V50L50 22L80 50V92ZM10 54L50 14L90 54M42 92V70H58V92M26 60H36V70H26ZM64 60H74V70H64ZM28 44L34 50M42 34L46 40M58 34L54 40M72 44L66 50',3],
+  ['Santa Claus','M30 38Q36 12 60 10Q80 10 84 28M70 38Q72 30 84 28'+C(86,31,5)+'M28 38H72V46H28ZM32 46Q30 88 50 94Q70 88 68 46M38 68Q44 62 50 66Q56 62 62 68M46 75Q50 78 54 75'+C(43,54,2)+C(57,54,2)+C(50,60,3),3],
+  ['Christmas lights','M4 16Q50 46 96 16M18 26V30M38 34V38M62 34V38M82 26V30'+E(18,38,6,9)+E(38,46,6,9)+E(62,46,6,9)+E(82,38,6,9),1],
+  ['holly','M50 50Q40 28 18 32Q26 40 16 46Q28 50 24 58Q36 54 50 50ZM50 50Q60 28 82 32Q74 40 84 46Q72 50 76 58Q64 54 50 50Z'+C(44,58,6)+C(56,58,6)+C(50,68,6),2],
+  ['cookies and milk',C(32,64,20)+C(26,58,2)+C(38,60,2)+C(30,72,2)+C(40,70,2)+'M62 28H88L84 92H66ZM63 44H87',2],
+  ['a fireplace','M8 28H92V38H8ZM14 38V92H86V38M30 92V60Q50 46 70 60V92M40 92Q38 76 48 66Q48 78 56 80Q64 74 60 92',2],
+  ['a toy train','M10 48H46V78H10ZM46 60H80V78H46ZM16 30H34V48H16ZM62 60V46H74V60M18 36H30V44H18Z'+C(20,82,6)+C(38,82,6)+C(56,82,6)+C(72,82,6)+'M80 70H90',3],
+  ['a bow','M50 46Q28 22 16 36Q10 52 50 46Q72 22 84 36Q90 52 50 46ZM50 46L34 84M50 46L66 84'+C(50,46,5),1]);
+  all.push(
+  ['a tree with presents',tf(P('a Christmas tree'),.8,10,0)+tf(P('a present'),.26,4,70)+tf(P('a present'),.3,66,68),4],
+  ['Santa’s sleigh',tf(P('a sled'),.62,34,30)+tf(P('a present'),.26,44,6)+tf(P('a reindeer'),.42,-2,26)+'M28 56H40M2 92Q50 80 98 92'+C(14,10,1.6)+C(86,12,1.6)+C(64,4,1.4),4]);
   const LV={1:['a circle','a square','a triangle','a star','a heart','a tree','a balloon','the moon','a cloud','a happy face','a diamond','an egg','a raindrop','an arrow','a plus sign'],
     3:['a cat','a car','a rocket','a butterfly','a snowman','a teddy bear','a bird','a turtle','a snail','an owl','a bunny','a whale','a ladybug','a robot','a train','a castle','a cheetah','an elephant','a giraffe','a monkey','a dinosaur']};
   return all.map(t=>[t[0],t[1],t[2]||(LV[1].includes(t[0])?1:LV[3].includes(t[0])?3:2)]).sort((a,b)=>a[2]-b[2])})();
@@ -1431,6 +1562,7 @@ function easel(host,{done,studio,guide:startGuide}){const wrap=el('div','easel')
   const drawBtn=el('button','btn morecol','✏️ Things to draw');drawBtn.onclick=()=>{sfx.tap();guideRow.hidden=!guideRow.hidden;stampRow.hidden=colorRow.hidden=true};bar.append(drawBtn);
   const setGuide=(t,quiet)=>{gpath.setAttribute('d',t?t[1]:'');guide.style.display=t?'':'none';guideRow.hidden=true;drawBtn.classList.toggle('sel',!!t);if(t&&!quiet)say('Let’s draw '+t[0]+'!')};
   const none=el('button','btn gnone','No picture');none.onclick=()=>{sfx.tap();setGuide(null)};guideRow.append(none);
+  if(isXmas()){guideRow.append(el('div','glabel','🎄 Christmas'));XMAS_DRAW.forEach(nm=>{const t=TRACE.find(x=>x[0]===nm);if(!t)return;const b=el('button','tool gpick');b.setAttribute('aria-label',t[0]);b.innerHTML='<svg viewBox="0 0 100 100"><path d="'+t[1]+'"/></svg>';b.onclick=()=>{sfx.tap();setGuide(t)};guideRow.append(b)})}
   let lastL=0;TRACE.forEach(t=>{if(t[2]!==lastL){lastL=t[2];guideRow.append(el('div','glabel',['','Easy','Medium','Harder','Expert'][lastL]))}const b=el('button','tool gpick');b.setAttribute('aria-label',t[0]);b.innerHTML='<svg viewBox="0 0 100 100"><path d="'+t[1]+'"/></svg>';b.onclick=()=>{sfx.tap();setGuide(t)};guideRow.append(b)});
   if(startGuide){const t=TRACE.find(x=>x[0]===startGuide);if(t)setGuide(t,true)}
   [5,10,22].forEach(s=>{const dot=el('span','dot');dot.style.width=dot.style.height=(s*.9+6)+'px';tool('Brush size',dot,()=>{size=s;mark()}).dataset.s=s});
@@ -1518,7 +1650,7 @@ const backToMap=()=>{$('#map').dataset.kept='1';openMap()};
 function openBook(){show('book');$('#starCount2').textContent='⭐ '+avail();const P=$('#bookPages');P.innerHTML='';
   WORLDS.forEach((w,k)=>{if(k%5===0)P.append(el('h3','trailhead',(trailDone(w.trail)?'🏆 ':'')+TRAILS[w.trail].name));const pg=el('div','page'),g=el('div','stick');pg.append(el('h3','',(S.done.includes(8*k+7)?'🏆 ':'')+w.name),g);
     for(let j=0;j<8;j++){const has=S.done.includes(8*k+j);g.append(el('span',has?'':'off',has?w.em[j]:'?'))}P.append(pg)})}
-function openStudio(){leaveGame();show('studio');const h=$('#studioHost');h.innerHTML='';easel(h,{studio:true})}
+function openStudio(g){leaveGame();show('studio');const h=$('#studioHost');h.innerHTML='';easel(h,{studio:true,guide:typeof g==='string'?g:null})}
 /* hands the drawing to the phone or tablet's own share sheet (Messages, Mail, AirDrop, Photos...) */
 async function sharePic(u){try{const bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)a[k]=bin.charCodeAt(k);
     const name='cheetah-and-bear-drawing.jpg',f=new File([a],name,{type:'image/jpeg'});
@@ -1986,7 +2118,7 @@ LEARN.soc.topics.push(
    {q:'Which country is our neighbor to the north?',a:'Canada',c:['Canada','Mexico','Brazil'],f:'Canada is north of the United States.'},
    {q:'Match the country to its famous place.',match:[['🇫🇷','Eiffel Tower'],['🇨🇳','Great Wall'],['🇪🇬','Pyramids'],['🇺🇸','Statue of Liberty']],f:'These are famous places around the world.'}]});
 
-const learnLines=()=>['Try again!','Look at the map.','This is','Who am I?',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.flatMap(q=>[...(q.parts||[q.q]),...(q.fs||[q.f])]))),...natAll().flatMap(a=>[a.say,a.clue]),...safLines(),...labLines(),...townLines()];
+const learnLines=()=>['Try again!','Look at the map.','This is','Who am I?',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.flatMap(q=>[...(q.parts||[q.q]),...(q.fs||[q.f])]))),...natAll().flatMap(a=>[a.say,a.clue]),...safLines(),...labLines(),...townLines(),...xmasLines()];
 let learnPackLoaded=false;
 function loadLearnPack(){if(learnPackLoaded)return;learnPackLoaded=true;try{fetch('voice-learn.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(pack,j||{})}).catch(()=>{learnPackLoaded=false})}catch(e){}}
 let learnSub='sci';
@@ -2222,7 +2354,8 @@ const SAF_THEME={farm:{name:'Farm road',g:'#9BD37A',r:'#CFAE7E',side:['🌾','�
  pets:{name:'Pet park',g:'#A9DD8F',r:'#CDBFAE',side:['🌳','🏠','⚽','🦴'],v:'jeep'},
  plants:{name:'Flower garden',g:'#9ED68A',r:'#CFAE7E',side:['🌸','🌻','🌷','🌳'],v:'jeep'},
  food:{name:'Fruit market',g:'#B8E08F',r:'#D6BC98',side:['🧺','🌽','🍎','🏪'],v:'jeep'},
- mix:{name:'Big safari',g:'#C7D97A',r:'#C49A62',side:['🌴','🌳','🌻','🪨','🏝️'],v:'jeep'}};
+ mix:{name:'Big safari',g:'#C7D97A',r:'#C49A62',side:['🌴','🌳','🌻','🪨','🏝️'],v:'jeep'},
+ sleigh:{name:'Santa’s Sleigh Ride',g:'#1D2D55',r:'#E3ECF7',side:['🏠','🎄','⛄','🏡','⭐','✨'],v:'sleigh'}};
 const SAF_KINDS=['mammal','bird','fish','reptile','amphibian','insect'];
 const SAF_RUN=8,GEM_STAR=100;
 const safLines=()=>['Tilt the iPad to steer!','Lean the iPad to the left!','Great! Now hold it straight.','Drive to','Who am I?','Try again!','New card!','You made it to camp!','Get ready! Steer into the right sign.','Find me on a safari drive!','You earned a star!','A hundred gems! You earned a star!',
@@ -2235,12 +2368,12 @@ function collect(it){const k=it.e+it.n;if(S.seen.includes(k))return false;S.seen
   if(cat.items.every(x=>S.seen.includes(x[0]+x[1]))){const id='nat:seen:'+cat.id;if(!S.learn.includes(id)){S.learn.push(id);S.stars++;setTimeout(()=>toast('You collected every '+cat.name.toLowerCase()+' card! ⭐'),1500)}}
   save();return true}
 /* the bar that is always on screen: stars, the next dollar, gems toward the next star, cards */
-function safHud(){const h=el('div','safhud'),a=avail(),r=S.rate,left=r-(a%r),g=(S.gems||0)%GEM_STAR;
+function safHud(xm){const h=el('div','safhud'),a=avail(),r=S.rate,left=r-(a%r),g=(S.gems||0)%GEM_STAR;
   const pill=(ico,big,small,pct)=>{const p=el('div','safpill');p.append(el('span','ico',ico));const t=el('div');t.append(el('b','',big),el('small','',small));p.append(t);
     if(pct!=null){const bar=el('i','sbar');const f=el('i');f.style.width=Math.round(pct*100)+'%';bar.append(f);t.append(bar)}return p};
   h.append(pill('⭐',a+(a===1?' star':' stars'),a>=r?'Ready to trade for $1!':left+' more for $1',a>=r?1:(a%r)/r),
     pill('💎',(S.gems||0)+' gems',(GEM_STAR-g)+' more for a ⭐',g/GEM_STAR),
-    pill('🃏',cardsHave()+' / '+natAll().length,'animal cards',cardsHave()/natAll().length),
+    xm?pill('🎁',(S.gifts||0)+'','presents delivered'):pill('🃏',cardsHave()+' / '+natAll().length,'animal cards',cardsHave()/natAll().length),
     pill('🐷',usd(S.cash-S.paidOut),'in the Piggy Bank'));
   return h}
 function openSafari(){leaveGame();loadLearnPack();learnSub='nat';show('learn');$('#learnTitle').textContent='🦁 Animals & Plants';$('#starCount7').textContent='⭐ '+avail();
@@ -2266,12 +2399,12 @@ function safQ(it,pool){const others=n=>sample(pool.filter(o=>o.e!==it.e),n);
 let safTilt=false;const safCalMem={};
 const SAF={};/* live state, also read by the tests */
 function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari').hidden;
-  const th=SAF_THEME[id],pool=id==='mix'?natAll().filter(a=>a.cat.kind==='animal'):natAll().filter(a=>a.cat.id===id);
+  const XM=id==='sleigh',th=SAF_THEME[id],pool=id==='mix'?natAll().filter(a=>a.cat.kind==='animal'):natAll().filter(a=>a.cat.id===id);
   /* cards he does not have yet come first, so every drive grows the album */
   const fresh=shuffle(pool.filter(a=>!S.seen.includes(a.e+a.n))),old=shuffle(pool.filter(a=>S.seen.includes(a.e+a.n)));
-  const qs=shuffle([...fresh,...old].slice(0,SAF_RUN)).map(it=>safQ(it,pool));
+  const qs=XM?sleighQs():shuffle([...fresh,...old].slice(0,SAF_RUN)).map(it=>safQ(it,pool));
   const O=$('#safari');O.hidden=false;O.innerHTML='';
-  const top=el('div','saftop'),bk=el('button','btn round','←');bk.setAttribute('aria-label','Back');top.append(bk,safHud());
+  const top=el('div','saftop'),bk=el('button','btn round','←');bk.setAttribute('aria-label','Back');top.append(bk,safHud(XM));
   const ban=el('div','safban'),banE=el('span','safbanE'),banT=el('b'),again=el('button','btn round','🔊');again.setAttribute('aria-label','Say it again');ban.append(banE,banT,again);
   const prog=el('div','safprog');for(let k=0;k<SAF_RUN;k++)prog.append(el('i'));
   const cv=el('canvas','safcv'),ctl=el('div','safctl'),tl=el('button','btn safarrow','◀'),tr=el('button','btn safarrow','▶'),tilt=el('span','safTilt','');
@@ -2314,8 +2447,9 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
     base=val();safTilt=true;ctl.hidden=true};
   const ro=()=>size();addEventListener('resize',ro);
   let raf=0;addCleanup(()=>{cancelAnimationFrame(raf);document.removeEventListener('keydown',key);removeEventListener('deviceorientation',orient);removeEventListener('resize',ro);O.hidden=true;O.innerHTML='';try{freeCanvas(cv)}catch(e){}});
-  bk.onclick=()=>{sfx.tap();openSafari()};
-  const refreshHud=()=>{const h=top.querySelector('.safhud');if(h)h.replaceWith(safHud())};
+  bk.onclick=()=>{sfx.tap();XM?openDoor('games'):openSafari()};
+  const refreshHud=()=>{const h=top.querySelector('.safhud');if(h)h.replaceWith(safHud(XM))};
+  if(XM){SAF.snow=[...Array(46)].map(()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.04+Math.random()*.08}))}
   /* roadside things and gems */
   for(let k=0;k<10;k++)SAF.deco.push({y:Math.random()*H,side:k%2,e:pick(th.side),o:Math.random()});
   const ask=()=>{if(!alive())return;const q=SAF.qs[SAF.q];banT.textContent=q.text;banE.textContent=q.show||'';banE.hidden=!q.show;ban.classList.remove('bpop');void ban.offsetWidth;ban.classList.add('bpop');
@@ -2324,7 +2458,8 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
     const gl=rnd(3);for(let k=0;k<4;k++)SAF.gems.push({lane:gl,y:-260-k*70,got:false})};
   again.onclick=()=>{const q=SAF.qs[SAF.q];if(q)say(...q.parts)};
   const right=async g=>{const q=SAF.qs[SAF.q],it=q.it;sfx.good();SAF.paused=true;prog.children[SAF.q].className='on';
-    for(let k=0;k<18;k++)SAF.fx.push({x:laneX(SAF.lane),y:carY()-40,vx:(Math.random()-.5)*260,vy:-Math.random()*300-80,t:0,e:pick(['⭐','✨','💎'])});
+    for(let k=0;k<18;k++)SAF.fx.push({x:laneX(SAF.lane),y:carY()-40,vx:(Math.random()-.5)*260,vy:-Math.random()*300-80,t:0,e:pick(XM?['⭐','✨','🎁','❄️']:['⭐','✨','💎'])});
+    if(XM)return sleighRight();
     const isNew=collect(it);SAF.got.push(it);if(isNew)SAF.newCards.push(it);const extra=addGems(5);SAF.runGems+=5;
     pop.innerHTML='';pop.className='safpop'+(isNew?' isnew':'');const c=el('div','safcard');
     if(isNew)c.append(el('div','ribbon','✨ NEW CARD! ✨'));c.append(el('div','ce',it.e),el('b','',it.n),el('p','',it.clue));
@@ -2334,12 +2469,22 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
     go.onclick=()=>{sfx.tap();hush();on()};
     if(extra)setTimeout(()=>{toast('100 gems! You earned a star! ⭐');sfx.win()},400);
     await say(...(isNew?['New card!','This is',it.say,it.clue]:['This is',it.say,it.clue]));if(alive()&&!left)setTimeout(on,1800)};
-  const wrong=g=>{sfx.oops();SAF.wrong++;SAF.paused=true;SAF.shake=.5;banT.textContent='That one is '+g.name.toLowerCase()+'. Try again!';say('Try again!');
+  const sleighRight=async()=>{S.gifts=(S.gifts||0)+1;const extra=addGems(5);SAF.runGems+=5;SAF.got.push(1);bells();
+    pop.innerHTML='';pop.className='safpop';const c=el('div','safcard');c.append(el('div','ce','🎁'),el('b','','Delivered!'),el('p','','Ho ho ho! Thank you!'),el('div','cg','+5 💎'));
+    const go=el('button','btn go',SAF.q<SAF_RUN-1?'Fly on ➜':'Back to the North Pole! 🎅');c.append(go);pop.append(c);pop.hidden=false;refreshHud();
+    let left=false;const on=()=>{if(left||!alive())return;left=true;pop.hidden=true;SAF.q++;SAF.gates=null;if(SAF.q<SAF.qs.length){SAF.paused=false;setTimeout(ask,700)}else finish()};
+    go.onclick=()=>{sfx.tap();hush();on()};if(extra)setTimeout(()=>{toast('100 gems! You earned a star! ⭐');sfx.win()},400);
+    await say('Ho ho ho! Thank you!');if(alive()&&!left)setTimeout(on,1500)};
+  const wrong=g=>{sfx.oops();SAF.wrong++;SAF.paused=true;SAF.shake=.5;banT.textContent='That one is '+(XM?g.name:g.name.toLowerCase())+'. Try again!';say('Try again!');
     setTimeout(()=>{if(!alive())return;const q=SAF.qs[SAF.q];q.gates=shuffle(q.gates);SAF.paused=false;banT.textContent=q.text;SAF.gates={y:96,list:q.gates,hit:-1,hold:true};const G0=SAF.gates;(async()=>{await say(...q.parts);await wait(1500);G0.hold=false})()},1600)};
-  const finish=async()=>{SAF.done=true;SAF.paused=true;const rid='nat:drive:'+id,first=!S.learn.includes(rid);let star=false;
+  const finish=async()=>{SAF.done=true;SAF.paused=true;const rid=XM?'xmas:sleigh':'nat:drive:'+id,first=!S.learn.includes(rid);let star=false;
     if(first){S.learn.push(rid);S.stars++;star=true}else{const day=new Date().toDateString();if(!S.replay||S.replay.day!==day)S.replay={day,n:0};if(S.replay.n<S.replayCap){S.replay.n++;S.stars++;star=true}}
     const bonus=SAF.wrong===0?10:0;if(bonus){addGems(bonus);SAF.runGems+=bonus}save();refreshHud();sfx.win();
     pop.innerHTML='';pop.className='safpop camp';const c=el('div','safcard');
+    if(XM){jingle();c.append(el('div','ce','🎅'),el('b','','All the presents are delivered!'),el('div','camprow','🎁'.repeat(SAF.got.length)),el('p','','You picked up '+SAF.runGems+' gems'+(bonus?' (10 bonus gems for no bumps!)':'')+'.'));
+      if(star)c.append(el('div','campstar','⭐ +1 star'));const r2=el('div','pick'),hub=el('button','btn','🎮 Games'),ag=el('button','btn go','Fly again 🛷');r2.append(hub,ag);c.append(r2);
+      hub.onclick=()=>{sfx.tap();openDoor('games')};ag.onclick=()=>{sfx.tap();safDrive('sleigh')};pop.append(c);pop.hidden=false;
+      await say('All the presents are delivered!');if(star&&alive())say('You earned a star!');return}
     c.append(el('div','ce','🏕️'),el('b','','You made it to camp!'));
     const chest=el('div','chest');chest.append(el('div','lid','🎁'));c.append(chest);
     const row=el('div','camprow');SAF.got.forEach(it=>{const s=el('span',SAF.newCards.includes(it)?'nw':'',it.e);row.append(s)});c.append(row);
@@ -2355,6 +2500,10 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
   const rr=(x,y,w,h,r)=>{cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)};
   const drawCar=(x,y)=>{cx.save();cx.translate(x,y);const tiltA=(x-laneX(SAF.lane))/-400;cx.rotate(Math.max(-.25,Math.min(.25,tiltA)));
     if(SAF.shake>0)cx.translate(Math.sin(SAF.shake*60)*6,0);
+    if(th.v==='sleigh'){cx.strokeStyle='#8A5A3C';cx.lineWidth=2;cx.beginPath();cx.moveTo(-10,-14);cx.lineTo(-14,-52);cx.moveTo(10,-14);cx.lineTo(14,-52);cx.stroke();
+      emo('🦌',-15,-66,34);emo('🦌',15,-66,34);cx.fillStyle='#C8323A';rr(-26,-16,52,46,12);cx.fill();cx.fillStyle='#F2B620';cx.fillRect(-26,22,52,6);
+      cx.strokeStyle='#F2B620';cx.lineWidth=4;cx.beginPath();cx.moveTo(-30,-10);cx.lineTo(-30,34);cx.quadraticCurveTo(-30,42,-22,42);cx.moveTo(30,-10);cx.lineTo(30,34);cx.quadraticCurveTo(30,42,22,42);cx.stroke();
+      emo('🎅',0,0,34);emo('🎁',0,22,20);cx.restore();return}
     if(th.v==='boat'){cx.strokeStyle='rgba(255,255,255,.8)';cx.lineWidth=3;cx.beginPath();cx.moveTo(-18,30);cx.lineTo(-34,70);cx.moveTo(18,30);cx.lineTo(34,70);cx.stroke();
       cx.fillStyle='#FFFDF7';cx.beginPath();cx.moveTo(0,-50);cx.quadraticCurveTo(30,-20,26,36);cx.lineTo(-26,36);cx.quadraticCurveTo(-30,-20,0,-50);cx.fill();
       cx.fillStyle='#E8743B';cx.fillRect(-26,22,52,10)}
@@ -2365,7 +2514,11 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
   const drawGate=(g,i,y)=>{const w=roadW()/3-16,x=laneX(i)-w/2,h=96;cx.save();if(SAF.gates.hit>=0&&SAF.gates.hit!==i)cx.globalAlpha=.35;
     cx.fillStyle='rgba(31,48,68,.18)';rr(x,y-h/2+6,w,h,18);cx.fill();cx.fillStyle='#FFFDF7';rr(x,y-h/2,w,h,18);cx.fill();
     cx.lineWidth=4;cx.strokeStyle=SAF.gates.hit===i?(g.ok?'#4CA774':'#E8556D'):'#BFDCE3';rr(x,y-h/2,w,h,18);cx.stroke();
-    emo(g.e,laneX(i),y-(g.t?10:0),g.t?44:56);if(g.t){cx.fillStyle='#1F3044';cx.font='800 17px '+getComputedStyle(document.body).getPropertyValue('--body');cx.fillText(g.t,laneX(i),y+32)}
+    if(XM){cx.fillStyle='#C8323A';cx.beginPath();cx.moveTo(x-6,y-h/2+4);cx.lineTo(laneX(i),y-h/2-30);cx.lineTo(x+w+6,y-h/2+4);cx.fill();cx.fillRect(x+w*.7,y-h/2-28,12,20);
+      cx.fillStyle='#fff';cx.fillRect(x+w*.7-2,y-h/2-30,16,5)}
+    if(g.big){cx.fillStyle='#1F3044';cx.font='800 54px '+getComputedStyle(document.body).getPropertyValue('--display');cx.textAlign='center';cx.textBaseline='middle';cx.fillText(g.e,laneX(i),y+2)}
+    else if(g.row)emo(g.e,laneX(i),y,Math.min(30,(w-12)/g.row));
+    else emo(g.e,laneX(i),y-(g.t?10:0),g.t?44:56);if(g.t){cx.fillStyle='#1F3044';cx.font='800 17px '+getComputedStyle(document.body).getPropertyValue('--body');cx.fillText(g.t,laneX(i),y+32)}
     cx.fillStyle='#8A5A3C';cx.fillRect(x+8,y+h/2,6,14);cx.fillRect(x+w-14,y+h/2,6,14);cx.restore()};
   let last=performance.now();
   const frame=now=>{if(!alive())return;raf=requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000)*SAF.speed;last=now;
@@ -2373,7 +2526,7 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
     SAF.x+=(laneX(SAF.lane)-SAF.x)*Math.min(1,dt*10);if(SAF.shake>0)SAF.shake-=dt;
     cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=th.g;cx.fillRect(0,0,W,H);
     const rw=roadW(),rx=(W-rw)/2;cx.fillStyle=th.r;cx.fillRect(rx,0,rw,H);
-    cx.strokeStyle=th.v==='boat'?'rgba(255,255,255,.5)':'rgba(255,255,255,.75)';cx.lineWidth=5;cx.setLineDash(th.v==='boat'?[20,40]:[34,30]);cx.lineDashOffset=-SAF.scroll;
+    cx.strokeStyle=th.v==='boat'?'rgba(255,255,255,.5)':th.v==='sleigh'?'rgba(110,140,185,.55)':'rgba(255,255,255,.75)';cx.lineWidth=5;cx.setLineDash(th.v==='boat'?[20,40]:[34,30]);cx.lineDashOffset=-SAF.scroll;
     for(const k of[1,2]){cx.beginPath();cx.moveTo(rx+rw/3*k,0);cx.lineTo(rx+rw/3*k,H);cx.stroke()}cx.setLineDash([]);
     cx.fillStyle='rgba(0,0,0,.08)';cx.fillRect(rx-6,0,6,H);cx.fillRect(rx+rw,0,6,H);
     const edge=rx;for(const d of SAF.deco){if(moving)d.y+=sp*dt;if(d.y>H+40){d.y=-40-Math.random()*80;d.e=pick(th.side);d.o=Math.random()}
@@ -2384,26 +2537,209 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
     SAF.gems=SAF.gems.filter(g=>g.y<H+40&&!g.got);
     if(SAF.gates){const G=SAF.gates;if(moving&&!G.hold)G.y+=sp*dt;G.list.forEach((g,i)=>drawGate(g,i,G.y));
       if(G.hit<0&&G.y>=cy-40){G.hit=SAF.lane;const g=G.list[SAF.lane];if(g.ok)right(g);else wrong(g)}}
-    if(SAF.done)emo('🏁',W/2,cy-110,60);
+    if(SAF.snow){cx.fillStyle='rgba(255,255,255,.9)';for(const f of SAF.snow){f.y+=f.v*dt*(moving?1.6:1);if(f.y>1.02){f.y=-.02;f.x=Math.random()}cx.beginPath();cx.arc(f.x*W,f.y*H,f.r,0,7);cx.fill()}}
+    if(SAF.done)emo(XM?'🏠':'🏁',W/2,cy-110,60);
     drawCar(SAF.x,cy);
     SAF.fx=SAF.fx.filter(p=>(p.t+=dt)<1.2);for(const p of SAF.fx){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;cx.globalAlpha=1-p.t/1.2;emo(p.e,p.x,p.y,22)}cx.globalAlpha=1};
   raf=requestAnimationFrame(frame);
-  banT.textContent='Get ready! Steer into the right sign.';banE.hidden=true;
-  pop.innerHTML='';pop.className='safpop';const sc=el('div','safcard');sc.append(el('div','ce','📱🚙'),el('b','','Tilt to steer!'),el('p','','Hold the iPad in front of you. Lean it left or right to drive into the right sign.'));
-  const sb=el('button','btn go townnext','Start driving 🚙');sc.append(sb);pop.append(sc);pop.hidden=false;say('Tilt the iPad to steer!');
-  sb.onclick=async()=>{sfx.tap();sb.disabled=true;await startDrive(sc);if(!alive())return;pop.hidden=true;await say('Get ready! Steer into the right sign.');if(!alive())return;SAF.paused=false;setTimeout(ask,600)}}
+  const ready=XM?'Get ready! Fly to the right house.':'Get ready! Steer into the right sign.';banT.textContent=ready;banE.hidden=true;
+  pop.innerHTML='';pop.className='safpop';const sc=el('div','safcard');sc.append(el('div','ce',XM?'📱🛷':'📱🚙'),el('b','','Tilt to steer!'),el('p','',XM?'Hold the iPad in front of you. Lean it left or right to fly the sleigh to the right house.':'Hold the iPad in front of you. Lean it left or right to drive into the right sign.'));
+  const sb=el('button','btn go townnext',XM?'Start flying 🛷':'Start driving 🚙');sc.append(sb);pop.append(sc);pop.hidden=false;say('Tilt the iPad to steer!');
+  sb.onclick=async()=>{sfx.tap();sb.disabled=true;await startDrive(sc);if(!alive())return;pop.hidden=true;await say(ready);if(!alive())return;SAF.paused=false;setTimeout(ask,600)}}
+
+/* ---------- Christmas ----------
+   From Dec 1 to Jan 6 the app dresses up for Christmas: snow on the home screen, Santa hats, twinkling lights, Christmas pictures
+   in the Art Studio. Grown-ups can force it on or off and turn the snow off (Settings). The Christmas games sit in the Games door:
+   Decorate the Tree (calm), Santa's Sleigh Ride (Safari Drive's tilt steering) and Elf Workshop (one step at a time),
+   plus an advent calendar on the home screen (one door a day, Dec 1 to 25). */
+const xmasDate=(d=new Date())=>d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6);
+const isXmas=()=>S.xmas==='on'||(S.xmas!=='off'&&xmasDate());
+const XMAS_IDS=['goTree','goSleigh','goElf','goAdvent'];
+const XMAS_DRAW=['a Christmas tree','a present','a candy cane','a stocking','an ornament','a gingerbread man','a reindeer','a Santa hat','a wreath','a mitten','a sled','a snow globe',
+  'a gingerbread house','Santa Claus','Christmas lights','holly','cookies and milk','a fireplace','a toy train','a bow','a bell','a snowman','a snowflake','a candle','a tree with presents','Santa’s sleigh'];
+/* Jingle Bells (a folk song from 1857, free for anyone to use), played on the little synth */
+function jingle(){if(!S.sound)return;const N=[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4]];let t=0;
+  N.forEach(([m,d])=>{const f=440*Math.pow(2,(m-69)/12);tone(f,d*.3,'triangle',.07,t);tone(f*2,d*.16,'sine',.025,t);t+=d*.2});bells(t)}
+function bells(at=0){for(let k=0;k<7;k++)tone(1900+rnd(700),.09,'sine',.025,at+k*.06)}
+const advYear=()=>{const d=new Date();return d.getMonth()===0?d.getFullYear()-1:d.getFullYear()};
+const advOpenTo=()=>{const d=new Date();return d.getMonth()===11?Math.min(25,d.getDate()):25};
+const advHas=k=>S.learn.includes('adv:'+advYear()+':'+k);
+const advDue=()=>{for(let k=1;k<=advOpenTo();k++)if(!advHas(k))return true;return false};
+/* the surprise behind each door: a picture he can then draw in the Art Studio */
+const ADVENT=['a snowflake','a stocking','a snowman','a bell','cookies and milk','a reindeer','a bow','a mitten','a candle','a sled','a candy cane','holly','an ornament',
+  'a Santa hat','a gingerbread man','Christmas lights','a snow globe','a wreath','a toy train','a present','a gingerbread house','a fireplace','Santa’s sleigh','Santa Claus','a tree with presents'];
+const advSay=n=>'It is '+n+'!';
+function applyXmas(){const on=isXmas(),b=document.body;b.classList.toggle('xmas',on);b.classList.toggle('nosnow',S.snow===false);
+  const sn=$('#snow');if(sn&&!sn.childElementCount)for(let k=0;k<26;k++){const f=el('i','',pick(['❄','❅','❆','•']));
+    f.style.left=(Math.random()*100).toFixed(1)+'%';f.style.animationDuration=(8+Math.random()*8).toFixed(1)+'s';f.style.animationDelay=(-Math.random()*16).toFixed(1)+'s';
+    f.style.fontSize=(12+rnd(16))+'px';f.style.opacity=(.55+Math.random()*.45).toFixed(2);sn.append(f)}
+  $('#gamesSub').textContent=on?'🎄 Christmas games!':'Safari · Lab · Town';
+  const a=$('#goAdvent'),d=new Date();if(a){a.querySelector('b').textContent=d.getMonth()===11&&d.getDate()<=25?'Day '+d.getDate():'Calendar';a.classList.toggle('due',on&&advDue())}}
+const xmasLines=()=>['Merry Christmas!','Ho ho ho! Thank you!','Surprise!','Not yet! Open it on its day.','Open today’s door!',...ADVENT.map(advSay),
+  'Let’s decorate the tree!','How many presents are under the tree?','Put the star on the top!','Now decorate it any way you like!','Your tree is full!','Your tree is beautiful!','Count again!',
+  ...['red','blue','gold','purple'].flatMap(c=>[2,3,4].map(n=>'Hang '+n+' '+c+' balls on the tree!')),...['red','blue','gold','purple'].map(c=>'Oops! Find a '+c+' ball.'),
+  ...TREE_KINDS.flatMap(([e,one,many])=>[[2,3].map(n=>'Hang '+n+' '+many+' on the tree!'),'Oops! Find '+one+'.']).flat(),
+  'Get ready! Fly to the right house.','Drop the present at house number','That is house number','All the presents are delivered!',
+  ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>'Find the house with the letter '+l+'!'),...[1,2,3,4].map(n=>'Find the house with '+n+(n>1?' stars!':' star!')),
+  'Welcome to the elf workshop!','Pick the wrapping paper!','Add a bow!','The box is full!','Santa says thank you!','Take it to house number',
+  ...ELF_TOYS.flatMap(([e,many])=>[2,3,4,5].map(n=>'Put '+n+' '+many+' in the box!'))];
+
+/* ---------- the advent calendar ---------- */
+function advPic(name,cls){const t=TRACE.find(x=>x[0]===name);const s=el('span',cls||'advpic');s.innerHTML='<svg viewBox="0 0 100 100"><path d="'+(t?t[1]:'')+'"/></svg>';return s}
+function openAdvent(){leaveGame();loadLearnPack();show('learn');$('#learnTitle').textContent='🗓️ Christmas Calendar';$('#starCount7').textContent='⭐ '+avail();
+  const A=$('#learnArea');A.innerHTML='';A.className='scroll advhub';const d=new Date(),to=advOpenTo();
+  const left=d.getMonth()===11&&d.getDate()<25?25-d.getDate():0;
+  A.append(el('div','advhead',left?(left===1?'1 more day until Christmas! 🎄':left+' more days until Christmas! 🎄'):'Merry Christmas! 🎄'));
+  const g=el('div','advgrid');
+  for(let k=1;k<=25;k++){const has=advHas(k),lock=k>to,b=el('button','adv'+(has?' open':'')+(lock?' lock':'')+(!has&&!lock?' due':'')+(k===25?' big':''));
+    b.setAttribute('aria-label','Door '+k);
+    if(has){b.append(advPic(ADVENT[k-1]),el('small','',k))}else{b.append(el('b','',k));if(lock)b.append(el('small','','🔒'))}
+    b.onclick=()=>{if(lock){sfx.oops();toast('Door '+k+' opens on December '+k+'.');say('Not yet! Open it on its day.');return}sfx.tap();if(has)advShow(k,false);else{b.classList.add('swing');bells();setTimeout(()=>advShow(k,true),550)}};
+    g.append(b)}
+  A.append(g);if(advDue())say('Open today’s door!')}
+function advShow(k,fresh){const name=ADVENT[k-1];let r='';if(fresh){S.learn.push('adv:'+advYear()+':'+k);S.stars++;save();r='first'}
+  const o=el('div','over advpop'),c=el('div','safcard');c.append(el('div','ribbon','Day '+k),advPic(name,'advbig'),el('b','',name[0].toUpperCase()+name.slice(1)));
+  if(r)c.append(el('div','campstar','⭐ +1 star'));
+  const row=el('div','pick'),dr=el('button','btn','✏️ Draw it'),ok=el('button','btn go','OK');row.append(dr,ok);c.append(row);o.append(c);document.body.append(o);
+  const close=()=>{o.remove();hush()};ok.onclick=()=>{sfx.tap();close();openAdvent()};dr.onclick=()=>{sfx.tap();close();openStudio(name)};
+  if(k===25){jingle();for(let j=0;j<16;j++){const s=el('span','spark',pick(['⭐','❄️','🎁']));s.style.setProperty('--dx',(Math.cos(j)*170)+'px');s.style.setProperty('--dy',(Math.sin(j)*170)+'px');c.append(s);setTimeout(()=>s.remove(),1100)}}
+  say(...(fresh?['Surprise!',advSay(name)]:[advSay(name)]),...(k===25?['Merry Christmas!']:[]))}
+
+/* ---------- Decorate the Tree ----------
+   A big tree and one short job at a time: hang a number of balls of one color, finish a light pattern, count the presents,
+   put the star on top (the tree lights up and plays Jingle Bells). Then he can decorate freely, and the finished tree is saved
+   to My Pictures. Wrong taps never hang anything, so the count on the tree is always right. */
+const TREE_SPOTS=[[50,27],[42,34],[58,34],[50,47],[36,53],[64,53],[42,62],[58,62],[28,76],[42,72],[58,72],[72,76],[50,81]];
+const BALL={red:'#E23B3B',blue:'#2F6FD6',gold:'#F2B620',purple:'#9A4FD0'};
+const TREE_KINDS=[['🔔','a bell','bells'],['🎀','a bow','bows'],['❄️','a snowflake','snowflakes'],['🍪','a cookie','cookies']];
+const LIGHTS={red:'#FF4D4D',green:'#3DDC6B',blue:'#4DA3FF',yellow:'#FFD84D'};
+function ornEl(o){const s=el('span','orn'+(o.ball?' ball':''));if(o.ball)s.style.setProperty('--c',BALL[o.ball]);else s.textContent=o.e;return s}
+function openTree(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===gen;show('learn');$('#learnTitle').textContent='🎄 Decorate the Tree';$('#starCount7').textContent='⭐ '+avail();
+  const A=$('#learnArea');A.innerHTML='';A.className='area labarea treearea';
+  const ban=el('div','safban'),banT=el('b'),again=el('button','btn round','🔊');again.setAttribute('aria-label','Say it again');ban.append(banT,again);
+  const dots=el('div','safprog'),stage=el('div','labstage treestage'),ctl=el('div','labctl'),back=el('button','btn','← Games');back.onclick=()=>{sfx.tap();openDoor('games')};
+  A.append(dots,ban,stage,ctl,back);let last=[];const talk=(...p)=>{last=p;return say(...p)};again.onclick=()=>{sfx.tap();say(...last)};
+  const box=el('div','treebox');stage.append(box);
+  box.insertAdjacentHTML('beforeend','<svg class="treesvg" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="84" width="12" height="11" rx="2" fill="#8A5A3C"/>'+
+    '<polygon points="50,40 12,86 88,86" fill="#2E8B57"/><polygon points="50,21 21,62 79,62" fill="#38A169"/><polygon points="50,8 31,40 69,40" fill="#48B97A"/>'+
+    '<path class="garl" d="M24 62Q50 74 77 60" fill="none" stroke="#F7E7A1" stroke-width="1.2" opacity="0"/><g class="bulbs"></g></svg>');
+  const used=TREE_SPOTS.map(()=>null);let placed=0;
+  const hang=o=>{const i=used.indexOf(null);if(i<0)return false;const s=ornEl(o);s.style.left=TREE_SPOTS[i][0]+'%';s.style.top=TREE_SPOTS[i][1]+'%';s.classList.add('drop');box.append(s);used[i]=o;placed++;tone(880+rnd(5)*90,.08);return true};
+  const cols=shuffle(Object.keys(BALL)),want=cols[0],n1=2+rnd(3),kind=pick(TREE_KINDS),n2=2+rnd(2),gifts=1+rnd(5);
+  const lc=shuffle(Object.keys(LIGHTS)).slice(0,2),plen=4+rnd(2),seq=[...Array(plen)].map((_,k)=>lc[k%2]),ans=lc[plen%2];
+  const tasks=['balls','pattern','kind','gifts','star'];tasks.forEach(()=>dots.append(el('i')));let t=0;
+  const tray=(items,on)=>{ctl.innerHTML='';const r=el('div','tray');items.forEach(o=>{const b=el('button','btn trayb');b.append(ornEl(o));b.setAttribute('aria-label',o.ball?o.ball+' ball':o.one);b.onclick=()=>on(o,b);r.append(b)});ctl.append(r);return r};
+  const next=()=>{if(!alive())return;dots.children[t].className='on';t++;setTimeout(()=>alive()&&run(),900)};
+  const counted=(n,goal)=>{banT.textContent=banT.textContent.replace(/ · .*$/,'')+' · '+n+' of '+goal;say(String(n))};
+  const run=()=>{const k=tasks[t];
+    if(k==='balls'){let got=0;const line='Hang '+n1+' '+want+' balls on the tree!';banT.textContent=line;talk(line);
+      tray(shuffle(cols.slice(0,3)).map(c=>({ball:c})),(o,b)=>{if(got>=n1)return;if(o.ball!==want){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Oops! Find a '+want+' ball.');return}
+        hang(o);got++;counted(got,n1);if(got===n1){sfx.good();next()}})}
+    if(k==='pattern'){banT.textContent='What comes next?';talk('What comes next?');ctl.innerHTML='';const row=el('div','pat');
+      seq.forEach(c=>{const s=el('i','bulb');s.style.setProperty('--c',LIGHTS[c]);row.append(s)});row.append(el('i','bulb q','?'));ctl.append(row);
+      const ch=el('div','tray');shuffle(lc).forEach(c=>{const b=el('button','btn trayb');const s=el('i','bulb');s.style.setProperty('--c',LIGHTS[c]);b.append(s);b.setAttribute('aria-label',c+' light');
+        b.onclick=()=>{if(c!==ans){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Try again!');return}
+          sfx.good();row.lastChild.textContent='';row.lastChild.classList.remove('q');row.lastChild.style.setProperty('--c',LIGHTS[c]);
+          const svg=box.querySelector('.treesvg'),g=svg.querySelector('.bulbs');svg.querySelector('.garl').setAttribute('opacity','1');
+          for(let j=0;j<9;j++){const u=j/8,x=(1-u)*(1-u)*24+2*u*(1-u)*50+u*u*77,y=(1-u)*(1-u)*62+2*u*(1-u)*74+u*u*60,c2=lc[j%2];
+            g.insertAdjacentHTML('beforeend',`<circle cx="${x.toFixed(1)}" cy="${(y+1.6).toFixed(1)}" r="1.9" fill="${LIGHTS[c2]}" style="animation-delay:${(j*.17).toFixed(2)}s"/>`)}
+          next()};ch.append(b)});ctl.append(ch)}
+    if(k==='kind'){let got=0;const line='Hang '+n2+' '+kind[2]+' on the tree!';banT.textContent=line;talk(line);
+      tray(shuffle([kind,...sample(TREE_KINDS.filter(x=>x!==kind),2)]).map(x=>({e:x[0],one:x[1]})),(o,b)=>{if(got>=n2)return;if(o.e!==kind[0]){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Oops! Find '+kind[1]+'.');return}
+        hang(o);got++;counted(got,n2);if(got===n2){sfx.good();next()}})}
+    if(k==='gifts'){const line='How many presents are under the tree?';banT.textContent=line;talk(line);
+      for(let j=0;j<gifts;j++){const g=el('span','gift','🎁');g.style.left=(50+(j-(gifts-1)/2)*15)+'%';g.style.animationDelay=(j*.12)+'s';box.append(g)}
+      ctl.innerHTML='';const r=el('div','tray');const opts=shuffle([gifts,...sample([1,2,3,4,5].filter(x=>x!==gifts),2)]);
+      opts.forEach(v=>{const b=el('button','btn trayb num',String(v));b.onclick=()=>{if(v!==gifts){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Count again!');return}sfx.good();say(String(v));next()};r.append(b)});ctl.append(r)}
+    if(k==='star'){const line='Put the star on the top!';banT.textContent=line;talk(line);ctl.innerHTML='';const b=el('button','btn trayb starb','⭐');b.setAttribute('aria-label','The star');ctl.append(b);
+      b.onclick=async()=>{b.disabled=true;dots.children[t].className='on';const s=el('span','topstar','⭐');box.append(s);stage.classList.add('lit');jingle();
+        banT.textContent='Merry Christmas!';await talk('Merry Christmas!');if(alive())free()}}};
+  /* free decorating, then All done */
+  const free=()=>{const line='Now decorate it any way you like!';banT.textContent=line;talk(line);
+    const all=[...Object.keys(BALL).map(c=>({ball:c})),...TREE_KINDS.map(x=>({e:x[0],one:x[1]}))];
+    tray(all,o=>{if(!hang(o)){sfx.oops();say('Your tree is full!');banT.textContent='Your tree is full!'}});
+    const dn=el('button','btn go labact','All done ⭐');ctl.append(dn);dn.onclick=()=>{sfx.tap();finish()}};
+  const finish=()=>{const r=earnStar('xmas:tree');let saved=false;try{saveArt(treePic(used,lc,gifts));saved=true}catch(e){logErr(e)}sfx.win();bells(.5);
+    banT.textContent='Your tree is beautiful!';ctl.innerHTML='';const c=el('div','labwin');c.append(el('div','ce','🎄'),el('b','','Your tree is beautiful!'));
+    if(r)c.append(el('div','campstar','⭐ +1 star'));if(saved)c.append(el('p','','🖼️ Saved to My Pictures'));stage.append(c);
+    const ag=el('button','btn go','Decorate again ↻');ag.onclick=()=>{sfx.tap();openTree()};ctl.append(ag);
+    $('#starCount7').textContent='⭐ '+avail();talk('Your tree is beautiful!').then(()=>{if(r&&alive())say('You earned a star!')})};
+  banT.textContent='Let’s decorate the tree!';talk('Let’s decorate the tree!').then(()=>{if(alive())run()})}
+/* draws the finished tree as a picture for My Pictures */
+function treePic(used,lc,gifts){const W=720,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),P=v=>v*W/100;
+  const g=x.createLinearGradient(0,0,0,W);g.addColorStop(0,'#1D2D55');g.addColorStop(1,'#3C5A92');x.fillStyle=g;x.fillRect(0,0,W,W);
+  x.fillStyle='#F4F8FF';x.beginPath();x.ellipse(P(50),P(98),P(60),P(10),0,0,7);x.fill();
+  for(let k=0;k<40;k++){x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(Math.random()*W,Math.random()*W*.8,1+Math.random()*2.5,0,7);x.fill()}
+  x.fillStyle='#8A5A3C';x.fillRect(P(44),P(84),P(12),P(11));
+  [[[50,40],[12,86],[88,86],'#2E8B57'],[[50,21],[21,62],[79,62],'#38A169'],[[50,8],[31,40],[69,40],'#48B97A']].forEach(([a,b,d,f])=>{x.fillStyle=f;x.beginPath();x.moveTo(P(a[0]),P(a[1]));x.lineTo(P(b[0]),P(b[1]));x.lineTo(P(d[0]),P(d[1]));x.fill()});
+  x.strokeStyle='#F7E7A1';x.lineWidth=3;x.beginPath();x.moveTo(P(24),P(62));x.quadraticCurveTo(P(50),P(74),P(77),P(60));x.stroke();
+  for(let j=0;j<9;j++){const u=j/8,px=(1-u)*(1-u)*24+2*u*(1-u)*50+u*u*77,py=(1-u)*(1-u)*62+2*u*(1-u)*74+u*u*60;x.fillStyle=LIGHTS[lc[j%2]];x.beginPath();x.arc(P(px),P(py+1.6),P(1.9),0,7);x.fill()}
+  const ef=getComputedStyle(document.body).getPropertyValue('--emoji');x.textAlign='center';x.textBaseline='middle';
+  used.forEach((o,i)=>{if(!o)return;const [sx,sy]=TREE_SPOTS[i];if(o.ball){x.fillStyle=BALL[o.ball];x.beginPath();x.arc(P(sx),P(sy),P(3.6),0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(P(sx-1.2),P(sy-1.2),P(1.1),0,7);x.fill()}
+    else{x.fillStyle='#000';x.font=P(7)+'px '+ef;x.fillText(o.e,P(sx),P(sy))}});
+  x.fillStyle='#000';x.font=P(11)+'px '+ef;x.fillText('⭐',P(50),P(8));x.font=P(9)+'px '+ef;for(let j=0;j<gifts;j++)x.fillText('🎁',P(50+(j-(gifts-1)/2)*15),P(92));
+  const u=c.toDataURL('image/jpeg',.85);try{freeCanvas(c)}catch(e){}return u}
+
+/* ---------- Elf Workshop ----------
+   Three presents. Each one is the same four steps, always in the same order: count the toys into the box (the box closes
+   by itself at the right number), pick wrapping paper (any choice is right), add a bow, and take it to the house whose
+   number matches how many toys are inside. */
+const ELF_TOYS=[['🧸','teddy bears'],['🚗','toy cars'],['⚽','balls'],['🦖','dinosaurs'],['🚂','trains'],['🤖','robots'],
+  ['🦆','rubber ducks'],['🥁','drums'],['🪁','kites'],['🏀','basketballs']];
+const PAPERS=[['Red stripes','repeating-linear-gradient(45deg,#E23B3B 0 12px,#fff 12px 20px)'],['Green dots','radial-gradient(circle,#fff 4px,transparent 5px) 0 0/22px 22px,#2E8B57'],
+  ['Blue stars','radial-gradient(circle,#FFD84D 3px,transparent 4px) 0 0/18px 18px,#2F6FD6'],['Gold','linear-gradient(135deg,#F7D35C,#E0A526)'],['Purple swirl','repeating-radial-gradient(circle at 30% 30%,#9A4FD0 0 8px,#C9A2EC 8px 14px)']];
+function openElf(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===gen;show('learn');$('#learnTitle').textContent='🧝 Elf Workshop';$('#starCount7').textContent='⭐ '+avail();
+  const A=$('#learnArea');A.innerHTML='';A.className='area labarea';
+  const ban=el('div','safban'),banT=el('b'),again=el('button','btn round','🔊');again.setAttribute('aria-label','Say it again');ban.append(banT,again);
+  const dots=el('div','safprog'),stage=el('div','labstage elfstage'),ctl=el('div','labctl'),back=el('button','btn','← Games');back.onclick=()=>{sfx.tap();openDoor('games')};
+  A.append(dots,ban,stage,ctl,back);let last=[];const talk=(...p)=>{last=p;return say(...p)};again.onclick=()=>{sfx.tap();say(...last)};
+  const ROUNDS=3,toys=sample(ELF_TOYS,ROUNDS);let r=0;for(let k=0;k<ROUNDS;k++)dots.append(el('i'));
+  const steps=el('div','elfsteps');['🧸 Count','🎁 Wrap','🎀 Bow','🏠 Deliver'].forEach(s=>steps.append(el('span','',s)));A.insertBefore(steps,stage);
+  const stepOn=i=>[...steps.children].forEach((s,k)=>s.className=k<i?'did':k===i?'on':'');
+  const present=()=>{if(!alive())return;if(r>=ROUNDS)return done();const [e,many]=toys[r],n=2+rnd(4);let got=0;stage.innerHTML='';ctl.innerHTML='';stepOn(0);
+    const shelf=el('div','elfshelf'),bx=el('div','elfbox'),inside=el('div','elfin');bx.append(inside,el('i','flap l'),el('i','flap r'));stage.append(shelf,bx);
+    const line='Put '+n+' '+many+' in the box!';banT.textContent=line;talk(line);
+    for(let k=0;k<n+2;k++){const t=el('button','elftoy',e);t.setAttribute('aria-label',many);t.onclick=()=>{if(got>=n){sfx.oops();say('The box is full!');return}
+      got++;t.classList.add('gone');t.disabled=true;inside.append(el('span','',e));tone(660+got*90,.1);say(String(got));banT.textContent=line+' · '+got+' of '+n;
+      if(got===n){bx.classList.add('shut');sfx.good();setTimeout(()=>alive()&&wrap(),1300)}};shelf.append(t)}
+    const wrap=()=>{stepOn(1);shelf.classList.add('away');banT.textContent='Pick the wrapping paper!';talk('Pick the wrapping paper!');ctl.innerHTML='';
+      sample(PAPERS,3).forEach(([nm,bg])=>{const b=el('button','btn paper');b.style.background=bg;b.setAttribute('aria-label',nm);b.onclick=()=>{sfx.good();bx.style.background=bg;bx.classList.add('wrapped');ctl.innerHTML='';setTimeout(()=>alive()&&bow(),700)};ctl.append(b)})};
+    const bow=()=>{stepOn(2);banT.textContent='Add a bow!';talk('Add a bow!');ctl.innerHTML='';const b=el('button','btn trayb starb','🎀');b.setAttribute('aria-label','Bow');ctl.append(b);
+      b.onclick=()=>{b.disabled=true;sfx.good();bells();bx.append(el('span','elfbow','🎀'));setTimeout(()=>alive()&&deliver(),800)}};
+    const deliver=()=>{stepOn(3);const pre='Take it to house number';banT.textContent=pre+' '+n+'!';talk(pre,String(n));ctl.innerHTML='';
+      bx.classList.add('small');const st=el('div','elfstreet'),nums=shuffle([n,...sample([1,2,3,4,5,6].filter(x=>x!==n),2)]);stage.append(st);
+      nums.forEach(v=>{const h=el('button','elfhouse');h.append(el('span','roof'),el('span','wall'),el('b','',String(v)));h.setAttribute('aria-label','House '+v);
+        h.onclick=async()=>{if(v!==n){sfx.oops();h.classList.add('nope');setTimeout(()=>h.classList.remove('nope'),400);say('That is house number',String(v));return}
+          st.querySelectorAll('.elfhouse').forEach(x=>x.disabled=true);h.classList.add('yes');bx.classList.add('fly');sfx.good();bells();addGems(3);
+          banT.textContent='Ho ho ho! Thank you! +3 💎';dots.children[r].className='on';await talk('Ho ho ho! Thank you!');r++;setTimeout(()=>alive()&&present(),600)};st.append(h)})}};
+  const done=()=>{stepOn(4);const res=earnStar('xmas:elf');sfx.win();jingle();banT.textContent='Santa says thank you!';stage.innerHTML='';
+    const c=el('div','labwin');c.append(el('div','ce','🎅'),el('b','','Santa says thank you!'),el('div','camprow','🎁🎁🎁'));if(res)c.append(el('div','campstar','⭐ +1 star'));stage.append(c);
+    ctl.innerHTML='';const ag=el('button','btn go','Play again ↻');ag.onclick=()=>{sfx.tap();openElf()};ctl.append(ag);
+    $('#starCount7').textContent='⭐ '+avail();talk('Santa says thank you!').then(()=>{if(res&&alive())say('You earned a star!')})};
+  banT.textContent='Welcome to the elf workshop!';talk('Welcome to the elf workshop!').then(()=>{if(alive())present()})}
+
+/* ---------- Santa's Sleigh Ride: questions (the driving itself is Safari Drive, see safDrive) ---------- */
+function sleighQs(){const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),out=[];
+  const three=(all,ans)=>shuffle([ans,...sample(all.filter(x=>x!==ans),2)]);
+  for(let k=0;k<3;k++){const n=1+rnd(10);out.push({text:'Drop the present at house number '+n+'!',parts:['Drop the present at house number',String(n)],gates:three([1,2,3,4,5,6,7,8,9,10],n).map(v=>({e:String(v),big:1,ok:v===n,name:'house '+v}))})}
+  for(let k=0;k<3;k++){const l=pick(L);out.push({text:'Find the house with the letter '+l+'!',parts:['Find the house with the letter '+l+'!'],gates:three(L,l).map(v=>({e:v,big:1,ok:v===l,name:'the letter '+v}))})}
+  for(let k=0;k<2;k++){const n=1+rnd(4),t='Find the house with '+n+(n>1?' stars!':' star!');out.push({text:t,parts:[t],gates:three([1,2,3,4],n).map(v=>({e:'⭐'.repeat(v),row:v,ok:v===n,name:v+(v>1?' stars':' star')}))})}
+  return shuffle(out)}
 
 $('#goNat').onclick=()=>{sfx.tap();openSafari()};
+$('#goTree').onclick=()=>{sfx.tap();openTree()};$('#goSleigh').onclick=()=>{sfx.tap();loadLearnPack();safDrive('sleigh')};$('#goElf').onclick=()=>{sfx.tap();openElf()};$('#goAdvent').onclick=()=>{sfx.tap();openAdvent()};
 $('#goSoc').onclick=()=>{sfx.tap();openTown()};
 
-function openHome(){try{stopMic()}catch(e){}leaveGame();show('home');applyHide();$('#homeStars').textContent=avail();$('#homeCash').textContent=usd(S.cash-S.paidOut);const c=nextLevel();$('#mapSub').textContent=c===0?'Start the trail':c>=N?'Play again':(c%PER===0?'Start the '+TRAILS[trailOf(c)].name:'Keep going · '+TRAILS[trailOf(c)].name.replace(' Trail','')+' stop '+(c%PER+1))}
-function drawSettings(){$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
+function openHome(){try{stopMic()}catch(e){}leaveGame();show('home');applyXmas();applyHide();$('#homeStars').textContent=avail();$('#homeCash').textContent=usd(S.cash-S.paidOut);const c=nextLevel();$('#mapSub').textContent=c===0?'Start the trail':c>=N?'Play again':(c%PER===0?'Start the '+TRAILS[trailOf(c)].name:'Keep going · '+TRAILS[trailOf(c)].name.replace(' Trail','')+' stop '+(c%PER+1))}
+function drawSettings(){$('#setXmas').textContent='Christmas look: '+({on:'On',off:'Off'}[S.xmas]||'Automatic (Dec 1 to Jan 6)');$('#setSnow').textContent='Falling snow: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
   $('#setExport').hidden=!(window.claude&&window.claude.use);
   {const y=$('#setSync');y.hidden=!SYNC_URL;y.textContent=familyCode?'Saving to the family server: on':'Save on every device: off'}
   drawHide();$('#setRate').textContent='Trade rate: '+S.rate+(S.rate===1?' star':' stars')+' = $1';$('#setCap').textContent=S.replayCap?'Replay stars: up to '+S.replayCap+' a day':'Replay stars: off';
   const o=S.cash-S.paidOut,p=$('#setPay');delete p.dataset.arm;p.textContent=o>0?'Owed: '+usd(o)+' · tap when paid':'Nothing owed right now'}
 $('#setTilt').onclick=()=>{try{localStorage.removeItem(KEY+'-tilt')}catch(e){}for(const k in safCalMem)delete safCalMem[k];toast('Next drive will ask him to lean left again.')};
 $('#setRate').onclick=()=>{const o=[1,2,5,10,20];S.rate=o[(o.indexOf(S.rate)+1)%o.length];save();drawSettings()};
+$('#setXmas').onclick=()=>{const o=['auto','on','off'];S.xmas=o[(o.indexOf(S.xmas||'auto')+1)%3];save();applyXmas();drawSettings()};
+$('#setSnow').onclick=()=>{S.snow=S.snow===false;save();applyXmas();drawSettings()};
 $('#setCap').onclick=()=>{const o=[0,3,5,10];S.replayCap=o[(o.indexOf(S.replayCap)+1)%o.length];save();drawSettings()};
 $('#setPay').onclick=e=>{const o=S.cash-S.paidOut;if(o<=0)return;if(!e.target.dataset.arm){e.target.dataset.arm=1;e.target.textContent='Tap again: I paid '+usd(o);return}S.paidOut=S.cash;save();drawSettings();toast('Marked as paid')};
 /* family server panel */
@@ -2468,10 +2804,10 @@ $('#goPics').onclick=()=>{leaveGame();openPics()};$('#picsBack').onclick=openStu
 /* ---------- Home doors ----------
    The home screen has four big doors (Trail, Art, Learn, Games); Learn and Games each open a screen with three games.
    Fewer choices at a time is easier for him. Grown-ups can hide any door or game in Settings (S.hide). */
-const DOORS=[['goMap','▶️ Trail'],['goStudio','🎨 Art'],['goLearn','📚 Learn'],['goGames','🎮 Games'],['goAbc','🔤 ABC'],['goMath','🔢 Math'],['goUsa','🗺️ USA Map'],['goNat','🚙 Safari'],['goSci','🔬 Lab'],['goSoc','🏘️ Town']];
+const DOORS=[['goMap','▶️ Trail'],['goStudio','🎨 Art'],['goLearn','📚 Learn'],['goGames','🎮 Games'],['goAbc','🔤 ABC'],['goMath','🔢 Math'],['goUsa','🗺️ USA Map'],['goNat','🚙 Safari'],['goSci','🔬 Lab'],['goSoc','🏘️ Town'],['goTree','🎄 Tree'],['goSleigh','🛷 Sleigh'],['goElf','🧝 Elf'],['goAdvent','🗓️ Calendar']];
 function applyHide(){const h=S.hide||[];DOORS.forEach(([id])=>{const b=document.getElementById(id);if(b)b.hidden=h.includes(id)});
   /* a Learn or Games door with nothing left inside is hidden too */
-  for(const [door,kids] of [['goLearn',['goAbc','goMath','goUsa']],['goGames',['goNat','goSci','goSoc']]])if(kids.every(k=>h.includes(k)))$('#'+door).hidden=true}
+  for(const [door,kids] of [['goLearn',['goAbc','goMath','goUsa']],['goGames',['goNat','goSci','goSoc','goTree','goSleigh','goElf']]])if(kids.every(k=>h.includes(k)||(XMAS_IDS.includes(k)&&!isXmas())))$('#'+door).hidden=true}
 function drawHide(){const box=$('#setHide');box.innerHTML='';const h=S.hide||[];
   DOORS.forEach(([id,name])=>{const b=el('button','btn'+(h.includes(id)?' off':''),name);b.onclick=()=>{S.hide=h.includes(id)?h.filter(x=>x!==id):[...h,id];
     if(['goMap','goStudio','goLearn','goGames'].every(k=>S.hide.includes(k)))S.hide=S.hide.filter(x=>x!=='goMap');save();drawHide()};box.append(b)})}
