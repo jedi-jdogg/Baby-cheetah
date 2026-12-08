@@ -568,6 +568,8 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 .topstar{position:absolute;left:50%;top:9%;transform:translate(-50%,-50%);font:60px/1 var(--emoji);font-size:13cqh;animation:starin .8s cubic-bezier(.3,1.4,.5,1)}
 @keyframes starin{from{transform:translate(-50%,250%) scale(.4) rotate(-200deg)}}
 .lit .topstar{filter:drop-shadow(0 0 14px #FFD84D)}
+.gift.new{animation:giftdrop .7s backwards}
+@keyframes giftdrop{from{transform:translate(-50%,-260%);opacity:0}60%{opacity:1}}
 .gift{position:absolute;bottom:1%;transform:translateX(-50%);font:50px/1 var(--emoji);font-size:10cqh;animation:giftin .5s backwards}
 @keyframes giftin{from{transform:translate(-50%,-60%);opacity:0}}
 .tray{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -586,6 +588,7 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 .elfstage{background:linear-gradient(#FBEFD9,#F3DDB8)}
 .elfshelf{position:absolute;left:4%;top:8%;width:52%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .elftoy{border:0;background:rgba(255,255,255,.6);border-radius:16px;font:clamp(34px,6vh,58px)/1.25 var(--emoji);cursor:pointer;padding:0;transition:opacity .3s,transform .3s}
+.elftoy.nope{animation:wob .35s}
 .elftoy.gone{opacity:.12;transform:scale(.6)}
 .elfshelf.away{opacity:0;pointer-events:none;transition:opacity .5s}
 .elfbox{position:absolute;right:6%;bottom:10%;width:34%;aspect-ratio:1.1;background:#C99A5B;border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:all .6s}
@@ -597,6 +600,7 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 .elfbox.small{width:17%;right:41.5%;bottom:62%}
 .elfbox.fly{transform:translateY(120%) scale(.3);opacity:0}
 .elfstreet{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:space-around;padding:0 3%}
+.elfstreet.four .elfhouse{width:22%}
 .elfhouse{border:0;background:none;width:28%;cursor:pointer;display:flex;flex-direction:column;align-items:center;position:relative;padding:0}
 .elfhouse .roof{width:100%;height:0;padding-bottom:38%;background:#C8323A;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .elfhouse .wall{width:84%;height:0;padding-bottom:58%;background:#FFF3DC;border-radius:0 0 8px 8px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
@@ -2594,12 +2598,13 @@ function applyXmas(){const on=isXmas(),b=document.body;b.classList.toggle('xmas'
   const a=$('#goAdvent'),d=new Date();if(a){a.querySelector('b').textContent=d.getMonth()===11&&d.getDate()<=25?'Day '+d.getDate():'Calendar';a.classList.toggle('due',on&&advDue())}}
 const xmasLines=()=>['Merry Christmas!','Ho ho ho! Thank you!','Surprise!','Not yet! Open it on its day.','Open today’s door!',...ADVENT.map(advSay),
   'Let’s decorate the tree!','How many presents are under the tree?','Put the star on the top!','Now decorate it any way you like!','Your tree is full!','Your tree is beautiful!','Count again!',
-  ...['red','blue','gold','purple'].flatMap(c=>[2,3,4].map(n=>'Hang '+n+' '+c+' balls on the tree!')),...['red','blue','gold','purple'].map(c=>'Oops! Find a '+c+' ball.'),
-  ...TREE_KINDS.flatMap(([e,one,many])=>[[2,3].map(n=>'Hang '+n+' '+many+' on the tree!'),'Oops! Find '+one+'.']).flat(),
+  ...['red','blue','gold','purple'].flatMap(c=>[2,3,4,5].map(n=>'Hang '+n+' '+c+' balls on the tree!')),...['red','blue','gold','purple'].map(c=>'Oops! Find a '+c+' ball.'),
+  ...TREE_KINDS.flatMap(([e,one,many])=>[[2,3,4].map(n=>'Hang '+n+' '+many+' on the tree!'),'Oops! Find '+one+'.']).flat(),
+  ...[1,2,3].map(n=>'Santa brings '+n+' more '+(n>1?'presents':'present')+'! How many now?'),'Find the answer to','plus',
   'Get ready! Fly to the right house.','Drop the present at house number','That is house number','All the presents are delivered!',
-  ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>'Find the house with the letter '+l+'!'),...[1,2,3,4].map(n=>'Find the house with '+n+(n>1?' stars!':' star!')),
+  ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>'Find the house with the letter '+l+'!'),...[1,2,3,4,5].map(n=>'Find the house with '+n+(n>1?' stars!':' star!')),
   'Welcome to the elf workshop!','Pick the wrapping paper!','Add a bow!','The box is full!','Santa says thank you!','Take it to house number',
-  ...ELF_TOYS.flatMap(([e,many])=>[2,3,4,5].map(n=>'Put '+n+' '+many+' in the box!'))];
+  ...ELF_TOYS.flatMap(([e,many])=>[...[2,3,4,5,6,7].map(n=>'Put '+n+' '+many+' in the box!'),'Oops! Find the '+many+'.'])];
 
 /* ---------- the advent calendar ---------- */
 function advPic(name,cls){const t=TRACE.find(x=>x[0]===name);const s=el('span',cls||'advpic');s.innerHTML='<svg viewBox="0 0 100 100"><path d="'+(t?t[1]:'')+'"/></svg>';return s}
@@ -2642,32 +2647,37 @@ function openTree(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===gen;
     '<path class="garl" d="M24 62Q50 74 77 60" fill="none" stroke="#F7E7A1" stroke-width="1.2" opacity="0"/><g class="bulbs"></g></svg>');
   const used=TREE_SPOTS.map(()=>null);let placed=0;
   const hang=o=>{const i=used.indexOf(null);if(i<0)return false;const s=ornEl(o);s.style.left=TREE_SPOTS[i][0]+'%';s.style.top=TREE_SPOTS[i][1]+'%';s.classList.add('drop');box.append(s);used[i]=o;placed++;tone(880+rnd(5)*90,.08);return true};
-  const cols=shuffle(Object.keys(BALL)),want=cols[0],n1=2+rnd(3),kind=pick(TREE_KINDS),n2=2+rnd(2),gifts=1+rnd(5);
-  const lc=shuffle(Object.keys(LIGHTS)).slice(0,2),plen=4+rnd(2),seq=[...Array(plen)].map((_,k)=>lc[k%2]),ans=lc[plen%2];
-  const tasks=['balls','pattern','kind','gifts','star'];tasks.forEach(()=>dots.append(el('i')));let t=0;
+  let cols=shuffle(Object.keys(BALL)),want=cols[0],n1=3+rnd(3),kind=pick(TREE_KINDS),n2=3+rnd(2),gifts=3+rnd(5),more=1+rnd(3);
+  const lc3=shuffle(Object.keys(LIGHTS)).slice(0,3),lc=pick([[0,1,2],[0,0,1],[0,1,1],[0,0,1,1]]).map(i=>lc3[i]),plen=lc.length+2+rnd(3),seq=[...Array(plen)].map((_,k)=>lc[k%lc.length]),ans=lc[plen%lc.length];
+  const tasks=['balls','pattern','kind','gifts','more','star'];tasks.forEach(()=>dots.append(el('i')));let t=0;
   const tray=(items,on)=>{ctl.innerHTML='';const r=el('div','tray');items.forEach(o=>{const b=el('button','btn trayb');b.append(ornEl(o));b.setAttribute('aria-label',o.ball?o.ball+' ball':o.one);b.onclick=()=>on(o,b);r.append(b)});ctl.append(r);return r};
   const next=()=>{if(!alive())return;dots.children[t].className='on';t++;setTimeout(()=>alive()&&run(),900)};
+  const gstep=n=>n>8?8:n>6?9.5:n>4?11:15,spread=()=>[...box.querySelectorAll('.gift')].forEach((g,j,a)=>g.style.left=(50+(j-(a.length-1)/2)*gstep(a.length))+'%');
+  const addGift=(j,cls)=>{const g=el('span','gift'+(cls?' '+cls:''),'🎁');g.style.animationDelay=(cls?(j-gifts)*.25:j*.12)+'s';box.append(g);spread()};
+  const numPick=ans=>{ctl.innerHTML='';const r=el('div','tray');const near=[ans-2,ans-1,ans+1,ans+2].filter(x=>x>0&&x<=12);
+    shuffle([ans,...sample(near,3)]).forEach(v=>{const b=el('button','btn trayb num',String(v));b.onclick=()=>{if(v!==ans){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Count again!');return}
+      r.querySelectorAll('button').forEach(x=>x.disabled=true);sfx.good();say(String(v));next()};r.append(b)});ctl.append(r)};
   const counted=(n,goal)=>{banT.textContent=banT.textContent.replace(/ · .*$/,'')+' · '+n+' of '+goal;say(String(n))};
   const run=()=>{const k=tasks[t];
     if(k==='balls'){let got=0;const line='Hang '+n1+' '+want+' balls on the tree!';banT.textContent=line;talk(line);
-      tray(shuffle(cols.slice(0,3)).map(c=>({ball:c})),(o,b)=>{if(got>=n1)return;if(o.ball!==want){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Oops! Find a '+want+' ball.');return}
+      tray(shuffle(cols).map(c=>({ball:c})),(o,b)=>{if(got>=n1)return;if(o.ball!==want){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Oops! Find a '+want+' ball.');return}
         hang(o);got++;counted(got,n1);if(got===n1){sfx.good();next()}})}
     if(k==='pattern'){banT.textContent='What comes next?';talk('What comes next?');ctl.innerHTML='';const row=el('div','pat');
       seq.forEach(c=>{const s=el('i','bulb');s.style.setProperty('--c',LIGHTS[c]);row.append(s)});row.append(el('i','bulb q','?'));ctl.append(row);
-      const ch=el('div','tray');shuffle(lc).forEach(c=>{const b=el('button','btn trayb');const s=el('i','bulb');s.style.setProperty('--c',LIGHTS[c]);b.append(s);b.setAttribute('aria-label',c+' light');
+      const ch=el('div','tray');shuffle(lc3).forEach(c=>{const b=el('button','btn trayb');const s=el('i','bulb');s.style.setProperty('--c',LIGHTS[c]);b.append(s);b.setAttribute('aria-label',c+' light');
         b.onclick=()=>{if(c!==ans){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Try again!');return}
           sfx.good();row.lastChild.textContent='';row.lastChild.classList.remove('q');row.lastChild.style.setProperty('--c',LIGHTS[c]);
           const svg=box.querySelector('.treesvg'),g=svg.querySelector('.bulbs');svg.querySelector('.garl').setAttribute('opacity','1');
-          for(let j=0;j<9;j++){const u=j/8,x=(1-u)*(1-u)*24+2*u*(1-u)*50+u*u*77,y=(1-u)*(1-u)*62+2*u*(1-u)*74+u*u*60,c2=lc[j%2];
+          for(let j=0;j<9;j++){const u=j/8,x=(1-u)*(1-u)*24+2*u*(1-u)*50+u*u*77,y=(1-u)*(1-u)*62+2*u*(1-u)*74+u*u*60,c2=lc[j%lc.length];
             g.insertAdjacentHTML('beforeend',`<circle cx="${x.toFixed(1)}" cy="${(y+1.6).toFixed(1)}" r="1.9" fill="${LIGHTS[c2]}" style="animation-delay:${(j*.17).toFixed(2)}s"/>`)}
           next()};ch.append(b)});ctl.append(ch)}
     if(k==='kind'){let got=0;const line='Hang '+n2+' '+kind[2]+' on the tree!';banT.textContent=line;talk(line);
-      tray(shuffle([kind,...sample(TREE_KINDS.filter(x=>x!==kind),2)]).map(x=>({e:x[0],one:x[1]})),(o,b)=>{if(got>=n2)return;if(o.e!==kind[0]){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Oops! Find '+kind[1]+'.');return}
+      tray(shuffle([...TREE_KINDS]).map(x=>({e:x[0],one:x[1]})),(o,b)=>{if(got>=n2)return;if(o.e!==kind[0]){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Oops! Find '+kind[1]+'.');return}
         hang(o);got++;counted(got,n2);if(got===n2){sfx.good();next()}})}
     if(k==='gifts'){const line='How many presents are under the tree?';banT.textContent=line;talk(line);
-      for(let j=0;j<gifts;j++){const g=el('span','gift','🎁');g.style.left=(50+(j-(gifts-1)/2)*15)+'%';g.style.animationDelay=(j*.12)+'s';box.append(g)}
-      ctl.innerHTML='';const r=el('div','tray');const opts=shuffle([gifts,...sample([1,2,3,4,5].filter(x=>x!==gifts),2)]);
-      opts.forEach(v=>{const b=el('button','btn trayb num',String(v));b.onclick=()=>{if(v!==gifts){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Count again!');return}sfx.good();say(String(v));next()};r.append(b)});ctl.append(r)}
+      for(let j=0;j<gifts;j++)addGift(j);numPick(gifts)}
+    if(k==='more'){const line='Santa brings '+more+' more '+(more>1?'presents':'present')+'! How many now?';banT.textContent=line;talk(line);
+      for(let j=gifts;j<gifts+more;j++)addGift(j,'new');gifts+=more;spread();numPick(gifts)}
     if(k==='star'){const line='Put the star on the top!';banT.textContent=line;talk(line);ctl.innerHTML='';const b=el('button','btn trayb starb','⭐');b.setAttribute('aria-label','The star');ctl.append(b);
       b.onclick=async()=>{b.disabled=true;dots.children[t].className='on';const s=el('span','topstar','⭐');box.append(s);stage.classList.add('lit');jingle();
         banT.textContent='Merry Christmas!';await talk('Merry Christmas!');if(alive())free()}}};
@@ -2690,16 +2700,16 @@ function treePic(used,lc,gifts){const W=720,c=document.createElement('canvas');c
   x.fillStyle='#8A5A3C';x.fillRect(P(44),P(84),P(12),P(11));
   [[[50,40],[12,86],[88,86],'#2E8B57'],[[50,21],[21,62],[79,62],'#38A169'],[[50,8],[31,40],[69,40],'#48B97A']].forEach(([a,b,d,f])=>{x.fillStyle=f;x.beginPath();x.moveTo(P(a[0]),P(a[1]));x.lineTo(P(b[0]),P(b[1]));x.lineTo(P(d[0]),P(d[1]));x.fill()});
   x.strokeStyle='#F7E7A1';x.lineWidth=3;x.beginPath();x.moveTo(P(24),P(62));x.quadraticCurveTo(P(50),P(74),P(77),P(60));x.stroke();
-  for(let j=0;j<9;j++){const u=j/8,px=(1-u)*(1-u)*24+2*u*(1-u)*50+u*u*77,py=(1-u)*(1-u)*62+2*u*(1-u)*74+u*u*60;x.fillStyle=LIGHTS[lc[j%2]];x.beginPath();x.arc(P(px),P(py+1.6),P(1.9),0,7);x.fill()}
+  for(let j=0;j<9;j++){const u=j/8,px=(1-u)*(1-u)*24+2*u*(1-u)*50+u*u*77,py=(1-u)*(1-u)*62+2*u*(1-u)*74+u*u*60;x.fillStyle=LIGHTS[lc[j%lc.length]];x.beginPath();x.arc(P(px),P(py+1.6),P(1.9),0,7);x.fill()}
   const ef=getComputedStyle(document.body).getPropertyValue('--emoji');x.textAlign='center';x.textBaseline='middle';
   used.forEach((o,i)=>{if(!o)return;const [sx,sy]=TREE_SPOTS[i];if(o.ball){x.fillStyle=BALL[o.ball];x.beginPath();x.arc(P(sx),P(sy),P(3.6),0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(P(sx-1.2),P(sy-1.2),P(1.1),0,7);x.fill()}
     else{x.fillStyle='#000';x.font=P(7)+'px '+ef;x.fillText(o.e,P(sx),P(sy))}});
-  x.fillStyle='#000';x.font=P(11)+'px '+ef;x.fillText('⭐',P(50),P(8));x.font=P(9)+'px '+ef;for(let j=0;j<gifts;j++)x.fillText('🎁',P(50+(j-(gifts-1)/2)*15),P(92));
+  x.fillStyle='#000';x.font=P(11)+'px '+ef;x.fillText('⭐',P(50),P(8));x.font=P(9)+'px '+ef;const gs=gifts>8?8:gifts>6?9.5:gifts>4?11:15;x.font=P(gifts>6?7.5:9)+'px '+ef;for(let j=0;j<gifts;j++)x.fillText('🎁',P(50+(j-(gifts-1)/2)*gs),P(92));
   const u=c.toDataURL('image/jpeg',.85);try{freeCanvas(c)}catch(e){}return u}
 
 /* ---------- Elf Workshop ----------
-   Three presents. Each one is the same four steps, always in the same order: count the toys into the box (the box closes
-   by itself at the right number), pick wrapping paper (any choice is right), add a bow, and take it to the house whose
+   Three presents. Each one is the same four steps, always in the same order: count the right toys into the box (other toys
+   are mixed in on the shelf; the box closes by itself at the right number), pick wrapping paper (any choice is right), add a bow, and take it to the house whose
    number matches how many toys are inside. */
 const ELF_TOYS=[['🧸','teddy bears'],['🚗','toy cars'],['⚽','balls'],['🦖','dinosaurs'],['🚂','trains'],['🤖','robots'],
   ['🦆','rubber ducks'],['🥁','drums'],['🪁','kites'],['🏀','basketballs']];
@@ -2713,18 +2723,19 @@ function openElf(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===gen;s
   const ROUNDS=3,toys=sample(ELF_TOYS,ROUNDS);let r=0;for(let k=0;k<ROUNDS;k++)dots.append(el('i'));
   const steps=el('div','elfsteps');['🧸 Count','🎁 Wrap','🎀 Bow','🏠 Deliver'].forEach(s=>steps.append(el('span','',s)));A.insertBefore(steps,stage);
   const stepOn=i=>[...steps.children].forEach((s,k)=>s.className=k<i?'did':k===i?'on':'');
-  const present=()=>{if(!alive())return;if(r>=ROUNDS)return done();const [e,many]=toys[r],n=2+rnd(4);let got=0;stage.innerHTML='';ctl.innerHTML='';stepOn(0);
+  const present=()=>{if(!alive())return;if(r>=ROUNDS)return done();const [e,many]=toys[r],n=3+rnd(5),[oe,omany]=pick(ELF_TOYS.filter(x=>x[0]!==e));let got=0;stage.innerHTML='';ctl.innerHTML='';stepOn(0);
     const shelf=el('div','elfshelf'),bx=el('div','elfbox'),inside=el('div','elfin');bx.append(inside,el('i','flap l'),el('i','flap r'));stage.append(shelf,bx);
     const line='Put '+n+' '+many+' in the box!';banT.textContent=line;talk(line);
-    for(let k=0;k<n+2;k++){const t=el('button','elftoy',e);t.setAttribute('aria-label',many);t.onclick=()=>{if(got>=n){sfx.oops();say('The box is full!');return}
+    shuffle([...Array(n+2).fill(e),...Array(3).fill(oe)]).forEach(te=>{const t=el('button','elftoy',te);t.setAttribute('aria-label',te===e?many:omany);t.onclick=()=>{if(got>=n){sfx.oops();say('The box is full!');return}
+      if(te!==e){sfx.oops();t.classList.add('nope');setTimeout(()=>t.classList.remove('nope'),400);say('Oops! Find the '+many+'.');return}
       got++;t.classList.add('gone');t.disabled=true;inside.append(el('span','',e));tone(660+got*90,.1);say(String(got));banT.textContent=line+' · '+got+' of '+n;
-      if(got===n){bx.classList.add('shut');sfx.good();setTimeout(()=>alive()&&wrap(),1300)}};shelf.append(t)}
+      if(got===n){bx.classList.add('shut');sfx.good();setTimeout(()=>alive()&&wrap(),1300)}};shelf.append(t)});
     const wrap=()=>{stepOn(1);shelf.classList.add('away');banT.textContent='Pick the wrapping paper!';talk('Pick the wrapping paper!');ctl.innerHTML='';
       sample(PAPERS,3).forEach(([nm,bg])=>{const b=el('button','btn paper');b.style.background=bg;b.setAttribute('aria-label',nm);b.onclick=()=>{sfx.good();bx.style.background=bg;bx.classList.add('wrapped');ctl.innerHTML='';setTimeout(()=>alive()&&bow(),700)};ctl.append(b)})};
     const bow=()=>{stepOn(2);banT.textContent='Add a bow!';talk('Add a bow!');ctl.innerHTML='';const b=el('button','btn trayb starb','🎀');b.setAttribute('aria-label','Bow');ctl.append(b);
       b.onclick=()=>{b.disabled=true;sfx.good();bells();bx.append(el('span','elfbow','🎀'));setTimeout(()=>alive()&&deliver(),800)}};
     const deliver=()=>{stepOn(3);const pre='Take it to house number';banT.textContent=pre+' '+n+'!';talk(pre,String(n));ctl.innerHTML='';
-      bx.classList.add('small');const st=el('div','elfstreet'),nums=shuffle([n,...sample([1,2,3,4,5,6].filter(x=>x!==n),2)]);stage.append(st);
+      bx.classList.add('small');const st=el('div','elfstreet four'),nums=shuffle([n,...sample([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n),3)]);stage.append(st);
       nums.forEach(v=>{const h=el('button','elfhouse');h.append(el('span','roof'),el('span','wall'),el('b','',String(v)));h.setAttribute('aria-label','House '+v);
         h.onclick=async()=>{if(v!==n){sfx.oops();h.classList.add('nope');setTimeout(()=>h.classList.remove('nope'),400);say('That is house number',String(v));return}
           st.querySelectorAll('.elfhouse').forEach(x=>x.disabled=true);h.classList.add('yes');bx.classList.add('fly');sfx.good();bells();addGems(3);
@@ -2736,11 +2747,12 @@ function openElf(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===gen;s
   banT.textContent='Welcome to the elf workshop!';talk('Welcome to the elf workshop!').then(()=>{if(alive())present()})}
 
 /* ---------- Santa's Sleigh Ride: questions (the driving itself is Safari Drive, see safDrive) ---------- */
-function sleighQs(){const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),out=[];
+function sleighQs(){const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),out=[],push=q=>!out.some(o=>o.text===q.text)&&out.push(q);  /* never the same question twice in one ride */
   const three=(all,ans)=>shuffle([ans,...sample(all.filter(x=>x!==ans),2)]);
-  for(let k=0;k<3;k++){const n=1+rnd(10);out.push({text:'Drop the present at house number '+n+'!',parts:['Drop the present at house number',String(n)],gates:three([1,2,3,4,5,6,7,8,9,10],n).map(v=>({e:String(v),big:1,ok:v===n,name:'house '+v}))})}
-  for(let k=0;k<3;k++){const l=pick(L);out.push({text:'Find the house with the letter '+l+'!',parts:['Find the house with the letter '+l+'!'],gates:three(L,l).map(v=>({e:v,big:1,ok:v===l,name:'the letter '+v}))})}
-  for(let k=0;k<2;k++){const n=1+rnd(4),t='Find the house with '+n+(n>1?' stars!':' star!');out.push({text:t,parts:[t],gates:three([1,2,3,4],n).map(v=>({e:'⭐'.repeat(v),row:v,ok:v===n,name:v+(v>1?' stars':' star')}))})}
+  for(let k=0,tr=0;k<2&&tr<60;tr++){const n=5+rnd(16);if(push({text:'Drop the present at house number '+n+'!',parts:['Drop the present at house number',String(n)],gates:three([...Array(20).keys()].map(x=>x+1).filter(x=>Math.abs(x-n)<=4),n).map(v=>({e:String(v),big:1,ok:v===n,name:'house '+v}))}))k++}
+  for(let k=0,tr=0;k<2&&tr<60;tr++){const l=pick(L);if(push({text:'Find the house with the letter '+l+'!',parts:['Find the house with the letter '+l+'!'],gates:three(L,l).map(v=>({e:v,big:1,ok:v===l,name:'the letter '+v}))}))k++}
+  for(let k=0,tr=0;k<2&&tr<60;tr++){const a=1+rnd(5),b=1+rnd(4),n=a+b;if(push({text:'Find the answer: '+a+' plus '+b+'!',parts:['Find the answer to',String(a),'plus',String(b)],gates:three([n-2,n-1,n+1,n+2].filter(x=>x>0).concat(n),n).map(v=>({e:String(v),big:1,ok:v===n,name:String(v)}))}))k++}
+  for(let k=0,tr=0;k<2&&tr<60;tr++){const n=2+rnd(4),t='Find the house with '+n+' stars!';if(push({text:t,parts:[t],gates:three([2,3,4,5],n).map(v=>({e:'⭐'.repeat(v),row:v,ok:v===n,name:v+(v>1?' stars':' star')}))}))k++}
   return shuffle(out)}
 
 $('#goNat').onclick=()=>{sfx.tap();openSafari()};
@@ -3053,7 +3065,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='416e334487',last=0;
+  var MINE='db0806a200',last=0;
   function check(){
     if(Date.now()-last<60000)return;last=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
