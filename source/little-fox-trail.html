@@ -58,7 +58,7 @@ h1,h2{font-family:var(--display);font-weight:800;margin:0;line-height:1.05;text-
 .d-trail{background:var(--fox)}.d-art{background:var(--berry)}.d-learn{background:#3F7FD1}.d-games{background:#2E9C97}
 .d-abc{background:var(--sun);color:var(--ink)}.d-math{background:#3F7FD1}.d-usa{background:#2E9C97}.d-nat{background:#C98A2E}.d-sci{background:#5BAE5B}.d-soc{background:#D9774A}
 #door{background:linear-gradient(#BFE6F2,var(--sky) 55%,#CFEBB8)}
-.doorgrid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:center;gap:18px;width:min(100%,760px);margin:0 auto;padding:16px}
+.doorgrid{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:safe center;gap:18px;width:min(100%,760px);margin:0 auto;padding:16px}
 .doorgrid[hidden]{display:none}
 .doorgrid .door{min-height:clamp(150px,24vh,240px)}
 .sethide{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -504,7 +504,7 @@ body.nosnow #snow{display:none}
   background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M12 70Q20 22 58 12Q86 6 92 42L80 46Q76 32 66 32Q50 36 46 70Z' fill='%23D62F35'/%3E%3Crect x='4' y='62' width='74' height='18' rx='9' fill='%23fff'/%3E%3Ccircle cx='88' cy='48' r='10' fill='%23fff'/%3E%3C/svg%3E")}
 #home .xmasline{color:#C8323A;font:800 clamp(1.2rem,3.2vw,1.6rem) var(--display);margin:-12px 0 -6px;max-width:none}
 body.xmas .d-trail{background:#D7443E}body.xmas .d-art{background:#2E8B57}body.xmas .d-learn{background:#C98A1E}body.xmas .d-games{background:#2F6DB5}
-.d-tree{background:#2E8B57}.d-sleigh{background:#C8323A}.d-elf{background:#B9772A}
+.d-tree{background:#2E8B57}.d-sleigh{background:#C8323A}.d-elf{background:#B9772A}.d-snow{background:#4A8FD1}
 body.xmas .door{position:relative}
 body.xmas .door::before{content:'';position:absolute;top:-7px;left:16px;right:16px;height:18px;background:#fff;border-radius:14px 14px 12px 12px/14px 14px 9px 9px;box-shadow:0 2px 0 rgba(31,48,68,.08)}
 .lights{position:relative;display:flex;justify-content:space-between;width:min(100%,560px);height:30px;margin:-10px 0 -12px;padding:0 6px}
@@ -537,6 +537,12 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 .advbig{display:block;width:min(46vw,200px);height:min(46vw,200px)}.advbig path{stroke-width:3}
 .advpop .safcard{position:relative}
 /* Decorate the Tree */
+.snowstage{background:linear-gradient(#9CC8EE,#DCEBF8);height:clamp(300px,52vh,580px)}
+.snowstage canvas{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:1}
+.snowstage.wave canvas{animation:snowwave 1.2s ease-in-out 2}
+@keyframes snowwave{25%{transform:translateX(-50%) rotate(-4deg)}75%{transform:translateX(-50%) rotate(4deg)}}
+.sball{display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#E3EEF8 60%,#BFD3E6);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.scarfb{display:block;width:52px;height:20px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--c) 0 10px,rgba(255,255,255,.55) 10px 14px)}
 .treestage{background:linear-gradient(#1D2D55,#3C5A92);height:clamp(300px,52vh,580px)}
 .treestage::before{content:'';position:absolute;left:-10%;right:-10%;bottom:-7%;height:17%;background:#F4F8FF;border-radius:50%}
 .treebox{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:1;height:100%;container-type:size}
@@ -621,6 +627,7 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
     <button class="door d-tree xonly" id="goTree"><span class="di">🎄</span><b>Decorate the Tree</b><small>Hang ornaments, light it up</small></button>
     <button class="door d-sleigh xonly" id="goSleigh"><span class="di">🛷</span><b>Sleigh Ride</b><small>Tilt to deliver presents</small></button>
     <button class="door d-elf xonly" id="goElf"><span class="di">🧝</span><b>Elf Workshop</b><small>Count, wrap and deliver</small></button>
+    <button class="door d-snow xonly" id="goSnow"><span class="di">⛄</span><b>Build a Snowman</b><small>Stack, count and dress him</small></button>
     <button class="door d-nat" id="goNat"><span class="di">🚙</span><b>Safari Drive</b><small>Animals and plants</small></button>
     <button class="door d-sci" id="goSci"><span class="di">🔬</span><b>Science Lab</b><small>Do experiments</small></button>
     <button class="door d-soc" id="goSoc"><span class="di">🏘️</span><b>My Town</b><small>Build a town, help people</small></button>
@@ -2558,7 +2565,7 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
    plus an advent calendar on the home screen (one door a day, Dec 1 to 25). */
 const xmasDate=(d=new Date())=>d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6);
 const isXmas=()=>S.xmas==='on'||(S.xmas!=='off'&&xmasDate());
-const XMAS_IDS=['goTree','goSleigh','goElf','goAdvent'];
+const XMAS_IDS=['goTree','goSleigh','goElf','goSnow','goAdvent'];
 const XMAS_DRAW=['a Christmas tree','a present','a candy cane','a stocking','an ornament','a gingerbread man','a reindeer','a Santa hat','a wreath','a mitten','a sled','a snow globe',
   'a gingerbread house','Santa Claus','Christmas lights','holly','cookies and milk','a fireplace','a toy train','a bow','a bell','a snowman','a snowflake','a candle','a tree with presents','Santa’s sleigh'];
 /* Jingle Bells (a folk song from 1857, free for anyone to use), played on the little synth */
@@ -2586,6 +2593,10 @@ const xmasLines=()=>['Merry Christmas!','Ho ho ho! Thank you!','Surprise!','Not 
   ...[1,2,3].map(n=>'Santa brings '+n+' more '+(n>1?'presents':'present')+'! How many now?'),'Find the answer to','plus',
   'Get ready! Fly to the right house.','Drop the present at house number','That is house number','All the presents are delivered!',
   ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>'Find the house with the letter '+l+'!'),...[1,2,3,4,5].map(n=>'Find the house with '+n+(n>1?' stars!':' star!')),
+  'Let’s build a snowman!','Stack the snowballs. The biggest one goes first!','Now the middle one!','Now the smallest one on top!','Oops! That one is too small.','Oops! That one is too big.',
+  'Give the snowman 2 eyes and a carrot nose!','He already has 2 eyes!','He already has a nose!','Oops! A cookie is for eating!',
+  ...[3,4,5,6].map(n=>'Put '+n+' buttons on his tummy!'),'He has enough buttons!',...SNOW_SCARVES.flatMap(([c])=>['Give him the '+c+' scarf!','Oops! Find the '+c+' scarf.']),
+  'How many arms does he need?','Put on his hat!','Hello! I am your snowman!',
   'Welcome to the elf workshop!','Pick the wrapping paper!','Add a bow!','The box is full!','Santa says thank you!','Take it to house number',
   ...ELF_TOYS.flatMap(([e,many])=>[...[2,3,4,5,6,7].map(n=>'Put '+n+' '+many+' in the box!'),'Oops! Find the '+many+'.'])];
 
@@ -2690,6 +2701,66 @@ function treePic(used,lc,gifts){const W=720,c=document.createElement('canvas');c
   x.fillStyle='#000';x.font=P(11)+'px '+ef;x.fillText('⭐',P(50),P(8));x.font=P(9)+'px '+ef;const gs=gifts>8?8:gifts>6?9.5:gifts>4?11:15;x.font=P(gifts>6?7.5:9)+'px '+ef;for(let j=0;j<gifts;j++)x.fillText('🎁',P(50+(j-(gifts-1)/2)*gs),P(92));
   const u=c.toDataURL('image/jpeg',.85);try{freeCanvas(c)}catch(e){}return u}
 
+
+/* ---------- Build a Snowman ----------
+   Same idea as the tree: a few small jobs in a fixed order (stack the snowballs biggest first, eyes and nose, count the
+   buttons, the right scarf, how many arms, the hat), then he waves and the picture goes to My Pictures.
+   The snowman is drawn on one canvas, so the same drawing is what gets saved. */
+const SNOW_SCARVES=[['red','#E23B3B'],['blue','#2F6FD6'],['green','#2E9E5B'],['purple','#9A4FD0']];
+function snowDraw(c,st,drop){const x=c.getContext('2d'),W=c.width,P=v=>v*W/100;x.clearRect(0,0,W,W);
+  const g=x.createLinearGradient(0,0,0,W);g.addColorStop(0,'#9CC8EE');g.addColorStop(1,'#DCEBF8');x.fillStyle=g;x.fillRect(0,0,W,W);
+  x.fillStyle='rgba(255,255,255,.85)';for(let k=0;k<36;k++){const a=(k*73)%100,b=(k*37)%70;x.beginPath();x.arc(P(a),P(b+((st.t||0)*.6+k*3)%12),P(.5+(k%3)*.35),0,7);x.fill()}
+  x.fillStyle='#F7FBFF';x.beginPath();x.ellipse(P(50),P(98),P(70),P(16),0,0,7);x.fill();
+  const B=[[50,77,17],[50,54,13],[50,35,10]],ball=(i,dy)=>{const [cx,cy,r]=B[i];const gg=x.createRadialGradient(P(cx-r*.35),P(cy-r*.4+dy),P(r*.1),P(cx),P(cy+dy),P(r));
+    gg.addColorStop(0,'#fff');gg.addColorStop(.7,'#EAF2FA');gg.addColorStop(1,'#C9DCEE');x.fillStyle=gg;x.beginPath();x.arc(P(cx),P(cy+dy),P(r),0,7);x.fill()};
+  if(st.arms){x.strokeStyle='#7A4E2D';x.lineCap='round';x.lineWidth=P(1.6);
+    [[-1],[1]].forEach(([s])=>{x.beginPath();x.moveTo(P(50+s*11),P(52));x.lineTo(P(50+s*27),P(41));x.moveTo(P(50+s*22),P(44));x.lineTo(P(50+s*25),P(38));x.stroke()})}
+  for(let i=0;i<st.balls;i++)ball(i,i===st.balls-1&&drop?-drop:0);
+  if(st.buttons){x.fillStyle='#2B2B30';for(let k=0;k<st.buttons;k++){const y=k<3?47+k*6.2:70+(k-3)*6.2;x.beginPath();x.arc(P(50),P(y),P(1.5),0,7);x.fill()}}
+  if(st.scarf){x.fillStyle=st.scarf;x.beginPath();x.ellipse(P(50),P(44.5),P(11),P(2.6),0,0,7);x.fill();x.fillRect(P(52),P(44.5),P(4.5),P(11));
+    x.fillStyle='rgba(255,255,255,.45)';for(let k=0;k<3;k++)x.fillRect(P(52),P(47+k*3),P(4.5),P(.9))}
+  if(st.eyes){x.fillStyle='#2B2B30';for(let k=0;k<st.eyes;k++){x.beginPath();x.arc(P(k?54:46),P(32.5),P(1.5),0,7);x.fill()}
+    if(st.eyes===2&&st.done){x.strokeStyle='#2B2B30';x.lineWidth=P(.8);x.beginPath();x.arc(P(50),P(36),P(4),.2*Math.PI,.8*Math.PI);x.stroke()}}
+  if(st.nose){x.fillStyle='#F28C28';x.beginPath();x.moveTo(P(50),P(34.3));x.lineTo(P(59),P(36));x.lineTo(P(50),P(37.2));x.closePath();x.fill()}
+  if(st.hat){x.fillStyle='#25252B';x.fillRect(P(39),P(25.5),P(22),P(2.2));x.fillRect(P(43),P(13),P(14),P(13));x.fillStyle='#E23B3B';x.fillRect(P(43),P(22),P(14),P(2.2))}}
+function openSnowman(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===gen;show('learn');$('#learnTitle').textContent='⛄ Build a Snowman';$('#starCount7').textContent='⭐ '+avail();
+  const A=$('#learnArea');A.innerHTML='';A.className='area labarea treearea';
+  const ban=el('div','safban'),banT=el('b'),again=el('button','btn round','🔊');again.setAttribute('aria-label','Say it again');ban.append(banT,again);
+  const dots=el('div','safprog'),stage=el('div','labstage snowstage'),ctl=el('div','labctl'),back=el('button','btn','← Games');back.onclick=()=>{sfx.tap();openDoor('games')};
+  A.append(dots,ban,stage,ctl,back);let last=[];const talk=(...p)=>{last=p;return say(...p)};again.onclick=()=>{sfx.tap();say(...last)};
+  const cv=document.createElement('canvas');cv.width=cv.height=720;stage.append(cv);
+  const st={balls:0,eyes:0,nose:false,buttons:0,scarf:'',arms:false,hat:false,t:0},redraw=d=>snowDraw(cv,st,d);
+  let flake=0;const fl=()=>{if(!alive()||!cv.isConnected)return;st.t+=.05;redraw();flake=requestAnimationFrame(fl)};
+  const dropIn=()=>{const t0=performance.now();cancelAnimationFrame(flake);const f=now=>{const u=Math.min(1,(now-t0)/450);redraw(30*(1-u)*(1-u));if(u<1)requestAnimationFrame(f);else{tone(520,.12);fl()}};requestAnimationFrame(f)};
+  fl();
+  const nButtons=3+rnd(4),scarf=pick(SNOW_SCARVES);
+  const tasks=['stack','face','buttons','scarf','arms','hat'];tasks.forEach(()=>dots.append(el('i')));let t=0;
+  const nope=(b,...msg)=>{sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say(...msg)};
+  const next=()=>{if(!alive())return;dots.children[t].className='on';t++;sfx.good();setTimeout(()=>alive()&&run(),900)};
+  const line=l=>{banT.textContent=l;return talk(l)};
+  const run=()=>{const k=tasks[t];ctl.innerHTML='';const r=el('div','tray');ctl.append(r);
+    if(k==='stack'){line('Stack the snowballs. The biggest one goes first!');const sizes=[64,48,34];
+      shuffle([0,1,2]).forEach(i=>{const b=el('button','btn trayb'),s=el('i','sball');s.style.width=s.style.height=sizes[i]+'px';b.append(s);b.setAttribute('aria-label',['big','middle','small'][i]+' snowball');
+        b.onclick=()=>{if(i!==st.balls)return nope(b,i>st.balls?'Oops! That one is too small.':'Oops! That one is too big.');
+          b.disabled=true;b.style.visibility='hidden';st.balls++;dropIn();if(st.balls===3)next();else line(st.balls===1?'Now the middle one!':'Now the smallest one on top!')};r.append(b)})}
+    if(k==='face'){line('Give the snowman 2 eyes and a carrot nose!');
+      [['⚫','eye'],['🥕','nose'],['🍪','cookie']].forEach(([e,w])=>{const b=el('button','btn trayb',e);b.setAttribute('aria-label',w);
+        b.onclick=()=>{if(w==='cookie')return nope(b,'Oops! A cookie is for eating!');if(w==='eye'){if(st.eyes>=2)return nope(b,'He already has 2 eyes!');st.eyes++}else{if(st.nose)return nope(b,'He already has a nose!');st.nose=true}
+          tone(700+st.eyes*80,.1);redraw();if(st.eyes===2&&st.nose)next()};r.append(b)})}
+    if(k==='buttons'){const l='Put '+nButtons+' buttons on his tummy!';line(l);const b=el('button','btn trayb','⚫');b.setAttribute('aria-label','button');
+      b.onclick=()=>{if(st.buttons>=nButtons)return nope(b,'He has enough buttons!');st.buttons++;redraw();tone(600+st.buttons*70,.1);say(String(st.buttons));banT.textContent=l+' · '+st.buttons+' of '+nButtons;if(st.buttons===nButtons)next()};r.append(b)}
+    if(k==='scarf'){line('Give him the '+scarf[0]+' scarf!');shuffle([...SNOW_SCARVES]).forEach(([c,hex])=>{const b=el('button','btn trayb'),s=el('i','scarfb');s.style.setProperty('--c',hex);b.append(s);b.setAttribute('aria-label',c+' scarf');
+      b.onclick=()=>{if(c!==scarf[0])return nope(b,'Oops! Find the '+scarf[0]+' scarf.');st.scarf=hex;redraw();next()};r.append(b)})}
+    if(k==='arms'){line('How many arms does he need?');shuffle([1,2,3,4]).forEach(v=>{const b=el('button','btn trayb num',String(v));
+      b.onclick=()=>{if(v!==2)return nope(b,'Count again!');say('2');st.arms=true;redraw();next()};r.append(b)})}
+    if(k==='hat'){line('Put on his hat!');const b=el('button','btn trayb starb','🎩');b.setAttribute('aria-label','hat');b.onclick=()=>{b.disabled=true;st.hat=true;redraw();dots.children[t].className='on';finish()};r.append(b)}};
+  const finish=async()=>{st.done=true;redraw();stage.classList.add('wave');jingle();const res=earnStar('xmas:snow');let saved=false;
+    try{const c2=document.createElement('canvas');c2.width=c2.height=720;snowDraw(c2,st);saveArt(c2.toDataURL('image/jpeg',.85));saved=true;try{freeCanvas(c2)}catch(e){}}catch(e){logErr(e)}
+    banT.textContent='Hello! I am your snowman!';ctl.innerHTML='';const msg=el('div','tray');msg.append(el('b','',(res?'⭐ +1 star  ':'')+(saved?'🖼️ Saved to My Pictures':'')));ctl.append(msg);
+    const ag=el('button','btn go','Build another ↻');ag.onclick=()=>{sfx.tap();openSnowman()};ctl.append(ag);$('#starCount7').textContent='⭐ '+avail();
+    await talk('Hello! I am your snowman!');if(res&&alive())say('You earned a star!')};
+  line('Let’s build a snowman!').then(()=>{if(alive())run()})}
+
 /* ---------- Elf Workshop ----------
    Three presents. Each one is the same four steps, always in the same order: count the right toys into the box (other toys
    are mixed in on the shelf; the box closes by itself at the right number), pick wrapping paper (any choice is right), add a bow, and take it to the house whose
@@ -2739,7 +2810,7 @@ function sleighQs(){const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),out=[],push=q
   return shuffle(out)}
 
 $('#goNat').onclick=()=>{sfx.tap();openSafari()};
-$('#goTree').onclick=()=>{sfx.tap();openTree()};$('#goSleigh').onclick=()=>{sfx.tap();loadLearnPack();safDrive('sleigh')};$('#goElf').onclick=()=>{sfx.tap();openElf()};$('#goAdvent').onclick=()=>{sfx.tap();openAdvent()};
+$('#goTree').onclick=()=>{sfx.tap();openTree()};$('#goSleigh').onclick=()=>{sfx.tap();loadLearnPack();safDrive('sleigh')};$('#goElf').onclick=()=>{sfx.tap();openElf()};$('#goSnow').onclick=()=>{sfx.tap();openSnowman()};$('#goAdvent').onclick=()=>{sfx.tap();openAdvent()};
 $('#goSoc').onclick=()=>{sfx.tap();openTown()};
 
 function openHome(){try{stopMic()}catch(e){}leaveGame();show('home');applyXmas();applyHide();$('#homeStars').textContent=avail();$('#homeCash').textContent=usd(S.cash-S.paidOut);const c=nextLevel();$('#mapSub').textContent=c===0?'Start the trail':c>=N?'Play again':(c%PER===0?'Start the '+TRAILS[trailOf(c)].name:'Keep going · '+TRAILS[trailOf(c)].name.replace(' Trail','')+' stop '+(c%PER+1))}
@@ -2816,10 +2887,10 @@ $('#goPics').onclick=()=>{leaveGame();openPics()};$('#picsBack').onclick=openStu
 /* ---------- Home doors ----------
    The home screen has four big doors (Trail, Art, Learn, Games); Learn and Games each open a screen with three games.
    Fewer choices at a time is easier for him. Grown-ups can hide any door or game in Settings (S.hide). */
-const DOORS=[['goMap','▶️ Trail'],['goStudio','🎨 Art'],['goLearn','📚 Learn'],['goGames','🎮 Games'],['goAbc','🔤 ABC'],['goMath','🔢 Math'],['goUsa','🗺️ USA Map'],['goNat','🚙 Safari'],['goSci','🔬 Lab'],['goSoc','🏘️ Town'],['goTree','🎄 Tree'],['goSleigh','🛷 Sleigh'],['goElf','🧝 Elf'],['goAdvent','🗓️ Calendar']];
+const DOORS=[['goMap','▶️ Trail'],['goStudio','🎨 Art'],['goLearn','📚 Learn'],['goGames','🎮 Games'],['goAbc','🔤 ABC'],['goMath','🔢 Math'],['goUsa','🗺️ USA Map'],['goNat','🚙 Safari'],['goSci','🔬 Lab'],['goSoc','🏘️ Town'],['goTree','🎄 Tree'],['goSleigh','🛷 Sleigh'],['goElf','🧝 Elf'],['goSnow','⛄ Snowman'],['goAdvent','🗓️ Calendar']];
 function applyHide(){const h=S.hide||[];DOORS.forEach(([id])=>{const b=document.getElementById(id);if(b)b.hidden=h.includes(id)});
   /* a Learn or Games door with nothing left inside is hidden too */
-  for(const [door,kids] of [['goLearn',['goAbc','goMath','goUsa']],['goGames',['goNat','goSci','goSoc','goTree','goSleigh','goElf']]])if(kids.every(k=>h.includes(k)||(XMAS_IDS.includes(k)&&!isXmas())))$('#'+door).hidden=true}
+  for(const [door,kids] of [['goLearn',['goAbc','goMath','goUsa']],['goGames',['goNat','goSci','goSoc','goTree','goSleigh','goElf','goSnow']]])if(kids.every(k=>h.includes(k)||(XMAS_IDS.includes(k)&&!isXmas())))$('#'+door).hidden=true}
 function drawHide(){const box=$('#setHide');box.innerHTML='';const h=S.hide||[];
   DOORS.forEach(([id,name])=>{const b=el('button','btn'+(h.includes(id)?' off':''),name);b.onclick=()=>{S.hide=h.includes(id)?h.filter(x=>x!==id):[...h,id];
     if(['goMap','goStudio','goLearn','goGames'].every(k=>S.hide.includes(k)))S.hide=S.hide.filter(x=>x!=='goMap');save();drawHide()};box.append(b)})}
