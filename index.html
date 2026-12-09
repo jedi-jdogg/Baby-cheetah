@@ -613,6 +613,29 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 .elfhouse b{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:#2F6DB5;color:#fff;font:800 clamp(1.5rem,4vh,2.4rem)/1 var(--display);width:1.7em;height:1.9em;border-radius:.6em .6em 4px 4px;display:grid;place-items:center}
 .elfhouse.yes .wall{background:#FFE58A;box-shadow:0 0 30px #FFD84D}
 .paper{width:100px;height:100px;border-radius:18px;border:4px solid #fff;box-shadow:0 4px 0 var(--line);padding:0}
+
+/* mac and cheese game */
+@media (max-width:600px){.macpot{width:34%;height:34%;bottom:24%}.macbowls{width:62%}.macsign b{font-size:1.6rem}}
+.macscene{position:relative;width:min(100%,760px);height:clamp(280px,50vh,540px);touch-action:none;user-select:none;-webkit-user-select:none}
+.macpot{position:absolute;left:2%;bottom:14%;width:40%;height:46%;border:0;padding:0;background:linear-gradient(90deg,#8D99A6,#C3CCD6 35%,#9AA6B3);border-radius:10px 10px 40% 40%/10px 10px 26% 26%;box-shadow:0 8px 0 rgba(0,0,0,.12);cursor:pointer}
+.macin{position:absolute;left:4%;right:4%;top:-4%;height:22%;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' fill='%23FFCF4A'/%3E%3Cg fill='none' stroke='%23E79A2E' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6 12a7 7 0 0 1 11 1'/%3E%3Cpath d='M27 6a7 7 0 0 0 5 10'/%3E%3Cpath d='M8 31a7 7 0 0 1 10-5'/%3E%3Cpath d='M29 28a7 7 0 0 0 10 5'/%3E%3Cpath d='M17 40a6 6 0 0 1 9-1'/%3E%3C/g%3E%3C/svg%3E") 0 0/30px 30px}
+.macrim{position:absolute;left:0;right:0;top:-6%;height:12%;border-radius:50%;border:6px solid #7D8996;pointer-events:none;box-sizing:border-box}
+.machand{position:absolute;top:18%;width:12%;height:12%;border:6px solid #6E7A87;border-radius:12px}.machand.l{left:-9%;border-right:0}.machand.r{right:-9%;border-left:0}
+.macbowls{position:absolute;right:1%;bottom:2%;width:54%;height:96%;display:flex;gap:4%;justify-content:center;align-items:flex-end}
+.macbowl{flex:1;max-width:220px;height:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;cursor:pointer}
+.macface{width:min(100%,clamp(80px,18vh,160px));aspect-ratio:1;transition:transform .3s;margin-bottom:clamp(26px,6vh,64px)}
+.macbowl.yum .macface{animation:yum .45s 3}
+@keyframes yum{50%{transform:scale(1.12) translateY(-6px)}}
+.macbowl .bowl{position:relative;width:100%;aspect-ratio:2/1;border-radius:0 0 50% 50%/0 0 100% 100%;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.macbowl .bowl.b0{background:linear-gradient(#FF8FA3,#E8556D)}.macbowl .bowl.b1{background:linear-gradient(#7FB2F0,#3F7FD1)}
+.macheap{position:absolute;left:8%;right:8%;bottom:100%;height:0;opacity:0;margin-bottom:-6%;border-radius:50% 50% 8px 8px/100% 100% 8px 8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' fill='%23FFCF4A'/%3E%3Cg fill='none' stroke='%23E79A2E' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6 12a7 7 0 0 1 11 1'/%3E%3Cpath d='M27 6a7 7 0 0 0 5 10'/%3E%3Cpath d='M8 31a7 7 0 0 1 10-5'/%3E%3Cpath d='M29 28a7 7 0 0 0 10 5'/%3E%3Cpath d='M17 40a6 6 0 0 1 9-1'/%3E%3C/g%3E%3C/svg%3E") 0 0/26px 26px;transition:height .35s cubic-bezier(.3,1.5,.5,1);z-index:-1}
+.macbowl .bowl{isolation:isolate}
+.macsign{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--paper);border-radius:14px;padding:4px 12px;box-shadow:0 3px 0 var(--line)}
+.macsign b{font:800 2rem/1 var(--display)}
+.macdots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:120px}.macdots i{width:12px;height:12px;border-radius:50%;border:2px solid #E79A2E}.macdots i.on{background:#FFCF4A}
+.macspoon{position:absolute;width:clamp(90px,17vh,150px);aspect-ratio:1;transform:translate(-26%,-72%);cursor:grab;z-index:5;touch-action:none;filter:drop-shadow(0 4px 2px rgba(0,0,0,.18))}
+.macspoon.glide{transition:left .35s ease,top .35s ease}.macspoon.held{cursor:grabbing;transform:translate(-26%,-72%) scale(1.08)}
+.macspoon svg{width:100%;height:100%;pointer-events:none}.macspoon .load{opacity:0;transition:opacity .15s}.macspoon.full .load{opacity:1}
 </style>
 
 </head>
@@ -964,7 +987,7 @@ function speakDevice(t){return new Promise(res=>{try{const u=new SpeechSynthesis
 async function say(...parts){if(!S.voice)return;hush();const me=++sayGen;
   for(const t of parts){if(me!==sayGen)return;const buf=await clipBuffer(t);if(me!==sayGen)return;if(buf)await playBuf(buf);else await speakDevice(t)}}
 function hush(){sayGen++;try{sayNode&&sayNode.stop()}catch(e){}sayNode=null;try{speechSynthesis.cancel()}catch(e){}}
-const ALL_HINTS=['Find the two that are the same.','Drag each one to its shadow.','Put each one where it belongs.','Put the picture back together.','What comes next?','Which one is missing?','Which one is different?','Which one does not belong?','One is facing the other way. Can you find it?','How many are there? Tap the number.','How many are there all together?','Connect the dots. Start at number 1.','Help the baby cheetah find the big cheetah. Slide your finger along the path.','Pick a color. Paint the squares that have the same number.','Watch the lights. Then tap them in the same order.','What is the answer? Tap the number.'];
+const ALL_HINTS=['Scoop the mac and cheese into the bowl!',...['Baby','Big'].flatMap(w=>[1,2,3,4,5,6,7].map(n=>'Give '+w+' Cheetah '+n+(n>1?' scoops!':' scoop!'))),'That bowl is full!','Yum yum!','Find the two that are the same.','Drag each one to its shadow.','Put each one where it belongs.','Put the picture back together.','What comes next?','Which one is missing?','Which one is different?','Which one does not belong?','One is facing the other way. Can you find it?','How many are there? Tap the number.','How many are there all together?','Connect the dots. Start at number 1.','Help the baby cheetah find the big cheetah. Slide your finger along the path.','Pick a color. Paint the squares that have the same number.','Watch the lights. Then tap them in the same order.','What is the answer? Tap the number.'];
 /* math is spoken in parts ("What is" "23" "plus" "5"); these clips are built in but kept off the recording screen */
 const mathLines=()=>['What is','plus','minus',...[...Array(100).keys()].map(String),'Can you find','That is','This is','Which state is this?',...USA_NAMES];
 const voiceLines=()=>['Hi! It’s me! Want to play?',...OPENERS,...ALL_HINTS,...WORLDS.map(w=>w.draw),...CHEERS,'Give me a high five!','High five! You got a gold star and a new sticker!','High five! You got another gold star!','High five! That was fun!',
@@ -973,10 +996,10 @@ const voiceLines=()=>['Hi! It’s me! Want to play?',...OPENERS,...ALL_HINTS,...
 /* ---------- worlds and missions ---------- */
 const TRAIL1=[
  {name:'Sunny Meadow',bg:'#CFEBB8',hill:'#8FCB7A',em:['🐝','🦋','🌻','🐞','🐇','🌷','🍄','🐌','🐛','🌼'],types:['shadow','match','count','dots','pattern','sort','puzzle','draw'],draw:'Draw a garden for the bee.'},
- {name:'Whispering Forest',bg:'#A8D5B5',hill:'#4E9A6B',em:['🦉','🦔','🌲','🍂','🐻','🦌','🍁','🌰','🐺','🐗'],types:['odd','maze','match','mosaic','echo','math','puzzle','draw'],draw:'Draw a cozy home for the owl.'},
+ {name:'Whispering Forest',bg:'#A8D5B5',hill:'#4E9A6B',em:['🦉','🦔','🌲','🍂','🐻','🦌','🍁','🌰','🐺','🐗'],types:['odd','maze','match','mosaic','mac','math','puzzle','draw'],draw:'Draw a cozy home for the owl.'},
  {name:'Splashy River',bg:'#B5DDF2',hill:'#5FB3D9',em:['🐟','🐸','🦆','🐢','🦀','🐙','🐬','🐚','⛵','🐳'],types:['sort','dots','math','pattern','maze','mosaic','puzzle','draw'],draw:'Draw a boat on the river.'},
- {name:'Snowy Mountain',bg:'#DAD7F0',hill:'#F4F6FB',em:['🦅','🐐','⛄','🏕️','🔥','🦙','🧤','🎿','🐏','🧣'],types:['match','math','echo','dots','sort','maze','puzzle','draw'],draw:'Draw a snowman and give it a hat.'},
- {name:'Starry Sky',bg:'#2E3C6E',hill:'#6A57B0',dark:true,em:['🚀','🌙','⭐','🪐','🛸','🌈','🎈','👽','🌍','🤖'],types:['pattern','mosaic','math','echo','odd','maze','puzzle','draw'],draw:'You made it to the top! Draw yourself with the two cheetahs.'}];
+ {name:'Snowy Mountain',bg:'#DAD7F0',hill:'#F4F6FB',em:['🦅','🐐','⛄','🏕️','🔥','🦙','🧤','🎿','🐏','🧣'],types:['match','math','mac','dots','sort','maze','puzzle','draw'],draw:'Draw a snowman and give it a hat.'},
+ {name:'Starry Sky',bg:'#2E3C6E',hill:'#6A57B0',dark:true,em:['🚀','🌙','⭐','🪐','🛸','🌈','🎈','👽','🌍','🤖'],types:['pattern','mosaic','math','mac','odd','maze','puzzle','draw'],draw:'You made it to the top! Draw yourself with the two cheetahs.'}];
 /* Six trails of five worlds each. `d` is how hard the games in that world are (0 easiest to 4 hardest).
    The first trail climbs 0 to 4; the others stay in the middle (2 to 3), which suited him best. */
 TRAIL1.forEach((w,k)=>w.d=k);
@@ -985,38 +1008,38 @@ const TRAILS=[
  {name:'Cheetah Trail',worlds:TRAIL1},
  {name:'Ocean Trail',worlds:[
   W('Sunny Beach','#F7E3B0','#E8C27A',2,['🌴','🥥','🦩','🍉','🏐','👙','🕶️','🍦','🌞','🐚'],['match','pattern','shadow','math','dots','sort','puzzle','draw'],'Draw a sandcastle on the beach.'),
-  W('Coral Reef','#9FDCE6','#46B3C4',2,['🐠','🐡','🦑','🦞','🦐','🦈','🐋','🧜','🐙','🐟'],['odd','count','maze','mosaic','math','echo','puzzle','draw'],'Draw a fish with bright colors.'),
+  W('Coral Reef','#9FDCE6','#46B3C4',2,['🐠','🐡','🦑','🦞','🦐','🦈','🐋','🧜','🐙','🐟'],['odd','count','maze','mosaic','math','mac','puzzle','draw'],'Draw a fish with bright colors.'),
   W('Treasure Island','#CFE6B0','#8DBE6A',2,['🦜','⚓','🗺️','💰','🧭','🏝️','🗝️','🚣','🍌','🐒'],['match','maze','math','pattern','sort','dots','puzzle','draw'],'Draw a treasure map.'),
-  W('Deep Sea','#6FA8D6','#3F78B0',3,['🤿','🚢','🌊','🦦','🔦','⛴️','🌀','🦘','🐬','🦈'],['echo','odd','math','mosaic','maze','count','puzzle','draw'],'Draw a submarine deep under the sea.'),
+  W('Deep Sea','#6FA8D6','#3F78B0',3,['🤿','🚢','🌊','🦦','🔦','⛴️','🌀','🦘','🐬','🦈'],['mac','odd','math','mosaic','maze','count','puzzle','draw'],'Draw a submarine deep under the sea.'),
   W('Harbor Town','#F4C9B8','#D9907A',3,['🚤','🛥️','🎣','🍤','🌅','🏰','🎡','⛱️','🦀','⚓'],['pattern','math','dots','match','maze','sort','puzzle','draw'],'You finished the Ocean Trail! Draw your favorite sea creature.')]},
  {name:'Jungle Trail',worlds:[
   W('Rainforest','#A6D9A0','#4F9F53',2,['🐍','🦎','🌿','🥭','🌺','🐊','🦍','🐒','🦜','🐸'],['shadow','match','math','dots','pattern','maze','puzzle','draw'],'Draw a monkey swinging in the trees.'),
   W('Savanna','#F2DC9C','#D0B05C',2,['🦁','🦒','🐘','🦓','🦏','🦛','🐃','🌾','🌞','🦅'],['count','odd','maze','math','mosaic','sort','puzzle','draw'],'Draw a giraffe with a long neck.'),
-  W('Desert Dunes','#F6D6A8','#DDA868',3,['🌵','🐪','🦂','🐫','🏜️','☀️','🏺','🦡','🌶️','🦉'],['match','math','echo','dots','pattern','maze','puzzle','draw'],'Draw a cactus in the desert.'),
-  W('Dino Volcano','#E8B8A8','#B8664E',3,['🌋','🦖','🦕','🥚','☄️','🗿','🦴','🌑','⛰️','🔥'],['odd','maze','math','mosaic','echo','sort','puzzle','draw'],'Draw a dinosaur.'),
-  W('Waterfall Valley','#B7E0D8','#5FB09F',3,['🏞️','🐿️','🦚','🦢','🍓','🌸','🍒','🦗','🐦','🌻'],['pattern','math','dots','match','maze','echo','puzzle','draw'],'You finished the Jungle Trail! Draw a waterfall.')]},
+  W('Desert Dunes','#F6D6A8','#DDA868',3,['🌵','🐪','🦂','🐫','🏜️','☀️','🏺','🦡','🌶️','🦉'],['match','math','mac','dots','pattern','maze','puzzle','draw'],'Draw a cactus in the desert.'),
+  W('Dino Volcano','#E8B8A8','#B8664E',3,['🌋','🦖','🦕','🥚','☄️','🗿','🦴','🌑','⛰️','🔥'],['odd','maze','math','mosaic','mac','sort','puzzle','draw'],'Draw a dinosaur.'),
+  W('Waterfall Valley','#B7E0D8','#5FB09F',3,['🏞️','🐿️','🦚','🦢','🍓','🌸','🍒','🦗','🐦','🌻'],['pattern','math','dots','match','maze','mac','puzzle','draw'],'You finished the Jungle Trail! Draw a waterfall.')]},
  {name:'Busy Town Trail',worlds:[
   W('Main Street','#D9E2EC','#9AAFC4',2,['🚌','🚕','🚓','🚑','🚒','🚦','🛴','🏙️','🚲','🚗'],['sort','match','math','dots','pattern','maze','puzzle','draw'],'Draw a fire truck.'),
   W('Happy Farm','#DDEFB8','#9FC86A',2,['🐄','🐖','🐑','🐔','🐴','🚜','🌽','🐓','🥕','🐶'],['count','shadow','maze','math','mosaic','odd','puzzle','draw'],'Draw a cow on the farm.'),
-  W('Toy Shop','#F5CDE0','#D98AB0',2,['🧸','🪁','🎲','🧩','🪀','🥁','🎸','🎺','⚽','🎨'],['match','math','echo','pattern','maze','sort','puzzle','draw'],'Draw your favorite toy.'),
+  W('Toy Shop','#F5CDE0','#D98AB0',2,['🧸','🪁','🎲','🧩','🪀','🥁','🎸','🎺','⚽','🎨'],['match','math','mac','pattern','maze','sort','puzzle','draw'],'Draw your favorite toy.'),
   W('Bakery','#F7DFC4','#D9A877',3,['🥐','🍞','🧁','🍩','🍪','🥨','🎂','🥞','🍰','🍫'],['odd','maze','math','mosaic','dots','count','puzzle','draw'],'Draw a birthday cake.'),
-  W('City Lights','#3A3F6E','#7A6FC0',3,['🎆','🎇','🏮','💡','🌃','🎠','🎪','🦇','🌟','🕯️'],['pattern','math','echo','match','maze','dots','puzzle','draw'],'You finished the Busy Town Trail! Draw a city at night.',true)]},
+  W('City Lights','#3A3F6E','#7A6FC0',3,['🎆','🎇','🏮','💡','🌃','🎠','🎪','🦇','🌟','🕯️'],['pattern','math','mac','match','maze','dots','puzzle','draw'],'You finished the Busy Town Trail! Draw a city at night.',true)]},
  {name:'Snowy North Trail',worlds:[
   W('Ice Floe','#DDF0F7','#A9D3E6',2,['🐧','🧊','❄️','🛷','⛸️','🥶','🌨️','🦥','🐻','🐋'],['match','pattern','math','dots','shadow','maze','puzzle','draw'],'Draw a penguin on the ice.'),
-  W('Pine Woods','#BFDCC4','#5E9C70',3,['🎄','🦊','🦝','🪵','🐾','🦃','🐨','🐼','🍄','🌲'],['odd','count','maze','math','mosaic','echo','puzzle','draw'],'Draw a fox in the snow.'),
+  W('Pine Woods','#BFDCC4','#5E9C70',3,['🎄','🦊','🦝','🪵','🐾','🦃','🐨','🐼','🍄','🌲'],['odd','count','maze','math','mosaic','mac','puzzle','draw'],'Draw a fox in the snow.'),
   W('Cozy Cabin','#EAD3C0','#B88A66',3,['🏠','☕','🧦','🧶','🍲','📚','🕰️','🪟','🧣','🔥'],['match','math','pattern','dots','sort','maze','puzzle','draw'],'Draw a cozy house with smoke from the chimney.'),
-  W('Northern Lights','#24365A','#3FA58A',3,['🌌','🦄','🔭','🛰️','🌠','🎐','🐹','🐭','🧭','🦉'],['echo','odd','math','mosaic','maze','pattern','puzzle','draw'],'Draw colorful lights in the night sky.',true),
-  W('Snow Peak','#E6E3F5','#B7B0DC',3,['🏔️','🧗','🚠','🏂','🥾','🗻','🐥','🐣','🦅','🎿'],['math','maze','dots','match','echo','sort','puzzle','draw'],'You finished the Snowy North Trail! Draw a mountain with a flag on top.')]},
+  W('Northern Lights','#24365A','#3FA58A',3,['🌌','🦄','🔭','🛰️','🌠','🎐','🐹','🐭','🧭','🦉'],['mac','odd','math','mosaic','maze','pattern','puzzle','draw'],'Draw colorful lights in the night sky.',true),
+  W('Snow Peak','#E6E3F5','#B7B0DC',3,['🏔️','🧗','🚠','🏂','🥾','🗻','🐥','🐣','🦅','🎿'],['math','maze','dots','match','mac','sort','puzzle','draw'],'You finished the Snowy North Trail! Draw a mountain with a flag on top.')]},
  {name:'Magic Kingdom Trail',worlds:[
   W('Castle Gate','#E6D8F2','#B49AD6',3,['👑','🏯','🚩','🌹','🪲','🍋','🍐','🥝','🏰','🐴'],['match','pattern','math','dots','sort','maze','puzzle','draw'],'Draw a castle with tall towers.'),
-  W('Fairy Garden','#F4D8E8','#D79AC0',3,['🧚','🍀','🌼','🍯','🫐','🥑','🌮','🍿','🌷','🐞'],['odd','count','maze','math','mosaic','echo','puzzle','draw'],'Draw a fairy with wings.'),
-  W('Wizard Tower','#CFC8EC','#8C7FD0',3,['🧙','📜','🔮','⚗️','🪄','🕯️','✨','🪅','🦉','📚'],['match','math','pattern','echo','dots','maze','puzzle','draw'],'Draw a wizard with a magic wand.'),
+  W('Fairy Garden','#F4D8E8','#D79AC0',3,['🧚','🍀','🌼','🍯','🫐','🥑','🌮','🍿','🌷','🐞'],['odd','count','maze','math','mosaic','mac','puzzle','draw'],'Draw a fairy with wings.'),
+  W('Wizard Tower','#CFC8EC','#8C7FD0',3,['🧙','📜','🔮','⚗️','🪄','🕯️','✨','🪅','🦉','📚'],['match','math','pattern','mac','dots','maze','puzzle','draw'],'Draw a wizard with a magic wand.'),
   W('Dragon Cave','#E3C0B0','#A86850',3,['🐉','🐲','💎','🥇','🏆','🧱','🪙','🛶','🔥','🦇'],['odd','maze','math','mosaic','sort','pattern','puzzle','draw'],'Draw a friendly dragon.'),
-  W('Rainbow Clouds','#FBE7F0','#F2B5CF',3,['☁️','🍭','🎀','🍬','💖','🪘','🏓','🥏','🌈','🎈'],['pattern','math','echo','match','maze','dots','puzzle','draw'],'You finished every trail! Draw yourself with the cheetahs.')]}];
+  W('Rainbow Clouds','#FBE7F0','#F2B5CF',3,['☁️','🍭','🎀','🍬','💖','🪘','🏓','🥏','🌈','🎈'],['pattern','math','mac','match','maze','dots','puzzle','draw'],'You finished every trail! Draw yourself with the cheetahs.')]}];
 const WORLDS=TRAILS.flatMap((t,k)=>t.worlds.map(w=>Object.assign(w,{trail:k})));
 const PER=40,trailOf=i=>Math.floor(i/PER),trailDone=t=>{for(let i=t*PER;i<(t+1)*PER;i++)if(!S.done.includes(i))return false;return true};
-const TYPES={match:'🃏',shadow:'🔦',sort:'🧺',puzzle:'🧩',pattern:'🔁',odd:'🔍',count:'🔢',dots:'✏️',maze:'🧭',mosaic:'🖌️',echo:'🎵',draw:'🎨',math:'➕'};
-const NAMES={match:'Find the pairs',shadow:'Shadow match',sort:'Sorting',puzzle:'Picture puzzle',pattern:'What comes next',odd:'Odd one out',count:'Counting',dots:'Dot to dot',maze:'Maze',mosaic:'Paint by number',echo:'Copy the tune',draw:'Drawing',math:'Number puzzle'};
+const TYPES={mac:'🧀',match:'🃏',shadow:'🔦',sort:'🧺',puzzle:'🧩',pattern:'🔁',odd:'🔍',count:'🔢',dots:'✏️',maze:'🧭',mosaic:'🖌️',echo:'🎵',draw:'🎨',math:'➕'};
+const NAMES={mac:'Mac and cheese',match:'Find the pairs',shadow:'Shadow match',sort:'Sorting',puzzle:'Picture puzzle',pattern:'What comes next',odd:'Odd one out',count:'Counting',dots:'Dot to dot',maze:'Maze',mosaic:'Paint by number',echo:'Copy the tune',draw:'Drawing',math:'Number puzzle'};
 const N=WORLDS.length*8;
 const CATS=[['Animals',['🐶','🐱','🐰','🐻','🐸','🐷','🐮','🦁']],['Food',['🍎','🍌','🍇','🍓','🥕','🍕','🧀','🍪']],
   ['Things that go',['🚗','🚌','🚲','🚂','✈️','🚁','🚜','🚒']],['Clothes',['👕','👖','🧦','🧢','👟','👗','🧥','🥾']]];
@@ -1161,6 +1184,40 @@ mosaic(a,d,w,win){const A=PIXELS[d],n=A.g.length;let sel=0,left=n*n,dn=false;con
     if(t.dataset.k==sel){t.dataset.f=1;t.style.background=A.c[sel];t.style.color='transparent';sfx.note(left);if(!--left)win()}else if(first){wobble(t);sfx.oops()}};
   g.onpointerdown=e=>{dn=true;paint(e,true)};g.onpointermove=e=>dn&&paint(e);g.onpointerup=g.onpointercancel=()=>dn=false;
   a.append(g,pal);fit(n,n+1.8,72,2);return 'Pick a color. Paint the squares that have the same number.'},
+
+/* mac and cheese: drag the spoon into the pot to scoop, then into a bowl to feed a cheetah (tapping the pot, then a bowl, works too).
+   Each bowl has a number sign and dots; it takes exactly that many scoops. Later levels feed both cheetahs. */
+mac(a,d,w,win){const N=[3,3,2,2,2][d],me=gen,alive=()=>me===gen;
+  rounds(a,N,(box,next)=>{
+    const want=d===0?[[ 'baby',2+rnd(2)]]:d===1?[['baby',3+rnd(3)]]:d===2?[['baby',1+rnd(3)],['cheetah',2+rnd(3)]]:d===3?[['baby',2+rnd(4)],['cheetah',2+rnd(5)]]:[['baby',3+rnd(4)],['cheetah',3+rnd(5)]];
+    const sc=el('div','macscene'),pot=el('button','macpot'),bowls=el('div','macbowls'),spoon=el('div','macspoon');pot.setAttribute('aria-label','The pot of mac and cheese');
+    pot.append(el('i','macin'),el('i','macrim'),el('i','machand l'),el('i','machand r'));
+    spoon.innerHTML='<svg viewBox="0 0 100 100"><path d="M34 62L88 8" stroke="#8C5A33" stroke-width="9" stroke-linecap="round"/><ellipse cx="26" cy="72" rx="20" ry="15" transform="rotate(-45 26 72)" fill="#C9D2DC" stroke="#8C99A8" stroke-width="3"/><g class="load"><ellipse cx="26" cy="68" rx="15" ry="10" transform="rotate(-45 26 68)" fill="#FFCF4A"/><path d="M18 66q4-6 9-2M26 72q5-4 9 1M22 60q5-3 8 2" stroke="#E79A2E" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>';
+    const B=want.map(([who,n],k)=>{const col=el('button','macbowl'),face=el('img','macface'),bw=el('div','bowl b'+k),heap=el('i','macheap'),sign=el('div','macsign'),dots=el('span','macdots');
+      face.src=faceUrl(who);face.alt='';bw.append(heap);sign.append(el('b','',String(n)),dots);for(let j=0;j<n;j++)dots.append(el('i'));
+      col.append(face,bw,sign);col.setAttribute('aria-label',(who==='baby'?'Baby':'Big')+' Cheetah’s bowl');bowls.append(col);return {who,n,got:0,col,heap,dots,face}});
+    sc.append(pot,bowls,spoon);box.append(sc);
+    let full=false,drag=false,busy=false,done=false;
+    const at=(x,y,anim)=>{spoon.classList.toggle('glide',!!anim);spoon.style.left=x+'px';spoon.style.top=y+'px'};
+    const rest=anim=>{const r=sc.getBoundingClientRect(),p=pot.getBoundingClientRect();at(p.left-r.left+p.width*.62,p.top-r.top+p.height*.12,anim)};
+    const inside=(e,x,y)=>{const q=e.getBoundingClientRect();return x>=q.left&&x<=q.right&&y>=q.top&&y<=q.bottom};
+    const scoop=()=>{if(full)return;full=true;spoon.classList.add('full');tone(330,.09,'triangle');tone(392,.09,'triangle',.06,.08)};
+    const feed=b=>{if(!full||done)return;if(b.got>=b.n){wobble(b.col);sfx.oops();say('That bowl is full!');return}
+      full=false;spoon.classList.remove('full');b.got++;b.dots.children[b.got-1].className='on';b.heap.style.height=(16+46*b.got/b.n)+'%';b.heap.style.opacity=1;tone(520+b.got*60,.12);say(String(b.got));
+      if(b.got===b.n){b.col.classList.add('yum');setTimeout(()=>{if(alive()){tone(260,.08,'square',.03);tone(300,.08,'square',.03,.14)}},350)}
+      if(B.every(x=>x.got===x.n)){done=true;setTimeout(()=>{if(!alive())return;sfx.good();say('Yum yum!');setTimeout(()=>alive()&&next(),1400)},700)}};
+    /* dragging: the scoop end of the spoon follows the finger */
+    spoon.addEventListener('pointerdown',e=>{if(done)return;drag=true;spoon.setPointerCapture(e.pointerId);spoon.classList.add('held');e.preventDefault()});
+    spoon.addEventListener('pointermove',e=>{if(!drag)return;const r=sc.getBoundingClientRect();at(e.clientX-r.left,e.clientY-r.top);
+      if(!full&&inside(pot,e.clientX,e.clientY))scoop();if(full)for(const b of B)if(inside(b.col,e.clientX,e.clientY)){feed(b);break}});
+    const up=()=>{if(!drag)return;drag=false;spoon.classList.remove('held');if(!done)rest(true)};spoon.addEventListener('pointerup',up);spoon.addEventListener('pointercancel',up);
+    /* tapping instead of dragging */
+    pot.onclick=async()=>{if(busy||done||full)return;busy=true;rest(true);await wait(350);if(!alive())return;scoop();busy=false};
+    B.forEach(b=>b.col.onclick=async()=>{if(busy||done)return;if(!full){wobble(pot);return}busy=true;const r=sc.getBoundingClientRect(),q=b.col.querySelector('.bowl').getBoundingClientRect();
+      at(q.left-r.left+q.width*.5,q.top-r.top,true);await wait(420);if(!alive())return;feed(b);await wait(250);if(alive()&&!done)rest(true);busy=false});
+    requestAnimationFrame(()=>rest());
+    (async()=>{for(const b of B){if(!alive())return;await say('Give '+(b.who==='baby'?'Baby':'Big')+' Cheetah '+b.n+(b.n>1?' scoops!':' scoop!'))}})()},win);
+  return 'Scoop the mac and cheese into the bowl!'},
 
 echo(a,d,w,win){const np=3,target=[3,3,4,4,4][d],cols=['#E8556D','#3F7FD1','#F7C948','#4CA774'],fr=[262,330,392,523],me=gen,alive=()=>me===gen;
   /* slow and counted: each light shows its place in the order (1, 2, 3...) and the buddy counts along, so he can follow it */
@@ -3136,7 +3193,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='5b3776369c',last=0;
+  var MINE='23795ca171',last=0;
   function check(){
     if(Date.now()-last<60000)return;last=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
