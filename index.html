@@ -1035,7 +1035,14 @@ const TRAILS=[
   W('Fairy Garden','#F4D8E8','#D79AC0',3,['🧚','🍀','🌼','🍯','🫐','🥑','🌮','🍿','🌷','🐞'],['odd','count','maze','math','mosaic','mac','puzzle','draw'],'Draw a fairy with wings.'),
   W('Wizard Tower','#CFC8EC','#8C7FD0',3,['🧙','📜','🔮','⚗️','🪄','🕯️','✨','🪅','🦉','📚'],['match','math','pattern','mac','dots','maze','puzzle','draw'],'Draw a wizard with a magic wand.'),
   W('Dragon Cave','#E3C0B0','#A86850',3,['🐉','🐲','💎','🥇','🏆','🧱','🪙','🛶','🔥','🦇'],['odd','maze','math','mosaic','sort','pattern','puzzle','draw'],'Draw a friendly dragon.'),
-  W('Rainbow Clouds','#FBE7F0','#F2B5CF',3,['☁️','🍭','🎀','🍬','💖','🪘','🏓','🥏','🌈','🎈'],['pattern','math','mac','match','maze','dots','puzzle','draw'],'You finished every trail! Draw yourself with the cheetahs.')]}];
+  W('Rainbow Clouds','#FBE7F0','#F2B5CF',3,['☁️','🍭','🎀','🍬','💖','🪘','🏓','🥏','🌈','🎈'],['pattern','math','mac','match','maze','dots','puzzle','draw'],'You finished every trail! Draw yourself with the cheetahs.')]},
+ /* Anderson's own trail, open from the start: mac and cheese all the way (the scooping game twice in every world) */
+ {name:'Mac and Cheese Trail',free:true,worlds:[
+  W('Mac and Cheese Kitchen','#FFF1C7','#F2C14E',1,['🧀','🥣','🥄','🧈','🥛','🍝','🍳','🧂','🫕','🍽️'],['mac','match','count','mac','pattern','sort','puzzle','draw'],'Draw a big bowl of mac and cheese.'),
+  W('Cheese Farm','#D9EEB5','#9CCB6B',2,['🐄','🥛','🧀','🐓','🥚','🐖','🐑','🚜','🌾','🧺'],['shadow','mac','math','dots','mac','maze','puzzle','draw'],'Draw a cow that gives milk for the cheese.'),
+  W('Noodle Factory','#F6E0B5','#D9A657',2,['🍝','🍜','🚚','📦','⚙️','🥢','🏭','🛒','🔔','🧈'],['mac','odd','pattern','mac','mosaic','math','puzzle','draw'],'Draw the noodle factory making noodles.'),
+  W('Picnic Park','#CDEBC0','#7FBF6A',3,['🧺','🥪','🍎','🍉','🧃','🐜','🍪','🧁','🌳','🦋'],['match','mac','count','maze','mac','dots','puzzle','draw'],'Draw a picnic with mac and cheese.'),
+  W('Cheese Moon','#2E3360','#F2C94C',3,['🌕','🧀','🚀','🐭','⭐','🛸','🌙','🪐','🌟','🛰️'],['mac','mosaic','math','mac','odd','maze','puzzle','draw'],'You finished the Mac and Cheese Trail! Draw the cheetahs eating mac and cheese on the moon.',true)]}];
 const WORLDS=TRAILS.flatMap((t,k)=>t.worlds.map(w=>Object.assign(w,{trail:k})));
 const PER=40,trailOf=i=>Math.floor(i/PER),trailDone=t=>{for(let i=t*PER;i<(t+1)*PER;i++)if(!S.done.includes(i))return false;return true};
 const TYPES={mac:'🧀',match:'🃏',shadow:'🔦',sort:'🧺',puzzle:'🧩',pattern:'🔁',odd:'🔍',count:'🔢',dots:'✏️',maze:'🧭',mosaic:'🖌️',echo:'🎵',draw:'🎨',math:'➕'};
@@ -1045,7 +1052,8 @@ const CATS=[['Animals',['🐶','🐱','🐰','🐻','🐸','🐷','🐮','🦁']
   ['Things that go',['🚗','🚌','🚲','🚂','✈️','🚁','🚜','🚒']],['Clothes',['👕','👖','🧦','🧢','👟','👗','🧥','🥾']]];
 const FLIP=['🐟','🚗','🦆','🐌','🚲','🐕','🐈','🐎'];
 const stickerOf=i=>WORLDS[i>>3].em[i&7];
-const nextLevel=()=>{for(let i=0;i<N;i++)if(!S.done.includes(i))return i;return N};
+const MAIN=TRAILS.filter(t=>!t.free).length*PER;
+const nextLevel=()=>{for(let i=0;i<MAIN;i++)if(!S.done.includes(i))return i;return MAIN};
 
 /* ---------- screen plumbing ---------- */
 const area=$('#area');
@@ -1696,7 +1704,7 @@ function reward(i){const first=!S.done.includes(i);let star=first;
   $('#hand').onclick=()=>{$('#hand').onclick=null;$('#hand').className='hit';sfx.clap();setTimeout(sfx.good,200);
     const panel=$('#reward .panel');for(let k=0;k<12;k++){const s=el('span','spark','⭐'),an=Math.PI*2*k/12;s.style.setProperty('--dx',Math.cos(an)*150+'px');s.style.setProperty('--dy',Math.sin(an)*150+'px');panel.append(s);setTimeout(()=>s.remove(),1000)}
     setTimeout(()=>{const got=$('#rwGot');got.innerHTML='';got.className='got';$('#hand').hidden=true;$('#rwP').hidden=true;$('#rwT').textContent='High five!';
-      const w=WORLDS[i>>3],tr=TRAILS[w.trail],top=(i%PER)===PER-1||((i&7)===7&&trailDone(w.trail)),all=TRAILS.every((_,k)=>trailDone(k));
+      const w=WORLDS[i>>3],tr=TRAILS[w.trail],top=(i%PER)===PER-1||((i&7)===7&&trailDone(w.trail)),all=TRAILS.every((t,k)=>t.free||trailDone(k));
       if(first){got.append(el('span','',stickerOf(i)),document.createTextNode('A gold star and a new sticker!'));
         if((i&7)===7)got.append(el('span','','🏆'),document.createTextNode(top?(all?'You finished every trail!':'You finished the '+tr.name+'!'):'You finished '+w.name+'!'))}
       else got.append(el('span','',star?'⭐':'👏'),document.createTextNode(star?'Another gold star!':'Great playing!'));
@@ -1707,11 +1715,12 @@ $('#speak').onclick=()=>{const v=S.voice;S.voice=true;say(curHint);S.voice=v};
 
 /* ---------- the trail ---------- */
 let mapTrail=-1;
-function openMap(pick){show('map');const cur=nextLevel(),curT=Math.min(trailOf(cur),TRAILS.length-1);
+function openMap(pick){show('map');const cur0=nextLevel(),curT=Math.min(trailOf(cur0),TRAILS.filter(t=>!t.free).length-1);
   if(pick!=null)mapTrail=pick;else if(mapTrail<0||!$('#map').dataset.kept)mapTrail=curT;$('#map').dataset.kept='';
-  const tr=mapTrail,base=tr*PER,open=k=>S.open||k===0||trailDone(k-1),worlds=TRAILS[tr].worlds;
+  const tr=mapTrail,base=tr*PER,open=k=>S.open||k===0||TRAILS[k].free||trailDone(k-1),worlds=TRAILS[tr].worlds;
+  const cur=TRAILS[tr].free?(()=>{for(let i=base;i<base+PER;i++)if(!S.done.includes(i))return i;return base+PER})():cur0;
   /* trail picker */
-  const P=$('#trailPick');P.innerHTML='';TRAILS.forEach((t,k)=>{const b=el('button','btn tab'+(k===tr?' on':''),(trailDone(k)?'🏆 ':open(k)?'':'🔒 ')+t.name);
+  const P=$('#trailPick');P.innerHTML='';TRAILS.forEach((t,k)=>{const b=el('button','btn tab'+(k===tr?' on':''),(trailDone(k)?'🏆 ':open(k)?(t.free?'🧀 ':''):'🔒 ')+t.name);
     b.disabled=!open(k);b.onclick=()=>{sfx.tap();openMap(k)};P.append(b)});
   requestAnimationFrame(()=>{const on=P.querySelector('.on');if(on)P.scrollLeft=on.offsetLeft-16});
   const STEP=104,H=PER*STEP+170,y=i=>H-90-i*STEP,xp=t=>50+30*Math.sin(t*.8),T=$('#trail');
@@ -2887,7 +2896,7 @@ $('#goNat').onclick=()=>{sfx.tap();openSafari()};
 $('#goTree').onclick=()=>{sfx.tap();openTree()};$('#goSleigh').onclick=()=>{sfx.tap();loadLearnPack();safDrive('sleigh')};$('#goElf').onclick=()=>{sfx.tap();openElf()};$('#goSnow').onclick=()=>{sfx.tap();openSnowman()};$('#goAdvent').onclick=()=>{sfx.tap();openAdvent()};
 $('#goSoc').onclick=()=>{sfx.tap();openTown()};
 
-function openHome(){try{stopMic()}catch(e){}leaveGame();show('home');applyXmas();applyHide();$('#homeStars').textContent=avail();$('#homeCash').textContent=usd(S.cash-S.paidOut);const c=nextLevel();$('#mapSub').textContent=c===0?'Start the trail':c>=N?'Play again':(c%PER===0?'Start the '+TRAILS[trailOf(c)].name:'Keep going · '+TRAILS[trailOf(c)].name.replace(' Trail','')+' stop '+(c%PER+1))}
+function openHome(){try{stopMic()}catch(e){}leaveGame();show('home');applyXmas();applyHide();$('#homeStars').textContent=avail();$('#homeCash').textContent=usd(S.cash-S.paidOut);const c=nextLevel();$('#mapSub').textContent=c===0?'Start the trail':c>=MAIN?'Play again':(c%PER===0?'Start the '+TRAILS[trailOf(c)].name:'Keep going · '+TRAILS[trailOf(c)].name.replace(' Trail','')+' stop '+(c%PER+1))}
 function drawSettings(){$('#setXmas').textContent='Christmas look: '+({on:'On',off:'Off'}[S.xmas]||'Automatic (Dec 1 to Jan 6)');$('#setSnow').textContent='Falling snow: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
   $('#setExport').hidden=!(window.claude&&window.claude.use);
   {const y=$('#setSync');y.hidden=!SYNC_URL;y.textContent=familyCode?'Saving to the family server: on':'Save on every device: off'}
@@ -3193,7 +3202,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='23795ca171',last=0;
+  var MINE='9fd5d0a4f0',last=0;
   function check(){
     if(Date.now()-last<60000)return;last=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
