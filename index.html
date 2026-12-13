@@ -1047,11 +1047,11 @@ const voiceLines=()=>['Hi! It’s me! Want to play?',...OPENERS,...ALL_HINTS,...
 
 /* ---------- worlds and missions ---------- */
 const TRAIL1=[
- {name:'Sunny Meadow',bg:'#CFEBB8',hill:'#8FCB7A',em:['🐝','🦋','🌻','🐞','🐇','🌷','🍄','🐌','🐛','🌼'],types:['shadow','match','count','dots','pattern','sort','puzzle','draw'],draw:'Draw a garden for the bee.'},
- {name:'Whispering Forest',bg:'#A8D5B5',hill:'#4E9A6B',em:['🦉','🦔','🌲','🍂','🐻','🦌','🍁','🌰','🐺','🐗'],types:['odd','maze','match','mosaic','mac','math','puzzle','draw'],draw:'Draw a cozy home for the owl.'},
- {name:'Splashy River',bg:'#B5DDF2',hill:'#5FB3D9',em:['🐟','🐸','🦆','🐢','🦀','🐙','🐬','🐚','⛵','🐳'],types:['sort','dots','math','pattern','maze','mosaic','puzzle','draw'],draw:'Draw a boat on the river.'},
- {name:'Snowy Mountain',bg:'#DAD7F0',hill:'#F4F6FB',em:['🦅','🐐','⛄','🏕️','🔥','🦙','🧤','🎿','🐏','🧣'],types:['match','math','mac','dots','sort','maze','puzzle','draw'],draw:'Draw a snowman and give it a hat.'},
- {name:'Starry Sky',bg:'#2E3C6E',hill:'#6A57B0',dark:true,em:['🚀','🌙','⭐','🪐','🛸','🌈','🎈','👽','🌍','🤖'],types:['pattern','mosaic','math','mac','odd','maze','puzzle','draw'],draw:'You made it to the top! Draw yourself with the two cheetahs.'}];
+ {name:'Sunny Meadow',bg:'#CFEBB8',hill:'#8FCB7A',em:['🐝','🦋','🌻','🐞','🐇','🌷','🍄','🐌','🐛','🌼'],types:['shadow','match','garage','count','bridge','pattern','puzzle','draw'],draw:'Draw a garden for the bee.'},
+ {name:'Whispering Forest',bg:'#A8D5B5',hill:'#4E9A6B',em:['🦉','🦔','🌲','🍂','🐻','🦌','🍁','🌰','🐺','🐗'],types:['garage','maze','match','bridge','mac','math','puzzle','draw'],draw:'Draw a cozy home for the owl.'},
+ {name:'Splashy River',bg:'#B5DDF2',hill:'#5FB3D9',em:['🐟','🐸','🦆','🐢','🦀','🐙','🐬','🐚','⛵','🐳'],types:['garage','bridge','math','pattern','maze','mosaic','puzzle','draw'],draw:'Draw a boat on the river.'},
+ {name:'Snowy Mountain',bg:'#DAD7F0',hill:'#F4F6FB',em:['🦅','🐐','⛄','🏕️','🔥','🦙','🧤','🎿','🐏','🧣'],types:['match','math','mac','garage','bridge','maze','puzzle','draw'],draw:'Draw a snowman and give it a hat.'},
+ {name:'Starry Sky',bg:'#2E3C6E',hill:'#6A57B0',dark:true,em:['🚀','🌙','⭐','🪐','🛸','🌈','🎈','👽','🌍','🤖'],types:['pattern','bridge','math','mac','garage','maze','puzzle','draw'],draw:'You made it to the top! Draw yourself with the two cheetahs.'}];
 /* Six trails of five worlds each. `d` is how hard the games in that world are (0 easiest to 4 hardest).
    The first trail climbs 0 to 4; the others stay in the middle (2 to 3), which suited him best. */
 TRAIL1.forEach((w,k)=>w.d=k);
@@ -3491,7 +3491,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='6c1f4afd27',last=0;
+  var MINE='bd298b7a73',last=0;
   function check(){
     if(Date.now()-last<60000)return;last=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
