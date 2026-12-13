@@ -660,6 +660,31 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 .hidec{font:clamp(36px,8.5vmin,64px)/1.1 var(--emoji);border:0;background:none;padding:0;cursor:pointer}
 .hidec.found{animation:found .6s;filter:none!important}
 @keyframes found{50%{transform:scale(1.6)!important}}
+
+/* Cheetah Garage and Golden Gate Bridge */
+.d-garage{background:#5A6B7D}.d-bridge{background:#D9534F}
+.garstage,.bridgestage{height:clamp(260px,48vh,560px)}.garstage{background:linear-gradient(#E7ECF2 50%,#9AA4AE 50%)}.bridgestage{background:linear-gradient(#8EC9F2 50%,#3F8FD6 50%)}
+.garstage svg,.bridgestage svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.garsign{font:800 15px var(--display);fill:#fff;text-anchor:middle;letter-spacing:2px}
+.bemo{font-family:var(--emoji);font-size:24px;dominant-baseline:central}
+.mud{cursor:pointer;transition:opacity .3s}.bub{animation:bub .7s forwards}@keyframes bub{to{transform:translateY(-20px);opacity:0}}.bub{transform-box:fill-box}
+.bolthit{cursor:pointer}
+.tireb svg{width:62px;height:62px}
+.paintb{background:var(--c)!important;border:4px solid #fff}
+.gasg{display:flex;align-items:center;gap:8px;width:min(90%,420px);height:34px;padding:0 10px;background:var(--paper);border-radius:99px;box-shadow:0 3px 0 var(--line)}
+.gasg i{display:block;height:16px;width:0;border-radius:8px;background:linear-gradient(90deg,#F2C230,#4CA774);flex:none;max-width:calc(100% - 40px)}.gasg b{font:800 1rem var(--display)}.gasg b.f{margin-left:auto}
+.gasb{font-size:1.25rem;touch-action:none;user-select:none;-webkit-user-select:none}
+.bridgestage svg{--bridge:#9AA4AE}
+.bridgestage .paint{fill:var(--bridge);transition:fill .8s}.bridgestage .paintS{stroke:var(--bridge);transition:stroke .8s}
+.tower{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.3,1.3,.5,1)}.tower.up{transform:scaleY(1)}
+.tghost{fill:rgba(255,255,255,.35);stroke:#2E3F58;stroke-width:2;stroke-dasharray:6 5;cursor:pointer;animation:tglow 1.2s ease-in-out infinite}@keyframes tglow{50%{fill:rgba(255,255,255,.75)}}
+.cable{fill:none;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s ease,stroke .8s}.cable.drawn{stroke-dashoffset:0}
+.hangl{stroke-width:1.2}
+.pt{cursor:pointer}.pt circle{fill:#fff;stroke:#2E3F58;stroke-width:2.5}.pt text{font:800 14px var(--display);text-anchor:middle;dominant-baseline:central;fill:#2E3F58}.pt.done circle{fill:#F2C230}
+.pt.nope{animation:wob .35s}
+.rslot{fill:rgba(255,255,255,.4);stroke:#2E3F58;stroke-dasharray:4 3}.rnum{font:800 10px var(--display);text-anchor:middle;dominant-baseline:central;fill:#2E3F58}
+.deck{fill:#4A4E57}
+.car{font-size:18px}.fogc{fill:rgba(255,255,255,.7)}
 </style>
 
 </head>
@@ -696,6 +721,8 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
     <button class="door d-nat" id="goNat"><span class="di">🚙</span><b>Safari Drive</b><small>Animals and plants</small></button>
     <button class="door d-sci" id="goSci"><span class="di">🔬</span><b>Science Lab</b><small>Do experiments</small></button>
     <button class="door d-soc" id="goSoc"><span class="di">🏘️</span><b>My Town</b><small>Build a town, help people</small></button>
+    <button class="door d-garage" id="goGarage"><span class="di">🔧</span><b>Cheetah Garage</b><small>Wash, fix and paint cars</small></button>
+    <button class="door d-bridge" id="goBridge"><span class="di">🌉</span><b>Golden Gate Bridge</b><small>Build the big orange bridge</small></button>
   </div>
 </section>
 
@@ -2299,7 +2326,7 @@ LEARN.soc.topics.push(
    {q:'Which country is our neighbor to the north?',a:'Canada',c:['Canada','Mexico','Brazil'],f:'Canada is north of the United States.'},
    {q:'Match the country to its famous place.',match:[['🇫🇷','Eiffel Tower'],['🇨🇳','Great Wall'],['🇪🇬','Pyramids'],['🇺🇸','Statue of Liberty']],f:'These are famous places around the world.'}]});
 
-const learnLines=()=>['Try again!',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.filter(q=>q.sort).flatMap(q=>q.sort.items.map(i=>i[0].replace(/^\S+\s/,''))))),...schoolLines(),'Look at the map.','This is','Who am I?',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.flatMap(q=>[...(q.parts||[q.q]),...(q.fs||[q.f])]))),...natAll().flatMap(a=>[a.say,a.clue]),...safLines(),...labLines(),...townLines(),...xmasLines()];
+const learnLines=()=>['Try again!',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.filter(q=>q.sort).flatMap(q=>q.sort.items.map(i=>i[0].replace(/^\S+\s/,''))))),...schoolLines(),'Look at the map.','This is','Who am I?',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.flatMap(q=>[...(q.parts||[q.q]),...(q.fs||[q.f])]))),...natAll().flatMap(a=>[a.say,a.clue]),...safLines(),...labLines(),...townLines(),...xmasLines(),...garLines()];
 let learnPackLoaded=false;
 function loadLearnPack(){if(learnPackLoaded)return;learnPackLoaded=true;try{fetch('voice-learn.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(pack,j||{})}).catch(()=>{learnPackLoaded=false})}catch(e){}}
 let learnSub='sci';
@@ -2970,6 +2997,117 @@ function openSnowman(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===g
     await talk('Hello! I am your snowman!');if(res&&alive())say('You earned a star!')};
   line('Let’s build a snowman!').then(()=>{if(alive())run()})}
 
+/* ---------- Cheetah Garage and the Golden Gate Bridge (two games for the Games door) ---------- */
+const GAR_COLORS=[['red','#E23B3B'],['blue','#2F6FD6'],['green','#2E9E5B'],['yellow','#F2C230'],['purple','#9A4FD0']];
+const garLines=()=>['Welcome to the Cheetah Garage!','Scrub off the mud!','Find the tire that fits! It is the same size as the front wheel.','That tire does not fit.','Tighten the 4 bolts!',
+  'Fill up the gas! Hold the button.',...GAR_COLORS.flatMap(([c])=>['Paint the car '+c+'!','Oops! Find the '+c+' paint.']),'Vroom! All fixed!','All the cars are fixed!',
+  'Let’s build the Golden Gate Bridge!','Tap the spots to build the two towers!','Hang the big cables! Tap the dots in order.','Lay the road! Start with number 1.',
+  'What color is the Golden Gate Bridge? Paint it!','Yes! It is orange so ships can see it in the fog.','Count the boats that sail under the bridge!','How many boats did you see?',
+  'You built the Golden Gate Bridge!','The Golden Gate Bridge is in San Francisco.'];
+const NS='http://www.w3.org/2000/svg',svgEl=(tag,at,parent)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(parent)parent.append(e);return e};
+/* the shared frame: banner, progress dots, a stage, a control row and the way back */
+function gameFrame(title,stageCls){leaveGame();loadLearnPack();show('learn');$('#learnTitle').textContent=title;$('#starCount7').textContent='⭐ '+avail();
+  const A=$('#learnArea');A.innerHTML='';A.className='area labarea treearea';
+  const ban=el('div','safban'),banT=el('b'),again=el('button','btn round','🔊');again.setAttribute('aria-label','Say it again');ban.append(banT,again);
+  const dots=el('div','safprog'),stage=el('div','labstage '+stageCls),ctl=el('div','labctl'),back=el('button','btn','← Games');back.onclick=()=>{sfx.tap();openDoor('games')};
+  A.append(dots,ban,stage,ctl,back);let last=[];const talk=(...p)=>{last=p;return say(...p)};again.onclick=()=>{sfx.tap();say(...last)};
+  const line=l=>{banT.textContent=l;return talk(l)};const nope=(b,...m)=>{sfx.oops();if(b){b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400)}if(m.length)say(...m)};
+  return {A,ban,banT,dots,stage,ctl,talk,line,nope}}
+function slideX(g,from,to,ms,done){const t0=performance.now();const f=now=>{const u=Math.min(1,(now-t0)/ms),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;g.setAttribute('transform','translate('+(from+(to-from)*e)+' 0)');if(u<1)requestAnimationFrame(f);else done&&done()};requestAnimationFrame(f)}
+
+function openGarage(){const G=gameFrame('🔧 Cheetah Garage','garstage'),me=gen,alive=()=>me===gen,{dots,stage,ctl,line,nope}=G;
+  const CARS=2;let ci=0;for(let k=0;k<CARS;k++)dots.append(el('i'));
+  const steps=el('div','elfsteps');['🧽 Wash','🔧 Tire','⛽ Gas','🎨 Paint'].forEach(x=>steps.append(el('span','',x)));G.A.insertBefore(steps,stage);
+  const stepOn=i=>[...steps.children].forEach((x,k)=>x.className=k<i?'did':k===i?'on':'');
+  stage.innerHTML='<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet"><rect width="400" height="172" fill="#E7ECF2"/><g stroke="#D3DAE2" stroke-width="3">'+[0,1,2,3,4,5].map(k=>'<line x1="0" x2="400" y1="'+(14+k*26)+'" y2="'+(14+k*26)+'"/>').join('')+
+    '</g><rect x="140" y="8" width="120" height="26" rx="6" fill="#2E3F58"/><text x="200" y="27" class="garsign">GARAGE</text><text x="22" y="60" class="bemo">🔧</text><text x="356" y="60" class="bemo">🪛</text><text x="30" y="110" class="bemo">🛢️</text>'+
+    '<rect y="172" width="400" height="68" fill="#9AA4AE"/><ellipse cx="202" cy="198" rx="160" ry="9" fill="rgba(0,0,0,.15)"/><g class="car"></g></svg>';
+  const svg=stage.querySelector('svg'),car=svg.querySelector('.car');
+  let col=null;
+  const wheel=(cx,flat)=>flat?'<ellipse cx="'+cx+'" cy="183" rx="29" ry="13" fill="#2B2B30"/>':'<circle cx="'+cx+'" cy="172" r="24" fill="#2B2B30"/><circle cx="'+cx+'" cy="172" r="11" fill="#C9CED6"/>';
+  const build=()=>{col=pick(GAR_COLORS);car.innerHTML='<path class="body" d="M58 172 L58 142 Q60 130 78 128 L118 125 L148 100 Q155 93 168 93 L238 93 Q251 93 259 101 L286 125 L328 129 Q346 131 346 148 L346 172 Z" fill="'+col[1]+'" stroke="#2E3F58" stroke-width="3" stroke-linejoin="round"/>'+
+      '<path d="M160 123 L178 104 Q181 100 187 100 L196 100 L196 123 Z" fill="#BFE3F7" stroke="#2E3F58" stroke-width="2"/><path d="M204 100 L236 100 Q244 100 250 106 L268 123 L204 123 Z" fill="#BFE3F7" stroke="#2E3F58" stroke-width="2"/>'+
+      '<ellipse cx="338" cy="142" rx="7" ry="5" fill="#FFE08A"/><rect x="52" y="140" width="10" height="8" rx="2" fill="#E23B3B"/><g class="wf">'+wheel(290)+'</g><g class="wb">'+wheel(118,true)+'</g><g class="muds"></g>';
+    car.setAttribute('transform','translate(-460 0)')};
+  const nextCar=()=>{if(!alive())return;if(ci>=CARS)return done();build();stepOn(0);tone(220,.15,'square',.03);slideX(car,-460,0,1100,()=>alive()&&wash())};
+  /* 1. wash: tap or rub the mud spots */
+  const wash=()=>{line('Scrub off the mud!');ctl.innerHTML='';const g=car.querySelector('.muds');let left=0;
+    for(let k=0;k<6;k++){const m=svgEl('circle',{cx:80+k*44+rnd(14),cy:k%2?150:132+rnd(10),r:15,fill:'#8A5A2B',class:'mud'},g);left++}
+    const clean=m=>{if(!m.isConnected||m.dataset.gone)return;m.dataset.gone=1;left--;m.style.opacity=0;setTimeout(()=>m.remove(),300);tone(700+(6-left)*60,.08);say(String(6-left));
+      const b=svgEl('circle',{cx:m.getAttribute('cx'),cy:m.getAttribute('cy'),r:6,fill:'#fff',class:'bub'},car);setTimeout(()=>b.remove(),700);
+      if(!left){svg.onpointermove=null;sfx.good();stepOn(1);setTimeout(()=>alive()&&tire(),800)}};
+    g.querySelectorAll('.mud').forEach(m=>m.addEventListener('pointerdown',()=>clean(m)));
+    let rub=false;svg.onpointerdown=()=>rub=true;svg.onpointerup=svg.onpointerleave=()=>rub=false;
+    svg.onpointermove=e=>{if(!rub)return;const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.classList&&t.classList.contains('mud'))clean(t)}};
+  /* 2. tire: pick the one that is the same size, then tighten the 4 bolts */
+  const tire=()=>{line('Find the tire that fits! It is the same size as the front wheel.');ctl.innerHTML='';const r=el('div','tray');
+    shuffle([14,24,34]).forEach(sz=>{const b=el('button','btn trayb tireb');b.innerHTML='<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="'+sz+'" fill="#2B2B30"/><circle cx="40" cy="40" r="'+(sz*.45)+'" fill="#C9CED6"/></svg>';b.setAttribute('aria-label',sz===24?'tire that fits':'tire');
+      b.onclick=()=>{if(sz!==24)return nope(b,'That tire does not fit.');sfx.good();ctl.innerHTML='';const wb=car.querySelector('.wb');wb.innerHTML=wheel(118);bolts(wb)};r.append(b)});ctl.append(r)};
+  const bolts=wb=>{line('Tighten the 4 bolts!');let n=0;[[-6,-6],[6,-6],[-6,6],[6,6]].forEach(([dx,dy])=>{const b=svgEl('circle',{cx:118+dx,cy:172+dy,r:3.2,fill:'#6E7A87'},wb),hit=svgEl('circle',{cx:118+dx*1.6,cy:172+dy*1.6,r:9,fill:'transparent',class:'bolthit'},wb);
+      hit.addEventListener('pointerdown',()=>{if(hit.dataset.done)return;hit.dataset.done=1;b.setAttribute('fill','#F2C230');n++;tone(500+n*90,.1,'square',.03);say(String(n));if(n===4){sfx.good();stepOn(2);setTimeout(()=>alive()&&gas(),700)}})})};
+  /* 3. gas: hold the pump button until the tank is full */
+  const gas=()=>{line('Fill up the gas! Hold the button.');ctl.innerHTML='';const gauge=el('div','gasg'),fill=el('i'),btn=el('button','btn go gasb','⛽ Hold to fill');gauge.append(el('b','','E'),fill,el('b','f','F'));
+    let v=0,t=null;const stop=()=>{clearInterval(t);t=null};
+    btn.onpointerdown=e=>{e.preventDefault();if(t||v>=100)return;t=setInterval(()=>{if(!alive())return stop();v=Math.min(100,v+2.2);fill.style.width=v+'%';if(Math.round(v)%11===0)tone(300+v*3,.05,'sine',.03);
+      if(v>=100){stop();btn.disabled=true;sfx.good();stepOn(3);setTimeout(()=>alive()&&paint(),700)}},45)};
+    btn.onpointerup=btn.onpointerleave=btn.onpointercancel=stop;ctl.append(gauge,btn)};
+  /* 4. paint: the named color */
+  const paint=()=>{const tgt=pick(GAR_COLORS.filter(x=>x!==col)),opts=shuffle([tgt,...sample(GAR_COLORS.filter(x=>x!==tgt),3)]);line('Paint the car '+tgt[0]+'!');ctl.innerHTML='';const r=el('div','tray');
+    opts.forEach(([c,hex])=>{const b=el('button','btn trayb paintb');b.style.setProperty('--c',hex);b.setAttribute('aria-label',c+' paint');
+      b.onclick=()=>{if(c!==tgt[0])return nope(b,'Oops! Find the '+tgt[0]+' paint.');r.querySelectorAll('button').forEach(x=>x.disabled=true);car.querySelector('.body').setAttribute('fill',hex);sfx.good();bells();
+        setTimeout(()=>{if(!alive())return;stepOn(4);line('Vroom! All fixed!');tone(330,.12,'square',.04);tone(330,.12,'square',.04,.18);addGems(2);dots.children[ci].className='on';ci++;
+          slideX(car,0,480,1200,()=>setTimeout(nextCar,400))},900)};r.append(b)});ctl.append(r)};
+  const done=()=>{const res=earnStar('garage');sfx.win();G.banT.textContent='All the cars are fixed!';stage.querySelector('svg').style.opacity=.25;const c=el('div','labwin');c.append(el('div','ce','🔧'),el('b','','All the cars are fixed!'),el('div','camprow','🚗🚙'));
+    if(res)c.append(el('div','campstar','⭐ +1 star'));stage.append(c);ctl.innerHTML='';const ag=el('button','btn go','Fix more cars ↻');ag.onclick=()=>{sfx.tap();openGarage()};ctl.append(ag);
+    $('#starCount7').textContent='⭐ '+avail();G.talk('All the cars are fixed!').then(()=>{if(res&&alive())say('You earned a star!')})};
+  line('Welcome to the Cheetah Garage!').then(()=>alive()&&nextCar())}
+
+function openBridge(){const G=gameFrame('🌉 Golden Gate Bridge','bridgestage'),me=gen,alive=()=>me===gen,{dots,stage,ctl,line,nope}=G;
+  const STEPS=5;let si=0;for(let k=0;k<STEPS;k++)dots.append(el('i'));const step=()=>{dots.children[si].className='on';si++};
+  stage.innerHTML='<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EC9F2"/><stop offset="1" stop-color="#DDF0FB"/></linearGradient></defs>'+
+    '<rect width="400" height="240" fill="url(#gsky)"/><circle cx="345" cy="40" r="18" fill="#FFE08A"/><path d="M0 160 Q30 108 92 146 L92 170 L0 170Z" fill="#7FB069"/><path d="M318 152 Q360 104 400 130 L400 170 L318 170Z" fill="#7FB069"/>'+
+    '<g fill="#B9C3CF">'+[0,1,2,3,4].map(k=>'<rect x="'+(352+k*9)+'" y="'+(126-k%3*8)+'" width="7" height="'+(44+k%3*8)+'"/>').join('')+'</g>'+
+    '<rect y="166" width="400" height="74" fill="#3F8FD6"/><g stroke="#8EC3EE" stroke-width="2" fill="none">'+[0,1,2,3].map(k=>'<path d="M'+(20+k*95)+' '+(190+k%2*22)+' q12 -6 24 0 t24 0"/>').join('')+'</g>'+
+    '<g class="ghost"></g><g class="road"></g><g class="cables"></g><g class="hang"></g><g class="towers"></g><g class="boats"></g><g class="cars"></g><g class="pts"></g><g class="fog"></g></svg>';
+  const svg=stage.querySelector('svg'),q=s=>svg.querySelector(s);let paintC='#9AA4AE';
+  const TX=[128,268],P=[[20,150],[136,42],[276,42],[380,150]],SEG=['M20 150 Q90 118 136 42','M136 42 Q206 150 276 42','M276 42 Q322 118 380 150'];
+  /* 1. towers */
+  const towers=()=>{line('Tap the spots to build the two towers!');let n=0;TX.forEach(x=>{const gh=svgEl('rect',{x:x-4,y:38,width:24,height:132,rx:3,class:'tghost'},q('.ghost'));
+      const t=svgEl('g',{class:'tower'},q('.towers'));svgEl('rect',{x,y:40,width:16,height:130,class:'paint'},t);[60,96,128].forEach(y=>svgEl('rect',{x:x-3,y,width:22,height:6,class:'paint'},t));
+      gh.addEventListener('pointerdown',()=>{if(gh.dataset.done)return;gh.dataset.done=1;gh.remove();t.classList.add('up');tone(300+n*150,.2,'triangle',.05);n++;if(n===2){sfx.good();step();setTimeout(()=>alive()&&cables(),1100)}})})};
+  /* 2. cables: dot to dot, 1 to 4 */
+  const cables=()=>{line('Hang the big cables! Tap the dots in order.');let k=0;
+    P.forEach(([x,y],i)=>{const g=svgEl('g',{class:'pt'},q('.pts'));svgEl('circle',{cx:x,cy:y,r:13},g);const tx=svgEl('text',{x,y:y+1},g);tx.textContent=i+1;
+      g.addEventListener('pointerdown',()=>{if(i!==k){nope(null);g.classList.add('nope');setTimeout(()=>g.classList.remove('nope'),400);return}g.classList.add('done');tone(520+i*110,.12);say(String(i+1));
+        if(i>0){const p=svgEl('path',{d:SEG[i-1],class:'cable paintS',pathLength:1},q('.cables'));requestAnimationFrame(()=>p.classList.add('drawn'))}
+        k++;if(k===4){setTimeout(()=>{if(!alive())return;q('.pts').innerHTML='';for(let x=150;x<=262;x+=14){const t=(x-136)/140,y=(1-t)*(1-t)*42+2*(1-t)*t*150+t*t*42;svgEl('line',{x1:x,x2:x,y1:y.toFixed(1),y2:148,class:'paintS hangl'},q('.hang'))}
+          sfx.good();step();setTimeout(()=>alive()&&road(),900)},700)}})})};
+  /* 3. road: six pieces in number order */
+  const road=()=>{line('Lay the road! Start with number 1.');ctl.innerHTML='';let k=0;const r=el('div','tray');
+    for(let i=0;i<6;i++){const gx=20+i*60;svgEl('rect',{x:gx+1,y:144,width:58,height:12,class:'rslot'},q('.ghost'));const t=svgEl('text',{x:gx+30,y:151,class:'rnum'},q('.ghost'));t.textContent=i+1}
+    shuffle([1,2,3,4,5,6]).forEach(n=>{const b=el('button','btn trayb num',String(n));b.onclick=()=>{if(n!==k+1)return nope(b,'Try again!');b.disabled=true;b.style.visibility='hidden';
+      svgEl('rect',{x:20+k*60,y:144,width:60,height:12,class:'deck'},q('.road'));svgEl('rect',{x:20+k*60,y:142,width:60,height:3,class:'paint'},q('.road'));tone(400+k*80,.1);say(String(n));k++;
+      if(k===6){q('.ghost').innerHTML='';sfx.good();step();setTimeout(()=>alive()&&paint(),800)}};r.append(b)});ctl.append(r)};
+  /* 4. paint it orange */
+  const paint=()=>{line('What color is the Golden Gate Bridge? Paint it!');ctl.innerHTML='';const r=el('div','tray');
+    shuffle([['orange','#E0533A'],['blue','#2F6FD6'],['green','#2E9E5B'],['purple','#9A4FD0']]).forEach(([c,hex])=>{const b=el('button','btn trayb paintb');b.style.setProperty('--c',hex);b.setAttribute('aria-label',c+' paint');
+      b.onclick=()=>{if(c!=='orange')return nope(b,'Try again!');r.querySelectorAll('button').forEach(x=>x.disabled=true);svg.style.setProperty('--bridge',hex);sfx.good();bells();step();
+        G.talk('Yes! It is orange so ships can see it in the fog.').then(()=>alive()&&boats())};r.append(b)});ctl.append(r)};
+  /* 5. count the boats */
+  const boats=()=>{const n=2+rnd(5);line('Count the boats that sail under the bridge!');ctl.innerHTML='';let gone=0;
+    for(let i=0;i<n;i++)setTimeout(()=>{if(!alive())return;const b=svgEl('text',{x:430,y:212,class:'bemo boat'},q('.boats'));b.textContent=pick(['⛵','🚤','⛴️']);const t0=performance.now();
+      const f=now=>{if(!b.isConnected)return;const u=(now-t0)/3200;b.setAttribute('x',430-480*u);if(u<1)requestAnimationFrame(f);else{b.remove();if(++gone===n)ask()}};requestAnimationFrame(f)},600+i*1300);
+    const ask=()=>{if(!alive())return;line('How many boats did you see?');const r=el('div','tray');[n-1,n,n+1].filter(x=>x>0).forEach(v=>{const b=el('button','btn trayb num',String(v));
+      b.onclick=()=>{if(v!==n)return nope(b,'Try again!');r.querySelectorAll('button').forEach(x=>x.disabled=true);say(String(n));sfx.good();step();setTimeout(()=>alive()&&finish(),900)};r.append(b)});ctl.append(r)}};
+  /* the finished bridge: cars drive across, fog rolls in */
+  const finish=()=>{const res=earnStar('bridge');sfx.win();bells(.3);ctl.innerHTML='';G.banT.textContent='You built the Golden Gate Bridge!';
+    const cars=[...Array(4)].map((_,i)=>{const c=svgEl('text',{x:420+i*110,y:142,class:'bemo car'},q('.cars'));c.textContent=pick(['🚗','🚙','🚌','🚕']);return c});
+    const fog=[0,1].map(i=>svgEl('ellipse',{cx:-120-i*160,cy:60+i*30,rx:120,ry:26,class:'fogc'},q('.fog')));let t0=performance.now();
+    const f=now=>{if(!alive()||!svg.isConnected)return;const s=(now-t0)/1000;cars.forEach((c,i)=>{let x=420+i*110-s*55;x=((x+60)%580+580)%580-60;c.setAttribute('x',x.toFixed(1))});fog.forEach((e,i)=>e.setAttribute('cx',(-120-i*160+s*14).toFixed(1)));requestAnimationFrame(f)};requestAnimationFrame(f);
+    const ag=el('button','btn go','Build again ↻');ag.onclick=()=>{sfx.tap();openBridge()};const msg=el('div','msg',(res?'⭐ +1 star · ':'')+'The Golden Gate Bridge is in San Francisco.');ctl.append(msg,ag);
+    $('#starCount7').textContent='⭐ '+avail();G.talk('You built the Golden Gate Bridge!','The Golden Gate Bridge is in San Francisco.').then(()=>{if(res&&alive())say('You earned a star!')})};
+  line('Let’s build the Golden Gate Bridge!').then(()=>alive()&&towers())}
+
 /* ---------- Elf Workshop ----------
    Three presents. Each one is the same four steps, always in the same order: count the right toys into the box (other toys
    are mixed in on the shelf; the box closes by itself at the right number), pick wrapping paper (any choice is right), add a bow, and take it to the house whose
@@ -3021,6 +3159,7 @@ function sleighQs(){const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),out=[],push=q
 $('#goNat').onclick=()=>{sfx.tap();openSafari()};
 $('#goTree').onclick=()=>{sfx.tap();openTree()};$('#goSleigh').onclick=()=>{sfx.tap();loadLearnPack();safDrive('sleigh')};$('#goElf').onclick=()=>{sfx.tap();openElf()};$('#goSnow').onclick=()=>{sfx.tap();openSnowman()};$('#goAdvent').onclick=()=>{sfx.tap();openAdvent()};
 $('#goSoc').onclick=()=>{sfx.tap();openTown()};
+$('#goGarage').onclick=()=>{sfx.tap();openGarage()};$('#goBridge').onclick=()=>{sfx.tap();openBridge()};
 
 function openHome(){try{stopMic()}catch(e){}leaveGame();show('home');applyXmas();applyHide();$('#homeStars').textContent=avail();$('#homeCash').textContent=usd(S.cash-S.paidOut);const c=nextLevel();$('#mapSub').textContent=c===0?'Start the trail':c>=MAIN?'Play again':(c%PER===0?'Start the '+TRAILS[trailOf(c)].name:'Keep going · '+TRAILS[trailOf(c)].name.replace(' Trail','')+' stop '+(c%PER+1))}
 function drawSettings(){$('#setXmas').textContent='Christmas look: '+({on:'On',off:'Off'}[S.xmas]||'Automatic (Dec 1 to Jan 6)');$('#setSnow').textContent='Falling snow: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
@@ -3096,10 +3235,10 @@ $('#goPics').onclick=()=>{leaveGame();openPics()};$('#picsBack').onclick=openStu
 /* ---------- Home doors ----------
    The home screen has four big doors (Trail, Art, Learn, Games); Learn and Games each open a screen with three games.
    Fewer choices at a time is easier for him. Grown-ups can hide any door or game in Settings (S.hide). */
-const DOORS=[['goMap','▶️ Trail'],['goStudio','🎨 Art'],['goLearn','📚 Learn'],['goGames','🎮 Games'],['goAbc','🔤 ABC'],['goMath','🔢 Math'],['goUsa','🗺️ USA Map'],['goSchool','🏫 School Week'],['goNat','🚙 Safari'],['goSci','🔬 Lab'],['goSoc','🏘️ Town'],['goTree','🎄 Tree'],['goSleigh','🛷 Sleigh'],['goElf','🧝 Elf'],['goSnow','⛄ Snowman'],['goAdvent','🗓️ Calendar']];
+const DOORS=[['goMap','▶️ Trail'],['goStudio','🎨 Art'],['goLearn','📚 Learn'],['goGames','🎮 Games'],['goAbc','🔤 ABC'],['goMath','🔢 Math'],['goUsa','🗺️ USA Map'],['goSchool','🏫 School Week'],['goNat','🚙 Safari'],['goSci','🔬 Lab'],['goSoc','🏘️ Town'],['goGarage','🔧 Garage'],['goBridge','🌉 Bridge'],['goTree','🎄 Tree'],['goSleigh','🛷 Sleigh'],['goElf','🧝 Elf'],['goSnow','⛄ Snowman'],['goAdvent','🗓️ Calendar']];
 function applyHide(){const h=S.hide||[];DOORS.forEach(([id])=>{const b=document.getElementById(id);if(b)b.hidden=h.includes(id)});
   /* a Learn or Games door with nothing left inside is hidden too */
-  for(const [door,kids] of [['goLearn',['goAbc','goMath','goUsa','goSchool']],['goGames',['goNat','goSci','goSoc','goTree','goSleigh','goElf','goSnow']]])if(kids.every(k=>h.includes(k)||(XMAS_IDS.includes(k)&&!isXmas())))$('#'+door).hidden=true}
+  for(const [door,kids] of [['goLearn',['goAbc','goMath','goUsa','goSchool']],['goGames',['goNat','goSci','goSoc','goGarage','goBridge','goTree','goSleigh','goElf','goSnow']]])if(kids.every(k=>h.includes(k)||(XMAS_IDS.includes(k)&&!isXmas())))$('#'+door).hidden=true}
 function drawHide(){const box=$('#setHide');box.innerHTML='';const h=S.hide||[];
   DOORS.forEach(([id,name])=>{const b=el('button','btn'+(h.includes(id)?' off':''),name);b.onclick=()=>{S.hide=h.includes(id)?h.filter(x=>x!==id):[...h,id];
     if(['goMap','goStudio','goLearn','goGames'].every(k=>S.hide.includes(k)))S.hide=S.hide.filter(x=>x!=='goMap');save();drawHide()};box.append(b)})}
@@ -3328,7 +3467,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='09bf56f278',last=0;
+  var MINE='043e6d3b1b',last=0;
   function check(){
     if(Date.now()-last<60000)return;last=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
