@@ -110,6 +110,8 @@ h1,h2{font-family:var(--display);font-weight:800;margin:0;line-height:1.05;text-
 .crT span{background:var(--sky);border-radius:99px;padding:4px 12px;font:800 .95rem var(--display)}
 .quizbtn{width:100%;min-height:68px;margin-bottom:12px;display:flex;flex-direction:column;gap:2px;font-size:1.3rem}
 .quizbtn small{font:600 .95rem var(--body);color:#fff;opacity:.9}
+.lsortitem.drag{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;position:relative;z-index:3;transition:transform .2s}.lsortitem.held{transition:none;cursor:grabbing;box-shadow:0 10px 18px rgba(0,0,0,.18)}
+.lbox .lsorttip{font:700 clamp(.95rem,3.6vw,1.1rem)/1.3 var(--display);opacity:.75;margin:-6px 0 0}
 .lsortitem{font:800 clamp(1.6rem,7vw,2.4rem)/1.2 var(--display);background:var(--paper);border-radius:20px;padding:12px 22px;box-shadow:0 4px 0 var(--line);text-align:center}
 .lbins{display:flex;gap:10px;width:100%;max-width:640px}
 .lbin{flex:1;min-width:0;min-height:120px;background:var(--paper);border:3px dashed var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -1135,7 +1137,7 @@ sort(a,d,w,win){const nb=[2,2,3,3,4][d],per=[3,4,3,4,3][d],cats=sample(CATS,nb),
     drag(p,t=>{if(t.dataset.drop!=i||!t.classList.contains('bin'))return false;t.lastChild.append(p);p.dataset.lock=1;p.classList.add('mini');sfx.good();if(!--left)win();return true})});
   a.append(bins,tray);fit(cols,Math.ceil(total/cols)+2.6,96);return 'Put each one where it belongs.'},
 
-puzzle(a,d,w,win){const[cols,rows]=[[3,3],[3,3],[4,3],[4,3],[4,4]][d],hint=[.3,.26,.22,.18,.14][d],url=scene(w,cols,rows),n=cols*rows;let left=n;
+puzzle(a,d,w,win){const[cols,rows]=[[2,2],[3,2],[3,2],[3,3],[3,3]][d],hint=[.3,.28,.26,.22,.2][d],url=scene(w,cols,rows),n=cols*rows;let left=n;
   const board=el('div','grid board'),tray=el('div','grid'),land=a.clientWidth>a.clientHeight;a.classList.toggle('row',land);
   board.style.setProperty('--n',cols);tray.style.setProperty('--n',cols);
   const bg=(node,i)=>{node.style.backgroundImage=`url(${url})`;node.style.backgroundSize=`${cols*100}% ${rows*100}%`;
@@ -2297,7 +2299,7 @@ LEARN.soc.topics.push(
    {q:'Which country is our neighbor to the north?',a:'Canada',c:['Canada','Mexico','Brazil'],f:'Canada is north of the United States.'},
    {q:'Match the country to its famous place.',match:[['🇫🇷','Eiffel Tower'],['🇨🇳','Great Wall'],['🇪🇬','Pyramids'],['🇺🇸','Statue of Liberty']],f:'These are famous places around the world.'}]});
 
-const learnLines=()=>['Try again!',...schoolLines(),'Look at the map.','This is','Who am I?',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.flatMap(q=>[...(q.parts||[q.q]),...(q.fs||[q.f])]))),...natAll().flatMap(a=>[a.say,a.clue]),...safLines(),...labLines(),...townLines(),...xmasLines()];
+const learnLines=()=>['Try again!',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.filter(q=>q.sort).flatMap(q=>q.sort.items.map(i=>i[0].replace(/^\S+\s/,''))))),...schoolLines(),'Look at the map.','This is','Who am I?',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.flatMap(q=>[...(q.parts||[q.q]),...(q.fs||[q.f])]))),...natAll().flatMap(a=>[a.say,a.clue]),...safLines(),...labLines(),...townLines(),...xmasLines()];
 let learnPackLoaded=false;
 function loadLearnPack(){if(learnPackLoaded)return;learnPackLoaded=true;try{fetch('voice-learn.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(pack,j||{})}).catch(()=>{learnPackLoaded=false})}catch(e){}}
 let learnSub='sci';
@@ -2327,10 +2329,17 @@ function learnPlay(t){leaveGame();const me=gen,A=$('#learnArea');A.innerHTML='';
           if(k===q.order.length){sfx.good();fact(q)}}else{wobble(b);slip()}};pool.append(b)});
       box.append(slots,pool);say(q.q);return}
     if(q.sort){/* one item at a time; tap the box it belongs in */
-      const items=shuffle(q.sort.items);let k=0;const cur=el('div','lsortitem'),bins=el('div','lbins');box.append(cur,bins);
+      const items=shuffle(q.sort.items);let k=0;const cur=el('div','lsortitem'),bins=el('div','lbins'),tip=el('div','msg lsorttip','Drag it to the right box, or tap the box.');box.append(cur,tip,bins);
       const bs=q.sort.bins.map((name,bi)=>{const b=el('button','lbin');b.append(el('b','',name),el('div','lbinin'));b.onclick=()=>{if(k>=items.length)return;
-        if(items[k][1]===bi){sfx.good();b.lastChild.append(el('span','',items[k][0].split(' ')[0]));k++;show1()}else{wobble(b);slip()}};bins.append(b);return b});
-      const show1=()=>{if(k>=items.length){cur.textContent='All sorted!';fact(q);return}cur.textContent=items[k][0]};show1();say(q.q);return}
+        if(items[k][1]===bi){sfx.good();b.lastChild.append(el('span','',items[k][0].split(' ')[0]));k++;show1()}else{wobble(b);slip();say('Try again!')}};bins.append(b);return b});
+      const word=t=>t.replace(/^\S+\s/,'');
+      const show1=(first)=>{cur.style.transform='';if(k>=items.length){cur.textContent='All sorted!';cur.classList.remove('drag');tip.remove();fact(q);return}cur.textContent=items[k][0];cur.classList.add('drag');if(first)say(q.q,word(items[k][0]));else say(word(items[k][0]))};
+      /* drag the card onto a box (tapping a box still works) */
+      let st=null;cur.addEventListener('pointerdown',e=>{if(k>=items.length)return;st={x:e.clientX,y:e.clientY};cur.setPointerCapture(e.pointerId);cur.classList.add('held')});
+      cur.addEventListener('pointermove',e=>{if(st)cur.style.transform='translate('+(e.clientX-st.x)+'px,'+(e.clientY-st.y)+'px)'});
+      const drop=e=>{if(!st)return;st=null;cur.classList.remove('held');const hit=bs.find(b=>{const r=b.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
+        cur.style.transform='';if(hit)hit.onclick()};cur.addEventListener('pointerup',drop);cur.addEventListener('pointercancel',()=>{st=null;cur.classList.remove('held');cur.style.transform=''});
+      show1(true);return}
     if(q.match){/* tap a picture, then the word that goes with it */
       const L=el('div','lcol'),R=el('div','lcol'),wrap=el('div','lmatch');wrap.append(L,R);box.append(wrap);let sel=null,left=q.match.length;
       const lb=q.match.map(([a])=>{const b=el('button','btn lopt big',a);b.onclick=()=>{if(b.disabled)return;lb.forEach(x=>x.classList.remove('sel'));sel=b;b.classList.add('sel');sfx.tap()};L.append(b);return b});
@@ -3319,7 +3328,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='328d13006f',last=0;
+  var MINE='09bf56f278',last=0;
   function check(){
     if(Date.now()-last<60000)return;last=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
