@@ -495,7 +495,11 @@ img.bear,img.cheetah,img.deer,img.baby{width:1em;height:1em;vertical-align:-.14e
 /* ---------- Christmas (body.xmas from Dec 1 to Jan 6, or when a grown-up turns it on) ---------- */
 body:not(.xmas) .xonly{display:none!important}
 body.xmas #home,body.xmas #door{background:linear-gradient(#BFD9F2,#E3EFFA 62%,#fff)}
-#home{position:relative;isolation:isolate;overflow:hidden}
+#home{position:relative;isolation:isolate;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;justify-content:safe center;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#home>*{flex-shrink:0}
+#snow{position:fixed!important}
+@media (max-width:600px){#home{gap:12px}.doors{gap:12px}.doors .door{min-height:clamp(118px,16vh,170px)}}
+.d-heb{flex-direction:row!important;gap:14px!important;text-align:left!important}.d-heb .di{font-size:2.8rem!important}.d-heb b{display:block}.d-heb .htx{display:flex;flex-direction:column;gap:2px}
 #snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 body.nosnow #snow{display:none}
 #snow i{position:absolute;top:-30px;color:#fff;font-style:normal;text-shadow:0 0 3px rgba(60,100,160,.55);animation:snowfall linear infinite}
@@ -784,8 +788,8 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
     <button class="door d-trail" id="goMap"><span class="di">▶️</span><b>Trail</b><small id="mapSub">Play a game at every stop</small></button>
     <button class="door d-art" id="goStudio"><span class="di">🎨</span><b>Art</b><small>Draw and trace</small></button>
     <button class="door d-learn" id="goLearn"><span class="di">📚</span><b>Learn</b><small>ABC · Math · School</small></button>
-    <button class="door d-heb" id="goHeb"><span class="di he" lang="he">א</span><b>Hebrew &amp; Jewish Studies</b><small>Alef-Bet · Holidays · Kindergarten to 2nd grade</small></button>
     <button class="door d-games" id="goGames"><span class="di">🎮</span><b>Games</b><small id="gamesSub">Safari · Lab · Town</small></button>
+    <button class="door d-heb" id="goHeb"><span class="di he" lang="he">א</span><span class="htx"><b>Hebrew &amp; Jewish Studies</b><small>Alef-Bet · Holidays · K to 2nd grade</small></span></button>
   </div>
 </section>
 
