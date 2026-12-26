@@ -675,10 +675,10 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 /* snow games */
 .d-shovel{background:#5C86B8}.d-snowball{background:#3FA3C9}.d-sled{background:#7A6FC0}.d-cocoa{background:#8A5A3C}
 .shovstage{background:#EEF5FB;touch-action:none;user-select:none;-webkit-user-select:none}
-.shwall{position:absolute;left:0;right:0;top:0;height:24%;background:repeating-linear-gradient(0deg,#B5654E 0 12px,#9F5541 12px 14px);display:flex;justify-content:center;align-items:flex-end;gap:14%}
+.shwall{position:absolute;left:0;right:0;top:0;height:29%;background:repeating-linear-gradient(0deg,#B5654E 0 12px,#9F5541 12px 14px);display:flex;justify-content:center;align-items:flex-end;gap:14%}
 .shdoor{font:clamp(40px,9vmin,70px)/1 var(--emoji);transform:translateY(8%)}.shdoor.glow{filter:drop-shadow(0 0 10px #FFE08A);animation:wob 1.2s infinite}
 .shwin{width:clamp(30px,8vmin,56px);height:58%;margin-bottom:16%;background:#BFE3F7;border:4px solid #fff;border-radius:6px}
-.patio{position:absolute;left:3%;right:3%;top:27%;bottom:3%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:3px;background:#8E8A86;border-radius:10px;padding:3px}
+.patio{position:absolute;left:3%;right:3%;top:32%;bottom:3%;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);gap:3px;background:#8E8A86;border-radius:10px;padding:3px}
 .pcell{position:relative;background:#C98B73;border-radius:5px;display:grid;place-items:center;overflow:hidden}
 .pcell .psnow{position:absolute;inset:-2px;background:radial-gradient(circle at 35% 30%,#fff,#E6EEF6);border-radius:8px;opacity:0;transition:opacity .25s,transform .25s;transform:scale(.6);pointer-events:none}
 .pcell.snowy .psnow{opacity:1;transform:scale(1)}
@@ -713,6 +713,11 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 .spoonin{display:none;position:absolute;left:50%;top:-30%;font:44px/1 var(--emoji);transform-origin:50% 90%;pointer-events:none}
 .steam{pointer-events:none;position:absolute;top:8%;left:50%;transform:translateX(-50%);font:40px/1 var(--emoji);opacity:.6;animation:tglow 2s infinite}
 .cocstage.sip .cocface{transform:translateX(30%) rotate(-12deg) scale(1.1)}
+.papa{position:absolute;right:5%;top:5%;bottom:-8%;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2}
+.papa svg{flex:1;min-height:0;height:100%;width:auto;display:block}
+.papa b{font:800 clamp(.7rem,2.6vmin,.95rem) var(--display);background:var(--paper);padding:1px 8px;border-radius:99px;margin-top:-4px;white-space:nowrap}
+.cocsum{display:flex;flex-direction:column;gap:12px;width:100%;padding:0 4%;align-self:center}
+.cocsum span{display:flex;align-items:center;gap:8px;font:34px/1 var(--emoji)}.cocsum img{width:56px}.cocsum b{font:26px/1.2 var(--emoji);letter-spacing:2px;word-break:break-all}
 </style>
 
 <section class="screen" id="home">
@@ -2861,11 +2866,11 @@ function applyXmas(){const on=isXmas(),b=document.body;b.classList.toggle('xmas'
   const a=$('#goAdvent'),d=new Date();if(a){a.querySelector('b').textContent=d.getMonth()===11&&d.getDate()<=25?'Day '+d.getDate():'Calendar';a.classList.toggle('due',on&&advDue())}}
 const xmasLines=()=>[...snowLines(),'Merry Christmas!','Ho ho ho! Thank you!','Surprise!','Not yet! Open it on its day.','Open today’s door!',...ADVENT.map(advSay),
   'Let’s decorate the tree!','How many presents are under the tree?','Put the star on the top!','Now decorate it any way you like!','Your tree is full!','Your tree is beautiful!','Count again!',
-  ...['red','blue','gold','purple'].flatMap(c=>[2,3,4,5].map(n=>'Hang '+n+' '+c+' balls on the tree!')),...['red','blue','gold','purple'].map(c=>'Oops! Find a '+c+' ball.'),
-  ...TREE_KINDS.flatMap(([e,one,many])=>[[2,3,4].map(n=>'Hang '+n+' '+many+' on the tree!'),'Oops! Find '+one+'.']).flat(),
-  ...[1,2,3].map(n=>'Santa brings '+n+' more '+(n>1?'presents':'present')+'! How many now?'),'Find the answer to','plus',
+  ...['red','blue','gold','purple'].flatMap(c=>[2,3,4,5,6,7].map(n=>'Hang '+n+' '+c+' balls on the tree!')),...['red','blue','gold','purple'].map(c=>'Oops! Find a '+c+' ball.'),
+  ...TREE_KINDS.flatMap(([e,one,many])=>[[2,3,4,5,6].map(n=>'Hang '+n+' '+many+' on the tree!'),'Oops! Find '+one+'.']).flat(),
+  ...[1,2,3,4].map(n=>'Santa brings '+n+' more '+(n>1?'presents':'present')+'! How many now?'),'Find the answer to','plus',
   'Get ready! Fly to the right house.','Drop the present at house number','That is house number','All the presents are delivered!',
-  ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>'Find the house with the letter '+l+'!'),...[1,2,3,4,5].map(n=>'Find the house with '+n+(n>1?' stars!':' star!')),
+  ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>'Find the house with the letter '+l+'!'),...[1,2,3,4,5,6].map(n=>'Find the house with '+n+(n>1?' stars!':' star!')),
   'Let’s build a snowman!','Stack the snowballs. The biggest one goes first!','Now the middle one!','Now the smallest one on top!','Oops! That one is too small.','Oops! That one is too big.',
   'Give the snowman 2 eyes and a carrot nose!','He already has 2 eyes!','He already has a nose!','Oops! A cookie is for eating!',
   ...[3,4,5,6].map(n=>'Put '+n+' buttons on his tummy!'),'He has enough buttons!',...SNOW_SCARVES.flatMap(([c])=>['Give him the '+c+' scarf!','Oops! Find the '+c+' scarf.']),
@@ -2914,14 +2919,14 @@ function openTree(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===gen;
     '<path class="garl" d="M24 62Q50 74 77 60" fill="none" stroke="#F7E7A1" stroke-width="1.2" opacity="0"/><g class="bulbs"></g></svg>');
   const used=TREE_SPOTS.map(()=>null);let placed=0;
   const hang=o=>{const i=used.indexOf(null);if(i<0)return false;const s=ornEl(o);s.style.left=TREE_SPOTS[i][0]+'%';s.style.top=TREE_SPOTS[i][1]+'%';s.classList.add('drop');box.append(s);used[i]=o;placed++;tone(880+rnd(5)*90,.08);return true};
-  let cols=shuffle(Object.keys(BALL)),want=cols[0],n1=3+rnd(3),kind=pick(TREE_KINDS),n2=3+rnd(2),gifts=3+rnd(5),more=1+rnd(3);
+  let cols=shuffle(Object.keys(BALL)),want=cols[0],n1=4+rnd(4),kind=pick(TREE_KINDS),n2=4+rnd(3),gifts=5+rnd(5),more=2+rnd(3);
   const lc3=shuffle(Object.keys(LIGHTS)).slice(0,3),lc=pick([[0,1,2],[0,0,1],[0,1,1],[0,0,1,1]]).map(i=>lc3[i]),plen=lc.length+2+rnd(3),seq=[...Array(plen)].map((_,k)=>lc[k%lc.length]),ans=lc[plen%lc.length];
   const tasks=['balls','pattern','kind','gifts','more','star'];tasks.forEach(()=>dots.append(el('i')));let t=0;
   const tray=(items,on)=>{ctl.innerHTML='';const r=el('div','tray');items.forEach(o=>{const b=el('button','btn trayb');b.append(ornEl(o));b.setAttribute('aria-label',o.ball?o.ball+' ball':o.one);b.onclick=()=>on(o,b);r.append(b)});ctl.append(r);return r};
   const next=()=>{if(!alive())return;dots.children[t].className='on';t++;setTimeout(()=>alive()&&run(),900)};
-  const gstep=n=>n>8?8:n>6?9.5:n>4?11:15,spread=()=>[...box.querySelectorAll('.gift')].forEach((g,j,a)=>g.style.left=(50+(j-(a.length-1)/2)*gstep(a.length))+'%');
+  const gstep=n=>n>10?6.5:n>8?8:n>6?9.5:n>4?11:15,spread=()=>[...box.querySelectorAll('.gift')].forEach((g,j,a)=>g.style.left=(50+(j-(a.length-1)/2)*gstep(a.length))+'%');
   const addGift=(j,cls)=>{const g=el('span','gift'+(cls?' '+cls:''),'🎁');g.style.animationDelay=(cls?(j-gifts)*.25:j*.12)+'s';box.append(g);spread()};
-  const numPick=ans=>{ctl.innerHTML='';const r=el('div','tray');const near=[ans-2,ans-1,ans+1,ans+2].filter(x=>x>0&&x<=12);
+  const numPick=ans=>{ctl.innerHTML='';const r=el('div','tray');const near=[ans-2,ans-1,ans+1,ans+2].filter(x=>x>0&&x<=20);
     shuffle([ans,...sample(near,3)]).forEach(v=>{const b=el('button','btn trayb num',String(v));b.onclick=()=>{if(v!==ans){sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say('Count again!');return}
       r.querySelectorAll('button').forEach(x=>x.disabled=true);sfx.good();say(String(v));next()};r.append(b)});ctl.append(r)};
   const counted=(n,goal)=>{banT.textContent=banT.textContent.replace(/ · .*$/,'')+' · '+n+' of '+goal;say(String(n))};
@@ -3006,7 +3011,7 @@ function openSnowman(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===g
   let flake=0;const fl=()=>{if(!alive()||!cv.isConnected)return;st.t+=.05;redraw();flake=requestAnimationFrame(fl)};
   const dropIn=()=>{const t0=performance.now();cancelAnimationFrame(flake);const f=now=>{const u=Math.min(1,(now-t0)/450);redraw(30*(1-u)*(1-u));if(u<1)requestAnimationFrame(f);else{tone(520,.12);fl()}};requestAnimationFrame(f)};
   fl();
-  const nButtons=3+rnd(4),scarf=pick(SNOW_SCARVES);
+  const nButtons=4+rnd(5),scarf=pick(SNOW_SCARVES);
   const tasks=['stack','face','buttons','scarf','arms','hat'];tasks.forEach(()=>dots.append(el('i')));let t=0;
   const nope=(b,...msg)=>{sfx.oops();b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),400);say(...msg)};
   const next=()=>{if(!alive())return;dots.children[t].className='on';t++;sfx.good();setTimeout(()=>alive()&&run(),900)};
@@ -3038,11 +3043,11 @@ function openSnowman(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===g
 const SHOVEL_FINDS=[['🧤','mitten','mittens'],['🧸','teddy bear','teddy bears'],['⚽','ball','balls'],['🎁','present','presents']];
 const SB_KINDS=[['⛄','snowman','snowmen'],['🐧','penguin','penguins'],['🦌','reindeer','reindeer'],['🦭','seal','seals']];
 const snowLines=()=>['Shovel the snow off the patio! Slide the shovel over the snow.',...SHOVEL_FINDS.map(f=>'How many '+f[2]+' did you find?'),...SHOVEL_FINDS.map(f=>'You found a '+f[1]+'!'),
-  'Oh no! The patio is icy. Tap the icy spots to sprinkle salt.','More snow fell! Shovel a path to the door.','Thank you for shoveling! Now nobody will slip.',
-  ...SB_KINDS.flatMap(k=>[3,4,5,6].map(n=>'Throw snowballs at '+n+' '+k[2]+'!')),...SB_KINDS.flatMap(k=>SB_KINDS.filter(o=>o!==k).map(o=>'Oops! That is a '+o[1]+'. Hit the '+k[2]+'!')),'Splat!','What a snowball fight!',
-  'Slide down the hill! Move the sled to catch 10 stars.','Bump!','Wheee! You caught 10 stars!',
-  'Pour the milk! Hold the button.',...[2,3].map(n=>'Add '+n+' scoops of cocoa!'),'Stir it! Go round and round.',
-  ...['Baby','Big'].flatMap(w=>[2,3,4,5,6].map(n=>w+' Cheetah wants '+n+' marshmallows!')),'That is enough marshmallows!','Mmm! Yummy cocoa!','Cozy cocoa for everyone!','You earned a star!','Count again!','Try again!'];
+  'Oh no! The patio is icy. Tap the icy spots to sprinkle salt.','More snow fell! Shovel a path to the door.','Thank you for shoveling! Now nobody will slip.','Papa Steve says great job!',
+  ...SB_KINDS.flatMap(k=>[3,4,5,6,7].map(n=>'Throw snowballs at '+n+' '+k[2]+'!')),...SB_KINDS.flatMap(k=>SB_KINDS.filter(o=>o!==k).map(o=>'Oops! That is a '+o[1]+'. Hit the '+k[2]+'!')),'Splat!','What a snowball fight!',
+  'Slide down the hill! Move the sled to catch 15 stars.','Bump! You dropped a star.','Wheee! You caught 15 stars!',
+  'Pour the milk! Hold the button.',...[2,3,4].map(n=>'Add '+n+' scoops of cocoa!'),'Stir it! Go round and round.',
+  ...['Baby','Big'].flatMap(w=>[2,3,4,5,6,7,8,9].map(n=>w+' Cheetah wants '+n+' marshmallows!')),'That is enough marshmallows!','How many marshmallows are in both mugs?','Mmm! Yummy cocoa!','Cozy cocoa for everyone!','You earned a star!','Count again!','Try again!'];
 /* the shared frame: progress dots, a line of words, the picture, a row of buttons, and the way back */
 function xFrame(title,stageCls,starId,again){leaveGame();loadLearnPack();show('learn');$('#learnTitle').textContent=title;$('#starCount7').textContent='⭐ '+avail();
   const A=$('#learnArea');A.innerHTML='';A.className='area labarea treearea';const me=gen,alive=()=>me===gen;
@@ -3062,14 +3067,14 @@ function xFrame(title,stageCls,starId,again){leaveGame();loadLearnPack();show('l
 
 /* 1. Shovel the Patio: rub the snow away (toys are hiding under it), salt the ice, then dig a path to the door */
 function openShovel(){const G=xFrame('🪏 Shovel the Patio','shovstage','xmas:shovel',openShovel),{stage,ctl,line,nope,steps,dot,numAsk,finish,alive}=G;
-  const C=6,R=4,find=pick(SHOVEL_FINDS),nFind=2+rnd(4);steps(3);
-  stage.innerHTML='<div class="shwall"><span class="shwin"></span><span class="shdoor">🚪</span><span class="shwin"></span></div><div class="patio"></div><div class="shpile"></div><div class="shovel">🪏</div>';
+  const C=7,R=5,find=pick(SHOVEL_FINDS),decoy=pick(SHOVEL_FINDS.filter(f=>f!==find)),nFind=3+rnd(5),nDecoy=2+rnd(2);steps(3);
+  stage.innerHTML='<div class="shwall"><span class="shwin"></span><span class="shdoor">🚪</span><span class="shwin"></span><span class="papa"><svg viewBox="0 0 80 130" aria-label="Papa Steve with a shovel"><rect x="62" y="20" width="5" height="88" rx="2" fill="#8C5A33"/><rect x="56" y="16" width="17" height="6" rx="3" fill="#8C5A33"/><path d="M54 104 L75 104 L72 126 L57 126 Z" fill="#9AA4AE" stroke="#5B6573" stroke-width="2"/><rect x="22" y="96" width="11" height="26" rx="4" fill="#3B4A63"/><rect x="38" y="96" width="11" height="26" rx="4" fill="#3B4A63"/><ellipse cx="27" cy="124" rx="9" ry="5" fill="#4A3426"/><ellipse cx="44" cy="124" rx="9" ry="5" fill="#4A3426"/><path d="M16 54 Q16 46 26 44 L46 44 Q56 46 56 54 L58 100 L14 100 Z" fill="#2E6B4F"/><line x1="36" y1="48" x2="36" y2="98" stroke="#24563F" stroke-width="2"/><circle cx="36" cy="62" r="1.8" fill="#F2C230"/><circle cx="36" cy="74" r="1.8" fill="#F2C230"/><circle cx="36" cy="86" r="1.8" fill="#F2C230"/><path d="M54 56 Q62 62 63 70" stroke="#2E6B4F" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="64" cy="70" r="5" fill="#C0533A"/><path d="M18 56 Q12 70 16 84" stroke="#2E6B4F" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="16" cy="86" r="5" fill="#C0533A"/><rect x="24" y="40" width="24" height="8" rx="4" fill="#D94F4F"/><rect x="40" y="44" width="7" height="14" rx="3" fill="#D94F4F"/><circle cx="36" cy="28" r="13" fill="#F2C9A0"/><path d="M23 30 Q22 40 30 41 L42 41 Q50 40 49 30 Q44 36 36 36 Q28 36 23 30Z" fill="#E6E6E6"/><circle cx="31" cy="27" r="3.6" fill="none" stroke="#3B3B3B" stroke-width="1.6"/><circle cx="41" cy="27" r="3.6" fill="none" stroke="#3B3B3B" stroke-width="1.6"/><line x1="34.6" y1="27" x2="37.4" y2="27" stroke="#3B3B3B" stroke-width="1.6"/><circle cx="31" cy="27" r="1.1" fill="#3B3B3B"/><circle cx="41" cy="27" r="1.1" fill="#3B3B3B"/><path d="M32 34 Q36 37 40 34" stroke="#8A4B3A" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M22 24 Q22 10 36 10 Q50 10 50 24 Z" fill="#3F7FD1"/><rect x="21" y="21" width="30" height="5" rx="2.5" fill="#2F5FA8"/><circle cx="36" cy="9" r="4" fill="#fff"/></svg><b>Papa Steve</b></span></div><div class="patio"></div><div class="shpile"></div><div class="shovel">🪏</div>';
   const patio=stage.querySelector('.patio'),pile=stage.querySelector('.shpile'),shovel=stage.querySelector('.shovel'),door=stage.querySelector('.shdoor');
   const cells=[];for(let i=0;i<C*R;i++){const c=el('div','pcell');c.append(el('i','psnow'));patio.append(c);cells.push(c)}
-  let mode='',need=null,piled=0,found=0;const pathCol=Math.floor(C/2)-1;
+  let mode='',need=null,piled=0,found=0;const pathCol=Math.floor(C/2);
   const grow=()=>{piled++;pile.style.transform='scale('+Math.min(1.6,.3+piled*.04)+')'};
   const clear=c=>{if(!c||!c.classList.contains('snowy'))return;c.classList.remove('snowy');tone(300+rnd(200),.05,'triangle',.03);grow();
-    const it=c.querySelector('.pfind');if(it&&!it.dataset.seen){it.dataset.seen=1;found++;it.classList.add('pop');tone(700+found*80,.12);say('You found a '+find[1]+'!')}
+    const it=c.querySelector('.pfind');if(it&&!it.dataset.seen){it.dataset.seen=1;it.classList.add('pop');tone(700+found*80,.12);const fk=it.dataset.k==='d'?decoy:find;if(fk===find)found++;say('You found a '+fk[1]+'!')}
     if(need&&need.every(x=>!x.classList.contains('snowy'))){const n=need;need=null;mode='';shovel.style.display='none';sfx.good();setTimeout(()=>alive()&&n.done(),700)}};
   const at=e=>{const r=stage.getBoundingClientRect();shovel.style.left=(e.clientX-r.left)+'px';shovel.style.top=(e.clientY-r.top)+'px';
     const t=document.elementFromPoint(e.clientX,e.clientY);clear(t&&t.closest&&t.closest('.pcell'))};
@@ -3079,24 +3084,24 @@ function openShovel(){const G=xFrame('🪏 Shovel the Patio','shovstage','xmas:s
   const up=()=>{drag=false};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
   /* step 1: all of the patio, with the toys hiding underneath */
   const snowAll=()=>{cells.forEach(c=>c.classList.add('snowy'))};
-  snowAll();sample(cells,nFind).forEach(c=>c.prepend(el('span','pfind',find[0])));
+  snowAll();sample(cells,nFind+nDecoy).forEach((c,j)=>{const f=el('span','pfind',j<nFind?find[0]:decoy[0]);if(j>=nFind)f.dataset.k='d';c.prepend(f)});
   need=cells;need.done=()=>{dot(0);line('How many '+find[2]+' did you find?');numAsk(nFind,ice)};mode='dig';
   line('Shovel the snow off the patio! Slide the shovel over the snow.');
   /* step 2: tap the icy spots to salt them */
-  const ice=()=>{ctl.innerHTML='';const n=3+rnd(4),icy=sample(cells.filter(c=>!c.querySelector('.pfind')),n);let k=0;
+  const ice=()=>{ctl.innerHTML='';const n=5+rnd(4),icy=sample(cells.filter(c=>!c.querySelector('.pfind')),n);let k=0;
     line('Oh no! The patio is icy. Tap the icy spots to sprinkle salt.');
     icy.forEach(c=>{c.classList.add('icy');c.onclick=()=>{if(!c.classList.contains('icy'))return;c.classList.remove('icy');c.classList.add('salted');k++;tone(900+k*60,.06,'square',.02);tone(1100+k*60,.06,'square',.02,.06);say(String(k));
       if(k===n){cells.forEach(x=>x.onclick=null);dot(1);sfx.good();setTimeout(()=>alive()&&path(),900)}}})};
   /* step 3: fresh snow, dig a path to the door */
   const path=()=>{cells.forEach(c=>{c.classList.remove('salted');const f=c.querySelector('.pfind');if(f)f.remove()});snowAll();
-    need=cells.filter((c,i)=>{const x=i%C;return x===pathCol||x===pathCol+1});need.forEach(c=>c.classList.add('path'));door.classList.add('glow');
+    const sc=pick([0,C-1]),turn=1+rnd(R-2);need=cells.filter((c,i)=>{const x=i%C,y=(i/C)|0;return (x===pathCol&&y<=turn)||(y===turn&&(sc<pathCol?x>=sc&&x<=pathCol:x<=sc&&x>=pathCol))||(x===sc&&y>=turn)});need.forEach(c=>c.classList.add('path'));door.classList.add('glow');
     need.done=()=>{dot(2);need&&0;cells.forEach(c=>c.classList.remove('path'));door.classList.remove('glow');const ck=el('img','shcheetah');ck.src=faceUrl('cheetah');ck.alt='';stage.append(ck);
-      line('Thank you for shoveling! Now nobody will slip.').then(()=>finish('🪏','The patio is all clean!'))};
+      line('Thank you for shoveling! Now nobody will slip.').then(()=>alive()&&say('Papa Steve says great job!')).then(()=>finish('🪏','The patio is all clean!'))};
     mode='dig';line('More snow fell! Shovel a path to the door.')}}
 
 /* 2. Snowball Fun: friends pop up behind the snow wall; throw snowballs only at the ones asked for */
 function openSnowball(){const G=xFrame('❄️ Snowball Fun','sbstage','xmas:snowball',openSnowball),{stage,ctl,line,nope,steps,dot,finish,alive}=G;
-  const kinds=sample(SB_KINDS,2),rounds=kinds.map((k,i)=>[k,i?4+rnd(3):3+rnd(2)]);steps(2);
+  const kinds=sample(SB_KINDS,3),rounds=kinds.map((k,i)=>[k,4+i+rnd(2)]);steps(3);
   stage.innerHTML='<div class="sbhill"></div><div class="sbslots"></div><div class="sbwall"></div><div class="sbcount"></div>';
   const slots=stage.querySelector('.sbslots'),count=stage.querySelector('.sbcount');const S4=[...Array(4)].map(()=>{const s=el('div','sbslot');slots.append(s);return s});
   let ri=0,want=null,need=0,hits=0,timer=null;const stop=()=>{clearInterval(timer);timer=null};addCleanup(stop);
@@ -3104,19 +3109,19 @@ function openSnowball(){const G=xFrame('❄️ Snowball Fun','sbstage','xmas:sno
     requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.left=(q.left-r.left+q.width/2)+'px';b.style.top=(q.top-r.top+q.height/2)+'px';b.style.transform='translate(-50%,-50%) scale(.6)'}));
     setTimeout(()=>{b.remove();if(alive())cb()},320)};
   const pop=()=>{if(!alive()||hits>=need)return;const free=S4.filter(s=>!s.firstChild);if(!free.length)return;const s=pick(free);
-    const k=Math.random()<.55?want:pick(SB_KINDS.filter(x=>x!==want)),t=el('button','sbt',k[0]);t.setAttribute('aria-label',k[1]);s.append(t);requestAnimationFrame(()=>t.classList.add('up'));
-    const gone=setTimeout(()=>{t.classList.remove('up');setTimeout(()=>t.remove(),350)},3000);
+    const k=Math.random()<.45?want:pick(SB_KINDS.filter(x=>x!==want)),t=el('button','sbt',k[0]);t.setAttribute('aria-label',k[1]);s.append(t);requestAnimationFrame(()=>t.classList.add('up'));
+    const gone=setTimeout(()=>{t.classList.remove('up');setTimeout(()=>t.remove(),350)},2400);
     t.onclick=()=>{if(t.dataset.hit)return;t.dataset.hit=1;throwAt(t,()=>{const sp=el('span','sbsplat','💥');s.append(sp);setTimeout(()=>sp.remove(),500);
       if(k!==want){delete t.dataset.hit;return nope(t,'Oops! That is a '+k[1]+'. Hit the '+want[2]+'!')}
       clearTimeout(gone);t.classList.add('hit');setTimeout(()=>t.remove(),450);hits++;count.textContent='❄️ '+hits+' / '+need;tone(600+hits*70,.1);say(String(hits));
       if(hits>=need){stop();dot(ri);ri++;sfx.good();setTimeout(()=>{if(!alive())return;S4.forEach(x=>x.innerHTML='');round()},1200)}})}};
   const round=()=>{if(ri>=rounds.length)return finish('❄️','What a snowball fight!');[want,need]=rounds[ri];hits=0;count.textContent='❄️ 0 / '+need;
-    ctl.innerHTML='';ctl.append(el('div','sbwant',want[0]+' × '+need));line('Throw snowballs at '+need+' '+want[2]+'!');setTimeout(pop,600);timer=setInterval(pop,1300)};
+    ctl.innerHTML='';ctl.append(el('div','sbwant',want[0]+' × '+need));line('Throw snowballs at '+need+' '+want[2]+'!');setTimeout(pop,600);timer=setInterval(pop,1050)};
   round()}
 
 /* 3. Sledding Hill: steer Big Cheetah's sled down the hill to catch 10 stars; trees just go "bump" */
 function openSled(){const G=xFrame('🏔️ Sledding Hill','sledstage','xmas:sled',openSled),{stage,ctl,line,steps,dot,finish,alive}=G;
-  const GOAL=10;steps(1);const cv=document.createElement('canvas');stage.append(cv);const x=cv.getContext('2d'),face=new Image();face.src=faceUrl('cheetah');
+  const GOAL=15;steps(1);const cv=document.createElement('canvas');stage.append(cv);const x=cv.getContext('2d'),face=new Image();face.src=faceUrl('cheetah');
   let W=0,H=0;const fit=()=>{const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
   const EMO=getComputedStyle(document.body).getPropertyValue('--emoji')||'sans-serif';let sx=.5,tx=.5,got=0,bump=0,raf=0,last=performance.now(),spawn=0,done=false;const objs=[];
   const hud=el('div','sledhud','⭐ 0 / '+GOAL);stage.append(hud);
@@ -3126,13 +3131,13 @@ function openSled(){const G=xFrame('🏔️ Sledding Hill','sledstage','xmas:sle
     b.onpointerdown=e=>{e.preventDefault();go();clearInterval(t);t=setInterval(go,60)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearInterval(t);addCleanup(()=>clearInterval(t));return b};
   ctl.append(hold('⬅️',-.03),hold('➡️',.03));
   const loop=now=>{if(!alive()||!cv.isConnected)return;const dt=Math.min(.05,(now-last)/1000);last=now;
-    sx+=(tx-sx)*Math.min(1,dt*8);const sp=H*.32;spawn-=dt;
-    if(spawn<=0&&!done){spawn=.7+Math.random()*.5;const kind=Math.random()<.55?'star':Math.random()<.75?'tree':'man';objs.push({k:kind,x:.1+Math.random()*.8,y:H+30})}
+    sx+=(tx-sx)*Math.min(1,dt*8);const sp=H*.42;spawn-=dt;
+    if(spawn<=0&&!done){spawn=.55+Math.random()*.45;const kind=Math.random()<.5?'star':Math.random()<.8?'tree':'man';objs.push({k:kind,x:.1+Math.random()*.8,y:H+30})}
     for(const o of objs)o.y-=sp*dt;
     const SY=H*.26;
     for(const o of objs){if(o.gone||Math.abs(o.y-SY)>26||Math.abs(o.x-sx)*W>(o.k==='star'?42:26))continue;
-      if(o.k==='star'){o.gone=true;got++;hud.textContent='⭐ '+got+' / '+GOAL;tone(700+got*60,.1);say(String(got));if(got>=GOAL&&!done){done=true;dot(0);setTimeout(()=>alive()&&finish('🛷','Wheee! You caught 10 stars!'),900)}}
-      else if(o.k==='tree'){o.gone=true;o.bumped=true;bump=.5;tone(140,.15,'sawtooth',.04);say('Bump!')}}
+      if(o.k==='star'){o.gone=true;if(done)continue;got++;hud.textContent='⭐ '+got+' / '+GOAL;tone(700+got*60,.1);say(String(got));if(got>=GOAL&&!done){done=true;dot(0);setTimeout(()=>alive()&&finish('🛷','Wheee! You caught 15 stars!'),900)}}
+      else if(o.k==='tree'){o.gone=true;o.bumped=true;bump=.5;tone(140,.15,'sawtooth',.04);if(got>0){got--;hud.textContent='⭐ '+got+' / '+GOAL}say('Bump! You dropped a star.')}}
     for(let i=objs.length-1;i>=0;i--)if(objs[i].y<-40)objs.splice(i,1);
     /* draw: snowy hill with tracks */
     x.fillStyle='#F4FAFF';x.fillRect(0,0,W,H);x.strokeStyle='#DCEAF5';x.lineWidth=3;
@@ -3145,12 +3150,12 @@ function openSled(){const G=xFrame('🏔️ Sledding Hill','sledstage','xmas:sle
     if(face.complete)x.drawImage(face,px-26,SY-46,52,52);
     raf=requestAnimationFrame(loop)};
   addCleanup(()=>{cancelAnimationFrame(raf);removeEventListener('resize',fit)});
-  line('Slide down the hill! Move the sled to catch 10 stars.');raf=requestAnimationFrame(loop)}
+  line('Slide down the hill! Move the sled to catch 15 stars.');raf=requestAnimationFrame(loop)}
 
 /* 4. Hot Cocoa: pour, scoop, stir and count the marshmallows, one mug for each cheetah */
 function openCocoa(){const G=xFrame('☕ Hot Cocoa','cocstage','xmas:cocoa',openCocoa),{stage,ctl,line,nope,steps,dot,finish,alive}=G;
-  const who=[['baby',2+rnd(3)],['cheetah',3+rnd(4)]];steps(2);let wi=0;
-  const mugRound=()=>{if(wi>=who.length)return finish('☕','Cozy cocoa for everyone!');const [k,nm]=who[wi],name=(k==='baby'?'Baby':'Big')+' Cheetah',scoops=2+rnd(2);
+  const who=[['baby',3+rnd(4)],['cheetah',5+rnd(5)]];steps(3);let wi=0;
+  const mugRound=()=>{if(wi>=who.length){stage.innerHTML='<div class="cocsum">'+who.map(w=>'<span><img src="'+faceUrl(w[0])+'" alt="">☕<b>'+'☁️'.repeat(w[1])+'</b></span>').join('')+'</div>';line('How many marshmallows are in both mugs?');return G.numAsk(who[0][1]+who[1][1],()=>{dot(2);finish('☕','Cozy cocoa for everyone!')})}const [k,nm]=who[wi],name=(k==='baby'?'Baby':'Big')+' Cheetah',scoops=2+rnd(3);
     stage.innerHTML='<img class="cocface" alt=""><div class="mug"><div class="liq"></div><div class="mallows"></div><i class="spoonin">🥄</i></div><div class="steam">♨️</div>';
     stage.querySelector('.cocface').src=faceUrl(k);const mug=stage.querySelector('.mug'),liq=stage.querySelector('.liq'),mall=stage.querySelector('.mallows'),spoon=stage.querySelector('.spoonin');
     let shade=0;const tint=()=>{liq.style.background=['#FBF7EE','#D9B48C','#A8714A','#7B4A2C'][Math.min(3,shade)]};tint();
@@ -3160,7 +3165,7 @@ function openCocoa(){const G=xFrame('☕ Hot Cocoa','cocstage','xmas:cocoa',open
         if(v>=100){halt();b.disabled=true;sfx.good();setTimeout(()=>alive()&&cocoa(),600)}},45)};b.onpointerup=b.onpointerleave=b.onpointercancel=halt;ctl.append(b)};
     /* scoops of cocoa */
     const cocoa=()=>{line('Add '+scoops+' scoops of cocoa!');ctl.innerHTML='';let n=0;const r=el('div','tray'),b=el('button','btn trayb','🥄');b.setAttribute('aria-label','scoop of cocoa');
-      b.onclick=()=>{if(n>=scoops)return;n++;shade=n===scoops?3:n;tint();tone(400+n*90,.1);say(String(n));if(n===scoops){b.disabled=true;sfx.good();setTimeout(()=>alive()&&stir(),700)}};r.append(b);ctl.append(r)};
+      b.onclick=()=>{if(n>=scoops)return;n++;shade=n===scoops?3:Math.min(2,n);tint();tone(400+n*90,.1);say(String(n));if(n===scoops){b.disabled=true;sfx.good();setTimeout(()=>alive()&&stir(),700)}};r.append(b);ctl.append(r)};
     /* stir: rub around the mug (or tap it) */
     const stir=()=>{line('Stir it! Go round and round.');ctl.innerHTML='';const bar=el('div','gasg'),f=el('i');bar.append(el('b','','🥄'),f,el('b','f','✓'));ctl.append(bar);
       spoon.style.display='block';let amt=0,lx=null,ly=null,fin=false;mug.classList.add('stirring');
@@ -3320,7 +3325,7 @@ function openElf(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===gen;s
   const ROUNDS=3,toys=sample(ELF_TOYS,ROUNDS);let r=0;for(let k=0;k<ROUNDS;k++)dots.append(el('i'));
   const steps=el('div','elfsteps');['🧸 Count','🎁 Wrap','🎀 Bow','🏠 Deliver'].forEach(s=>steps.append(el('span','',s)));A.insertBefore(steps,stage);
   const stepOn=i=>[...steps.children].forEach((s,k)=>s.className=k<i?'did':k===i?'on':'');
-  const present=()=>{if(!alive())return;if(r>=ROUNDS)return done();const [e,many]=toys[r],n=3+rnd(5),[oe,omany]=pick(ELF_TOYS.filter(x=>x[0]!==e));let got=0;stage.innerHTML='';ctl.innerHTML='';stepOn(0);
+  const present=()=>{if(!alive())return;if(r>=ROUNDS)return done();const [e,many]=toys[r],n=5+rnd(5),[oe,omany]=pick(ELF_TOYS.filter(x=>x[0]!==e));let got=0;stage.innerHTML='';ctl.innerHTML='';stepOn(0);
     const shelf=el('div','elfshelf'),bx=el('div','elfbox'),inside=el('div','elfin');bx.append(inside,el('i','flap l'),el('i','flap r'));stage.append(shelf,bx);
     const line='Put '+n+' '+many+' in the box!';banT.textContent=line;talk(line);
     shuffle([...Array(n+2).fill(e),...Array(3).fill(oe)]).forEach(te=>{const t=el('button','elftoy',te);t.setAttribute('aria-label',te===e?many:omany);t.onclick=()=>{if(got>=n){sfx.oops();say('The box is full!');return}
@@ -3332,7 +3337,7 @@ function openElf(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===gen;s
     const bow=()=>{stepOn(2);banT.textContent='Add a bow!';talk('Add a bow!');ctl.innerHTML='';const b=el('button','btn trayb starb','🎀');b.setAttribute('aria-label','Bow');ctl.append(b);
       b.onclick=()=>{b.disabled=true;sfx.good();bells();bx.append(el('span','elfbow','🎀'));setTimeout(()=>alive()&&deliver(),800)}};
     const deliver=()=>{stepOn(3);const pre='Take it to house number';banT.textContent=pre+' '+n+'!';talk(pre,String(n));ctl.innerHTML='';
-      bx.classList.add('small');const st=el('div','elfstreet four'),nums=shuffle([n,...sample([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n),3)]);stage.append(st);
+      bx.classList.add('small');const st=el('div','elfstreet four'),nums=shuffle([n,...sample([...Array(20).keys()].map(x=>x+1).filter(x=>x!==n&&Math.abs(x-n)<=6),3)]);stage.append(st);
       nums.forEach(v=>{const h=el('button','elfhouse');h.append(el('span','roof'),el('span','wall'),el('b','',String(v)));h.setAttribute('aria-label','House '+v);
         h.onclick=async()=>{if(v!==n){sfx.oops();h.classList.add('nope');setTimeout(()=>h.classList.remove('nope'),400);say('That is house number',String(v));return}
           st.querySelectorAll('.elfhouse').forEach(x=>x.disabled=true);h.classList.add('yes');bx.classList.add('fly');sfx.good();bells();addGems(3);
@@ -3346,10 +3351,11 @@ function openElf(){leaveGame();loadLearnPack();const me=gen,alive=()=>me===gen;s
 /* ---------- Santa's Sleigh Ride: questions (the driving itself is Safari Drive, see safDrive) ---------- */
 function sleighQs(){const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),out=[],push=q=>!out.some(o=>o.text===q.text)&&out.push(q);  /* never the same question twice in one ride */
   const three=(all,ans)=>shuffle([ans,...sample(all.filter(x=>x!==ans),2)]);
-  for(let k=0,tr=0;k<2&&tr<60;tr++){const n=5+rnd(16);if(push({text:'Drop the present at house number '+n+'!',parts:['Drop the present at house number',String(n)],gates:three([...Array(20).keys()].map(x=>x+1).filter(x=>Math.abs(x-n)<=4),n).map(v=>({e:String(v),big:1,ok:v===n,name:'house '+v}))}))k++}
+  for(let k=0,tr=0;k<2&&tr<60;tr++){const n=10+rnd(31);if(push({text:'Drop the present at house number '+n+'!',parts:['Drop the present at house number',String(n)],gates:three([...Array(50).keys()].map(x=>x+1).filter(x=>Math.abs(x-n)<=3),n).map(v=>({e:String(v),big:1,ok:v===n,name:'house '+v}))}))k++}
   for(let k=0,tr=0;k<2&&tr<60;tr++){const l=pick(L);if(push({text:'Find the house with the letter '+l+'!',parts:['Find the house with the letter '+l+'!'],gates:three(L,l).map(v=>({e:v,big:1,ok:v===l,name:'the letter '+v}))}))k++}
-  for(let k=0,tr=0;k<2&&tr<60;tr++){const a=1+rnd(5),b=1+rnd(4),n=a+b;if(push({text:'Find the answer: '+a+' plus '+b+'!',parts:['Find the answer to',String(a),'plus',String(b)],gates:three([n-2,n-1,n+1,n+2].filter(x=>x>0).concat(n),n).map(v=>({e:String(v),big:1,ok:v===n,name:String(v)}))}))k++}
-  for(let k=0,tr=0;k<2&&tr<60;tr++){const n=2+rnd(4),t='Find the house with '+n+' stars!';if(push({text:t,parts:[t],gates:three([2,3,4,5],n).map(v=>({e:'⭐'.repeat(v),row:v,ok:v===n,name:v+(v>1?' stars':' star')}))}))k++}
+  for(let k=0,tr=0;k<2&&tr<60;tr++){const a=2+rnd(8),b=2+rnd(7),n=a+b;if(push({text:'Find the answer: '+a+' plus '+b+'!',parts:['Find the answer to',String(a),'plus',String(b)],gates:three([n-2,n-1,n+1,n+2].filter(x=>x>0).concat(n),n).map(v=>({e:String(v),big:1,ok:v===n,name:String(v)}))}))k++}
+  for(let k=0,tr=0;k<1&&tr<60;tr++){const a=6+rnd(7),b=1+rnd(5),n=a-b;if(push({text:'Find the answer: '+a+' minus '+b+'!',parts:['Find the answer to',String(a),'minus',String(b)],gates:three([n-2,n-1,n+1,n+2].filter(x=>x>0).concat(n),n).map(v=>({e:String(v),big:1,ok:v===n,name:String(v)}))}))k++}
+  for(let k=0,tr=0;k<2&&tr<60;tr++){const n=3+rnd(4),t='Find the house with '+n+' stars!';if(push({text:t,parts:[t],gates:three([3,4,5,6],n).map(v=>({e:'⭐'.repeat(v),row:v,ok:v===n,name:v+(v>1?' stars':' star')}))}))k++}
   return shuffle(out)}
 
 $('#goNat').onclick=()=>{sfx.tap();openSafari()};
