@@ -1,6 +1,6 @@
 <title>Baby Cheetah</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&family=Noto+Sans+Hebrew:wght@700&display=swap">
 <style>
 /* Layout: one-screen app. A calm storybook trail that climbs upward; every stop opens one quiet, full-screen game. Single light look by choice. */
 :root{
@@ -718,6 +718,58 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 .papa b{font:800 clamp(.7rem,2.6vmin,.95rem) var(--display);background:var(--paper);padding:1px 8px;border-radius:99px;margin-top:-4px;white-space:nowrap}
 .cocsum{display:flex;flex-direction:column;gap:12px;width:100%;padding:0 4%;align-self:center}
 .cocsum span{display:flex;align-items:center;gap:8px;font:34px/1 var(--emoji)}.cocsum img{width:56px}.cocsum b{font:26px/1.2 var(--emoji);letter-spacing:2px;word-break:break-all}
+/* Hebrew */
+.d-heb{background:#7A5BC0}.d-heb .di,.he{font-family:"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;font-weight:700}
+.hebset{margin:0 2px 14px}.hebhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.hebhead b{font:800 1.15rem var(--display)}.hebhead .btn{min-height:46px;padding:4px 16px;font-size:1.05rem}
+.hebgrid{direction:rtl;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.hebl{border-radius:18px;background:var(--paper);box-shadow:0 4px 0 var(--line);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.hebl .he{font-size:2.5rem;line-height:1.25}.hebl small,.hebw small{font:600 .95rem/1.2 var(--body);color:var(--soft);direction:ltr}
+.hebl.done{background:#E3F4DC;box-shadow:0 0 0 3px var(--leaf) inset}
+.hebwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:4px 2px 12px}
+.hebw{border-radius:18px;background:var(--paper);box-shadow:0 4px 0 var(--line);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.hebw .em{font:44px/1.15 var(--emoji)}.hebw .he{font-size:1.7rem;line-height:1.5}
+.hebw.ok{background:#E3F4DC;box-shadow:0 0 0 3px var(--leaf) inset}.hebw.hintq{animation:usahint 1s ease-in-out infinite}
+.hebask .hebw{min-width:clamp(96px,26vw,150px);min-height:96px;justify-content:center}.hebask .big .he{font-size:3.2rem;line-height:1.3}.hebask .hebw .em{font-size:60px}
+.hebcard{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.hebcard .he{font-size:1.9rem;line-height:1.4}
+
+/* School Week */
+.d-school{background:#E07A5F}
+.shapeb{padding:6px;min-width:0}.shapeb svg{width:clamp(76px,17vmin,120px);height:clamp(76px,17vmin,120px);display:block}
+.svgshow svg{width:clamp(110px,26vmin,170px);height:clamp(110px,26vmin,170px)}
+.bondpics{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;max-width:640px}.bondpics svg{width:clamp(38px,8vmin,58px);height:clamp(38px,8vmin,58px)}.bondgap{width:18px}
+.bond svg{width:min(70vw,240px);display:block}.bond text{font:800 30px var(--display);text-anchor:middle;dominant-baseline:central;fill:#2E3F58}
+.tenf{display:grid;grid-template-columns:repeat(5,clamp(48px,11vmin,74px));gap:0;border:4px solid #2E3F58;border-radius:8px;background:#fff}
+.tenf>*{aspect-ratio:1;border:2px solid #9AA6B3;display:grid;place-items:center;background:none;padding:0;border-radius:0}
+.tenf>*::after{content:'';width:68%;height:68%;border-radius:50%;background:transparent;transition:background .15s}
+.tenf>.on::after{background:#F25F5C}.tenf.tap>*{cursor:pointer}
+.blendrow{display:flex;gap:12px;justify-content:center}
+.blendl{width:clamp(70px,15vmin,100px);height:clamp(80px,17vmin,110px);font:800 clamp(2.6rem,7vmin,3.6rem) var(--display);padding:0;border-bottom:6px solid #9AA6B3}
+.blendl.on{background:#FFE7A3;border-bottom-color:#F2A93B}
+.fixline{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;row-gap:10px;max-width:760px;font:800 clamp(2rem,6.5vmin,3.2rem)/1.1 var(--display)}
+.fixl{display:inline-block;padding:0 1px;cursor:pointer;border-radius:8px}.fixl.cap{color:#E07A5F}.fixl.end{min-width:.4em;color:#3A86FF}
+.fixgap{width:14px;align-self:stretch;min-height:1.1em;border:0;padding:0;background:repeating-linear-gradient(transparent 0 6px,rgba(46,63,88,.12) 6px 10px);border-radius:6px;transition:width .3s;font-size:.6em}
+.fixgap.open{width:clamp(28px,6vmin,46px);background:none}
+.hidegrid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;width:min(100%,560px);background:linear-gradient(#EEF6E8,#E2EEDC);border-radius:20px;padding:8px}
+.hidec{font:clamp(36px,8.5vmin,64px)/1.1 var(--emoji);border:0;background:none;padding:0;cursor:pointer}
+.hidec.found{animation:found .6s;filter:none!important}
+@keyframes found{50%{transform:scale(1.6)!important}}
+
+.d-heb{grid-column:1/-1;min-height:auto!important;padding-top:14px;padding-bottom:14px}.d-heb .di{font-size:2.6rem}
+.hebunits{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:6px 2px 14px}
+.hebunit{border-radius:22px;background:var(--paper);box-shadow:0 5px 0 var(--line);padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.hebunit .hui{font:52px/1.2 var(--emoji)}.hebunit .hui.he{font-family:"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;font-weight:700;color:#7A5BC0}
+.hebunit b{font:800 1.3rem var(--display)}.hebunit small{font:600 .95rem/1.25 var(--body);color:var(--soft)}.hebunit.done{background:#E3F4DC;box-shadow:0 0 0 3px var(--leaf) inset}
+.hebcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding:4px 2px 14px}
+.hebcardb{border-radius:18px;background:var(--paper);box-shadow:0 4px 0 var(--line);padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.hebcardb .em{font:46px/1.15 var(--emoji)}.hebcardb .he{font-size:2rem;line-height:1.4}.hebcardb b{font:800 1.1rem var(--display)}.hebcardb small{font:600 .92rem/1.3 var(--body);color:var(--soft)}
+.hebol{font:800 1.05rem/1.2 var(--display);direction:ltr}
+.hebhead{flex-wrap:wrap}
+.hebbig{font-size:3.4rem!important;line-height:1.4;display:block;text-align:center;margin:4px 0}
+.hebslots{direction:ltr;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.hslot{width:clamp(70px,17vw,110px);min-height:84px;border:3px dashed var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+.hslot.on{border-style:solid;border-color:var(--leaf);background:#E3F4DC}.hslot .em{font:34px/1.1 var(--emoji)}.hslot .he{font-size:2rem}.hslot small{font:700 .8rem/1.1 var(--body);text-align:center}
+.hebtray .hebw{min-width:clamp(96px,24vw,150px)}
 </style>
 
 <section class="screen" id="home">
@@ -732,6 +784,7 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
     <button class="door d-trail" id="goMap"><span class="di">▶️</span><b>Trail</b><small id="mapSub">Play a game at every stop</small></button>
     <button class="door d-art" id="goStudio"><span class="di">🎨</span><b>Art</b><small>Draw and trace</small></button>
     <button class="door d-learn" id="goLearn"><span class="di">📚</span><b>Learn</b><small>ABC · Math · School</small></button>
+    <button class="door d-heb" id="goHeb"><span class="di he" lang="he">א</span><b>Hebrew &amp; Jewish Studies</b><small>Alef-Bet · Holidays · Kindergarten to 2nd grade</small></button>
     <button class="door d-games" id="goGames"><span class="di">🎮</span><b>Games</b><small id="gamesSub">Safari · Lab · Town</small></button>
   </div>
 </section>
@@ -814,6 +867,11 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 </section>
 
 <div id="safari" hidden></div>
+<section class="screen" id="heb" hidden>
+  <div class="bar"><button class="btn round" data-go="home" aria-label="Home">🏠</button><h2>Hebrew &amp; Jewish Studies</h2><span class="stars" id="starCountH">⭐ 0</span></div>
+  <div class="abctabs" id="hebTabs"></div>
+  <div class="area" id="hebArea"></div>
+</section>
 <section class="screen" id="learn" hidden>
   <div class="bar"><button class="btn round" data-go="home" aria-label="Home">🏠</button><h2 id="learnTitle">Science</h2><span class="stars" id="starCount7">⭐ 0</span></div>
   <div class="area" id="learnArea"></div>
@@ -1067,7 +1125,9 @@ async function clipBuffer(k){if(clipBuf.has(k))return clipBuf.get(k);const b=cli
   try{const ab=b?await b.arrayBuffer():unpack(pack[k]),buf=await new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no));clipBuf.set(k,buf);return buf}catch(e){return null}}
 let sayGen=0,sayNode=null;
 function playBuf(buf){return new Promise(res=>{try{const s=AC.createBufferSource();s.buffer=buf;s.connect(AC.destination);s.onended=res;sayNode=s;s.start()}catch(e){res()}})}
-function speakDevice(t){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(t),v=bestVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=.95;u.pitch=1;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,9000)}catch(e){res()}})}
+const isHeb=t=>/[\u0590-\u05FF]/.test(t);
+function hebVoice(){try{return speechSynthesis.getVoices().find(v=>/^(he|iw)/i.test(v.lang))||null}catch(e){return null}}
+function speakDevice(t){return new Promise(res=>{try{const hb=isHeb(t),v=hb?hebVoice():bestVoice();if(hb&&!v)return res();const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}u.rate=.95;u.pitch=1;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,9000)}catch(e){res()}})}
 /* say('line one','line two'): each line plays its recording if there is one, otherwise the device voice reads it */
 async function say(...parts){if(!S.voice)return;hush();const me=++sayGen;
   for(const t of parts){if(me!==sayGen)return;const buf=await clipBuffer(t);if(me!==sayGen)return;if(buf)await playBuf(buf);else await speakDevice(t)}}
@@ -1874,20 +1934,24 @@ function abcLines(){return['Now trace the small one.',...ABC.flatMap(r=>['Trace 
 let abcMode='letters';
 /* The letter is drawn pale with a dashed edge. Points along the middle of its strokes are ticked off as the finger passes near; at 92% the letter is done,
    so a wobbly or slightly off line still counts but every main part of the letter has to be drawn. */
-function tracer(host,ch,onDone){const cv=el('canvas','tracecv'),x=cv.getContext('2d'),me=gen,pts=[];host.append(cv);
-  const F=s=>`700 ${s}px Andika,"Baloo 2",sans-serif`;let strokes=[],cur=null,hit=0,done=false,s=300;
+function tracer(host,ch,onDone,heb){const cv=el('canvas','tracecv'),x=cv.getContext('2d'),me=gen,pts=[];host.append(cv);
+  const F=s=>heb?`700 ${s*1.2}px "Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif`:`700 ${s}px Andika,"Baloo 2",sans-serif`;let strokes=[],cur=null,hit=0,done=false,s=300;
   const draw=()=>{const r=Math.min(devicePixelRatio||1,2);s=Math.max(160,Math.min(host.clientWidth,host.clientHeight,560));cv.width=cv.height=Math.round(s*r);cv.style.width=cv.style.height=s+'px';x.setTransform(r,0,0,r,0,0);
     x.fillStyle='#FFFDF7';x.fillRect(0,0,s,s);x.strokeStyle='#BFDCE3';x.lineWidth=2;
-    [[.22,0],[.37,1],[.74,0]].forEach(([y,dash])=>{x.setLineDash(dash?[8,8]:[]);x.beginPath();x.moveTo(s*.06,s*y);x.lineTo(s*.94,s*y);x.stroke()});
-    x.font=F(s*.74);x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle=done?'#BFE8C8':'#E4EDF0';x.fillText(ch,s/2,s*.74);
-    if(!done){x.setLineDash([6,6]);x.strokeStyle='#8FA9B5';x.lineWidth=2;x.strokeText(ch,s/2,s*.74)}x.setLineDash([]);
+    let lines=[[.22,0],[.37,1],[.74,0]];if(heb){x.font=F(s*.74);lines=[[.74-x.measureText('ה').actualBoundingBoxAscent/s,0],[.74,0]]}lines.forEach(([y,dash])=>{x.setLineDash(dash?[8,8]:[]);x.beginPath();x.moveTo(s*.06,s*y);x.lineTo(s*.94,s*y);x.stroke()});
+    x.font=F(s*.74);x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle=done?'#BFE8C8':'#E4EDF0';
+    /* the Hebrew font draws a letter from overlapping pieces: outline first, so the fill hides the seams inside */
+    if(heb&&!done){x.setLineDash([6,6]);x.strokeStyle='#8FA9B5';x.lineWidth=4;x.strokeText(ch,s/2,s*.74)}
+    x.fillText(ch,s/2,s*.74);
+    if(!done&&!heb){x.setLineDash([6,6]);x.strokeStyle='#8FA9B5';x.lineWidth=2;x.strokeText(ch,s/2,s*.74)}x.setLineDash([]);
     x.strokeStyle=done?'#4CA774':'#E8743B';x.lineWidth=s*.07;x.lineCap=x.lineJoin='round';
     strokes.forEach(st=>{if(!st.length)return;x.beginPath();x.moveTo(st[0][0]*s,st[0][1]*s);st.forEach(p=>x.lineTo(p[0]*s+.1,p[1]*s));x.stroke()});
     if(!strokes.length&&pts.length){const p=pts[0];x.fillStyle='#F7B731';x.beginPath();x.arc(p[0]*s,p[1]*s,s*.04,0,7);x.fill();x.strokeStyle='#C98A12';x.lineWidth=3;x.stroke()}};
   const build=()=>{const R=200,m=document.createElement('canvas');m.width=m.height=R;const mx=m.getContext('2d');mx.font=F(R*.74);mx.textAlign='center';mx.textBaseline='alphabetic';mx.fillText(ch,R/2,R*.74);
     const d=mx.getImageData(0,0,R,R).data,on=(q,y)=>q>=0&&y>=0&&q<R&&y<R&&d[(y*R+q)*4+3]>120;
     /* only points in the middle of each stroke count */
-    for(let y=2;y<R;y+=5)for(let q=2;q<R;q+=5)if(on(q,y)&&on(q-4,y)&&on(q+4,y)&&on(q,y-4)&&on(q,y+4))pts.push([q/R,y/R,0]);draw()};
+    for(let y=2;y<R;y+=5)for(let q=2;q<R;q+=5)if(on(q,y)&&on(q-4,y)&&on(q+4,y)&&on(q,y-4)&&on(q,y+4))pts.push([q/R,y/R,0]);/* Hebrew block letters start at the top left; the dot over Shin is not the start */
+    if(heb&&pts.length){const y0=ch==='ל'?0:.74-mx.measureText('ה').actualBoundingBoxAscent/R,body=pts.filter(p=>p[1]>=y0),top=Math.min(...body.map(p=>p[1])),st=body.filter(p=>p[1]<=top+.03).reduce((a,p)=>p[0]<a[0]?p:a);pts.splice(pts.indexOf(st),1);pts.unshift(st)}draw()};
   const tick=(nx,ny)=>{for(const p of pts)if(!p[2]&&Math.hypot(p[0]-nx,p[1]-ny)<.08){p[2]=1;hit++}};
   const add=e=>{const r=cv.getBoundingClientRect(),p=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height],l=cur[cur.length-1];
     if(l){const n=Math.max(1,Math.ceil(Math.hypot(p[0]-l[0],p[1]-l[1])/.03));for(let k=1;k<=n;k++)tick(l[0]+(p[0]-l[0])*k/n,l[1]+(p[1]-l[1])*k/n)}else tick(p[0],p[1]);
@@ -1895,7 +1959,7 @@ function tracer(host,ch,onDone){const cv=el('canvas','tracecv'),x=cv.getContext(
   cv.onpointerdown=e=>{if(done)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}cur=[];strokes.push(cur);add(e)};
   cv.onpointermove=e=>{if(cur&&!done)add(e)};cv.onpointerup=cv.onpointercancel=e=>{cur=null;try{cv.releasePointerCapture(e.pointerId)}catch(_){}};
   refit=draw;draw();addCleanup(()=>freeCanvas(cv));const go=()=>{if(me===gen)build()};
-  if(document.fonts&&document.fonts.load)document.fonts.load('700 100px Andika').then(go,go);else go();
+  if(document.fonts&&document.fonts.load)document.fonts.load(heb?'700 100px "Noto Sans Hebrew"':'700 100px Andika',ch).then(go,go);else go();
   return{clear(){if(done)return;strokes=[];cur=null;hit=0;pts.forEach(p=>p[2]=0);draw()}}}
 function abcEarn(id){if(S.abc.includes(id))return false;S.abc.push(id);S.stars++;save();$('#starCount4').textContent='⭐ '+avail();return true}
 function abcTrace(chars,i,info){leaveGame();const A=$('#abcArea');A.innerHTML='';A.className='area';$('#abcTabs').hidden=true;
@@ -2368,7 +2432,7 @@ LEARN.soc.topics.push(
    {q:'Which country is our neighbor to the north?',a:'Canada',c:['Canada','Mexico','Brazil'],f:'Canada is north of the United States.'},
    {q:'Match the country to its famous place.',match:[['🇫🇷','Eiffel Tower'],['🇨🇳','Great Wall'],['🇪🇬','Pyramids'],['🇺🇸','Statue of Liberty']],f:'These are famous places around the world.'}]});
 
-const learnLines=()=>['Try again!',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.filter(q=>q.sort).flatMap(q=>q.sort.items.map(i=>i[0].replace(/^\S+\s/,''))))),...schoolLines(),'Look at the map.','This is','Who am I?',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.flatMap(q=>[...(q.parts||[q.q]),...(q.fs||[q.f])]))),...natAll().flatMap(a=>[a.say,a.clue]),...safLines(),...labLines(),...townLines(),...xmasLines()];
+const learnLines=()=>['Try again!',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.filter(q=>q.sort).flatMap(q=>q.sort.items.map(i=>i[0].replace(/^\S+\s/,''))))),...schoolLines(),'Look at the map.','This is','Who am I?',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.flatMap(q=>[...(q.parts||[q.q]),...(q.fs||[q.f])]))),...natAll().flatMap(a=>[a.say,a.clue]),...safLines(),...labLines(),...townLines(),...xmasLines(),...hebEnLines()];
 let learnPackLoaded=false;
 function loadLearnPack(){if(learnPackLoaded)return;learnPackLoaded=true;try{fetch('voice-learn.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(pack,j||{})}).catch(()=>{learnPackLoaded=false})}catch(e){}}
 let learnSub='sci';
@@ -3181,6 +3245,208 @@ function openCocoa(){const G=xFrame('☕ Hot Cocoa','cocstage','xmas:cocoa',open
       r.append(b);ctl.append(r)};
     pour()};
   mugRound()}
+/* ---------- Hebrew: the Alef-Bet (hear, trace, find) and first words ----------
+   Printed letters with vowel dots, modern Israeli pronunciation. Letters come a few at a time, right to left.
+   Spoken Hebrew comes from voice-hebrew.json, keyed by the exact Hebrew text (draft computer voice for now, made by
+   source/make-hebrew-voice.js); a recording made on the Buddy's Voice screen wins over it.
+   Letter: [shown, name, name in Hebrew, sound, word, how to say it, picture, English]. Bet, Kaf and Pe have their dot, which gives b, k and p. */
+const HEB=[['א','Alef','אָלֶף','','אַרְיֵה','aryeh','🦁','lion'],['בּ','Bet','בֵּית','b','בַּיִת','bayit','🏠','house'],['ג','Gimel','גִּימֶל','g','גָּמָל','gamal','🐪','camel'],['ד','Dalet','דָּלֶת','d','דָּג','dag','🐟','fish'],
+ ['ה','Hey','הֵא','h','הַר','har','⛰️','mountain'],['ו','Vav','וָו','v','וֶרֶד','vered','🌹','rose'],['ז','Zayin','זַיִן','z','זֶבְּרָה','zebra','🦓','zebra'],['ח','Chet','חֵית','ch','חָתוּל','chatul','🐱','cat'],
+ ['ט','Tet','טֵית','t','טַוָּס','tavas','🦚','peacock'],['י','Yud','יוּד','y','יָד','yad','✋','hand'],['כּ','Kaf','כַּף','k','כֶּלֶב','kelev','🐶','dog'],['ל','Lamed','לָמֶד','l','לֵב','lev','❤️','heart'],
+ ['מ','Mem','מֵם','m','מַיִם','mayim','💧','water'],['נ','Nun','נוּן','n','נֵר','ner','🕯️','candle'],['ס','Samech','סָמֶךְ','s','סוּס','sus','🐴','horse'],['ע','Ayin','עַיִן','','עֵץ','etz','🌳','tree'],
+ ['פּ','Pey','פֵּא','p','פִּיל','pil','🐘','elephant'],['צ','Tzadi','צָדִי','tz','צָב','tzav','🐢','turtle'],['ק','Kuf','קוּף','k','קֶשֶׁת','keshet','🌈','rainbow'],['ר','Resh','רֵישׁ','r','רַכֶּבֶת','rakevet','🚂','train'],
+ ['שׁ','Shin','שִׁין','sh','שֶׁמֶשׁ','shemesh','☀️','sun'],['ת','Tav','תָּו','t','תַּפּוּחַ','tapuach','🍎','apple']];
+const HEBSETS=[[0,4],[4,8],[8,12],[12,16],[16,19],[19,22]].map(([a,b],k)=>({id:'set'+(k+1),name:'Letters '+(k+1),rows:HEB.slice(a,b)}));
+/* first words: [Hebrew, how to say it, picture, English] */
+const HEBWORDS=[
+ {id:'hello',name:'Hello words',icon:'👋',w:[['שָׁלוֹם','shalom','👋','hello'],['תּוֹדָה','toda','🙏','thank you'],['בֹּקֶר טוֹב','boker tov','🌅','good morning'],['לַיְלָה טוֹב','layla tov','🌙','good night'],['כֵּן','ken','👍','yes'],['לֹא','lo','👎','no']]},
+ {id:'family',name:'Family',icon:'👨‍👩‍👧‍👦',w:[['אִמָּא','ima','👩','mom'],['אַבָּא','aba','👨','dad'],['סָבְתָא','savta','👵','grandma'],['סַבָּא','saba','👴','grandpa'],['אָח','ach','👦','brother'],['אָחוֹת','achot','👧','sister'],['תִּינוֹק','tinok','👶','baby']]},
+ {id:'colors',name:'Colors',icon:'🎨',w:[['אָדֹם','adom','🔴','red'],['כָּתֹם','katom','🟠','orange'],['צָהֹב','tzahov','🟡','yellow'],['יָרֹק','yarok','🟢','green'],['כָּחֹל','kachol','🔵','blue'],['סָגֹל','sagol','🟣','purple'],['חוּם','chum','🟤','brown'],['שָׁחֹר','shachor','⚫','black'],['לָבָן','lavan','⚪','white']]},
+ {id:'animals',name:'Animals',icon:'🐾',w:[['כֶּלֶב','kelev','🐶','dog'],['חָתוּל','chatul','🐱','cat'],['דָּג','dag','🐟','fish'],['סוּס','sus','🐴','horse'],['פָּרָה','para','🐄','cow'],['צִפּוֹר','tzipor','🐦','bird'],['פִּיל','pil','🐘','elephant'],['אַרְיֵה','aryeh','🦁','lion'],['פַּרְפַּר','parpar','🦋','butterfly']]},
+ {id:'numbers',name:'Numbers',icon:'🔢',w:[['אַחַת','achat','1','one'],['שְׁתַּיִם','shtayim','2','two'],['שָׁלוֹשׁ','shalosh','3','three'],['אַרְבַּע','arba','4','four'],['חָמֵשׁ','chamesh','5','five'],['שֵׁשׁ','shesh','6','six'],['שֶׁבַע','sheva','7','seven'],['שְׁמוֹנֶה','shmoneh','8','eight'],['תֵּשַׁע','tesha','9','nine'],['עֶשֶׂר','eser','10','ten']]},
+ {id:'shabbat',name:'Shabbat',icon:'🕯️',w:[['שַׁבַּת שָׁלוֹם','Shabbat shalom','✨','a peaceful Shabbat'],['נֵרוֹת','nerot','🕯️','candles'],['חַלָּה','challah','🍞','Shabbat bread'],['מִיץ עֲנָבִים','mitz anavim','🍇','grape juice'],['פְּרָחִים','prachim','💐','flowers'],['סִדּוּר','siddur','📖','prayer book']]}];
+const hebLines=()=>[...new Set([...HEB.flatMap(r=>[r[2],r[4]]),...HEBWORDS.flatMap(c=>c.w.map(w=>w[0]))])];
+let hebPack=null;
+function loadHebPack(){if(!hebPack)hebPack=fetch('voice-hebrew.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>{Object.assign(pack,j)}).catch(()=>{hebPack=null});return hebPack}
+/* waits for the Hebrew clips, unless something else started in the meantime */
+function hebSay(...parts){const me=gen,n=++hebSay.n;loadHebPack().then(()=>{if(me===gen&&n===hebSay.n)say(...parts)})}hebSay.n=0;
+const hebStars=()=>{$('#starCountH').textContent='⭐ '+avail()};
+function hebEarn(id){id='heb:'+id;if(S.learn.includes(id))return false;S.learn.push(id);S.stars++;save();hebStars();return true}
+const hebDone=id=>S.learn.includes('heb:'+id);
+const he=(t,c)=>{const e=el('span','he'+(c?' '+c:''),t);e.lang='he';e.dir='rtl';return e};
+/* two silent letters, and letters that sound the same, are never offered together in a "starts with" question */
+const hebSound=r=>r[3]||'-';
+const hebSays=r=>r[3]?r[1]+' says '+r[3]:r[1]+' is a quiet letter';
+function hebArea(){leaveGame();const A=$('#hebArea');A.innerHTML='';A.className='area';$('#hebTabs').hidden=true;return A}
+const hebEar=(...parts)=>{const b=el('button','btn round','🔊');b.setAttribute('aria-label','Hear it again');b.onclick=()=>hebSay(...parts);return b};
+function hebTrace(r){const A=hebArea(),top=el('div','hebcard'),stage=el('div','stage'),card=el('div','abccard'),row=el('div','pick'),back=el('button','btn','← Letters'),clear=el('button','btn','Clear'),next=el('button','btn go','Next');next.hidden=true;
+  top.append(el('div','msg',hebSays(r)),hebEar(r[2]));row.append(back,clear,next);A.append(top,stage,card,row);
+  const t=tracer(stage,r[0],()=>{const first=hebEarn('l:'+r[1]);sfx.win();const c=el('div','hebcard');c.append(el('span','',r[6]),he(r[4]),el('b','',r[5]+' · '+r[7]+(first?' ⭐':'')),hebEar(r[4]));card.append(c);clear.hidden=true;next.hidden=false;hebSay(pick(CHEERS),r[2],r[4],r[7])},true);
+  back.onclick=()=>{sfx.tap();hebLetters()};clear.onclick=()=>{sfx.tap();t.clear()};next.onclick=()=>{sfx.tap();hebTrace(HEB[(HEB.indexOf(r)+1)%HEB.length])};
+  hebSay('Trace the letter',r[2])}
+/* five questions; each one is {q, say:[...], opts:[nodes], right:index, after:[...]} */
+function hebQuiz(id,backTo,backLabel,make){const A=hebArea(),me=gen,dots=el('div','dots'),box=el('div','box lbox hebask'),back=el('button','btn',backLabel);let n=0;for(let k=0;k<5;k++)dots.append(el('i'));A.append(dots,box,back);back.onclick=()=>{sfx.tap();backTo()};
+  const ask=()=>{if(me!==gen)return;box.innerHTML='';const Q=make(n),h=el('div','hebcard'),row=el('div','pick');let miss=0,over=false;h.append(el('div','lq',Q.q),hebEar(...Q.say));
+    const right=Q.opts[0];shuffle(Q.opts).forEach(b=>{b.onclick=()=>{if(over)return;if(b!==right){wobble(b);sfx.oops();hebSay('Try again!');if(++miss>=2)right.classList.add('hintq');return}
+      over=true;right.classList.remove('hintq');right.classList.add('ok');sfx.good();dots.children[n].className='on';const nx=el('button','btn go',n<4?'Next ➜':'Finish ⭐');nx.onclick=()=>{sfx.tap();if(++n<5)ask();else done()};
+      const f=el('div','hebcard');f.append(...Q.card);box.append(f,nx);hebSay(...Q.after);nx.scrollIntoView({block:'nearest'})};row.append(b)});box.append(h,...(Q.top?[Q.top]:[]),row);hebSay(...Q.say)};
+  const done=()=>{const first=hebEarn(id),c=pick(CHEERS),row=el('div','pick'),ag=el('button','btn go','Again');sfx.win();say(c);box.innerHTML='';ag.onclick=()=>{sfx.tap();hebQuiz(id,backTo,backLabel,make)};row.append(ag);box.append(el('div','bigl',first?'⭐':'👏'),el('div','msg',c+(first?' You earned a star!':'')),row)};
+  ask()}
+const hebWordCard=(w,quiet)=>{const b=el('button','hebw');b.append(el('span','em',w[2]));if(!quiet)b.append(he(w[0]),el('small','',w[1]),el('small','',w[3]));else b.setAttribute('aria-label',w[3]);return b};
+/* never the same right answer twice in one game while there are others left */
+function hebDeck(a){let d=[];return()=>{if(!d.length)d=shuffle(a);return d.pop()}}
+function hebFind(s){const deal=hebDeck(s.rows);
+  hebQuiz('f:'+s.id,hebLetters,'← Letters',n=>{const r=deal();
+    if(n%2===0){const btn=x=>{const b=el('button','hebw big');b.append(he(x[0]));b.setAttribute('aria-label',x[1]);return b};
+      return{q:'Find '+r[1]+'.',say:['Find the letter',r[2]],opts:[r,...sample(s.rows.filter(x=>x!==r),2)].map(btn),card:[el('b','',hebSays(r)+'.')],after:[r[2]]}}
+    const used=new Set([hebSound(r)]),others=[];for(const x of [...shuffle(s.rows),...shuffle(HEB)])if(others.length<2&&!used.has(hebSound(x))){used.add(hebSound(x));others.push(x)}
+    const btn=x=>{const b=el('button','hebw');b.append(el('span','em',x[6]),he(x[4]));b.setAttribute('aria-label',x[7]);return b};
+    return{q:'Which word starts with '+r[1]+'?',say:['Which word starts with',r[2]],opts:[r,...others].map(btn),card:[he(r[4]),el('b','',r[5]+' · '+r[7])],after:[r[2],r[4]]}})}
+function hebCat(c){const A=hebArea();A.className='scroll';const back=el('button','btn','← Words'),play=el('button','btn sun','Play ▶'),h=el('div','hebhead'),g=el('div','hebwords');back.onclick=()=>{sfx.tap();(hebWordsBack||openHeb)()};
+  const deal=hebDeck(c.w);play.onclick=()=>{sfx.tap();hebQuiz('w:'+c.id,()=>hebCat(c),'← '+c.name,()=>{const w=deal();
+    return{q:w[1][0].toUpperCase()+w[1].slice(1)+'?',say:[w[0]],opts:[w,...sample(c.w.filter(x=>x!==w),2)].map(x=>hebWordCard(x,true)),card:[he(w[0]),el('b','',w[1]+' · '+w[3])],after:[w[0],w[3]]}})};
+  h.append(back,play);c.w.forEach(w=>{const b=hebWordCard(w);b.onclick=()=>hebSay(w[0]);g.append(b)});A.append(h,el('p','hebtip','Tap a card to hear the word.'),g)}
+
+/* ---------- Hebrew & Jewish Studies: Kindergarten to 2nd grade ----------
+   Kindergarten (from K Games): the Alef-Bet, first words, Shabbat.
+   1st grade: vowels, end letters, more words, blessings over food, mitzvot.
+   2nd grade: reading words, Alef-Bet order, the holidays through the year, Torah stories.
+   Hebrew text is spoken from voice-hebrew.json where there is a clip, otherwise by the device's Hebrew voice (Carmit on an iPad). */
+const HEBWORDS1=[
+ {id:'body',name:'My body',icon:'✋',w:[['יָד','yad','✋','hand'],['רֶגֶל','regel','🦵','leg'],['רֹאשׁ','rosh','🙂','head'],['עַיִן','ayin','👁️','eye'],['אֹזֶן','ozen','👂','ear'],['אַף','af','👃','nose'],['פֶּה','peh','👄','mouth']]},
+ {id:'food',name:'Food',icon:'🍎',w:[['לֶחֶם','lechem','🍞','bread'],['חָלָב','chalav','🥛','milk'],['מַיִם','mayim','💧','water'],['תַּפּוּחַ','tapuach','🍎','apple'],['בָּנָנָה','banana','🍌','banana'],['גְּבִינָה','gvina','🧀','cheese'],['עוּגָה','uga','🎂','cake'],['בֵּיצָה','beitza','🥚','egg']]},
+ {id:'school',name:'School',icon:'🎒',w:[['סֵפֶר','sefer','📕','book'],['עִפָּרוֹן','iparon','✏️','pencil'],['מוֹרָה','mora','👩‍🏫','teacher'],['כִּתָּה','kita','🏫','class'],['תִּיק','tik','🎒','backpack'],['חָבֵר','chaver','🧒','friend'],['כִּסֵּא','kise','🪑','chair']]},
+ {id:'nature',name:'Sky and nature',icon:'🌙',w:[['שֶׁמֶשׁ','shemesh','☀️','sun'],['יָרֵחַ','yareach','🌙','moon'],['כּוֹכָב','kochav','⭐','star'],['גֶּשֶׁם','geshem','🌧️','rain'],['שֶׁלֶג','sheleg','❄️','snow'],['עֵץ','etz','🌳','tree'],['פֶּרַח','perach','🌸','flower'],['יָם','yam','🌊','sea']]}];
+/* vowels: [mark, name, sound]; Cholam and Shuruk sit on a Vav */
+const HVOW=[['ָ','Kamatz','ah'],['ַ','Patach','ah'],['ֶ','Segol','eh'],['ֵ','Tzere','eh'],['ִ','Chirik','ee'],['וֹ','Cholam','oh'],['וּ','Shuruk','oo'],['ֻ','Kubutz','oo']];
+const HCONS=[['בּ','Bet','b'],['ד','Dalet','d'],['ל','Lamed','l'],['מ','Mem','m'],['נ','Nun','n'],['ס','Samech','s'],['שׁ','Shin','sh'],['ת','Tav','t'],['ג','Gimel','g'],['ר','Resh','r'],['פּ','Pey','p'],['כּ','Kaf','k']];
+const hsyl=(c,v)=>c[0]+v[0],hsnd=(c,v)=>c[2]+v[2];
+const VSOUNDS=['ah','eh','ee','oh','oo'],vOf=s=>HVOW.find(v=>v[2]===s);
+/* end letters: [regular, final, name, final name, word, how to say it, picture, English] */
+const SOFIT=[['כ','ך','Kaf','Chaf sofit','מֶלֶךְ','melech','👑','king'],['מ','ם','Mem','Mem sofit','שָׁלוֹם','shalom','👋','hello'],['נ','ן','Nun','Nun sofit','גַּן','gan','🌷','garden'],['פ','ף','Pey','Fey sofit','אַף','af','👃','nose'],['צ','ץ','Tzadi','Tzadi sofit','עֵץ','etz','🌳','tree']];
+const BRACHOT=[['HaMotzi','הַמּוֹצִיא','🍞','for bread and challah'],['Mezonot','מְזוֹנוֹת','🍪','for cake, cookies, crackers and pasta'],['HaGafen','הַגָּפֶן','🍇','for grape juice'],
+  ['Ha’etz','הָעֵץ','🍎','for fruit that grows on a tree'],['Ha’adamah','הָאֲדָמָה','🥕','for food that grows from the ground'],['Shehakol','שֶׁהַכֹּל','🥛','for everything else, like milk, water, cheese and eggs']];
+const BFOODS=[['🍎','an apple',3],['🍊','an orange',3],['🍇','grapes',3],['🍐','a pear',3],['🍒','cherries',3],['🥕','a carrot',4],['🍓','a strawberry',4],['🍌','a banana',4],['🥔','a potato',4],['🍉','watermelon',4],['🌽','corn',4],
+  ['🍞','bread',0],['🥯','a bagel',0],['🍪','a cookie',1],['🍰','cake',1],['🍝','pasta',1],['🥨','a pretzel',1],['🧃','grape juice',2],['🥛','milk',5],['💧','water',5],['🧀','cheese',5],['🥚','an egg',5],['🍫','chocolate',5]];
+const MITZVOT=[['Tzedakah','צְדָקָה','🪙','Giving to help people who need it.'],['Chesed','חֶסֶד','🤗','Being kind and helping others.'],['Kibbud Av Va’Em','כִּבּוּד אָב וָאֵם','👨‍👩‍👦','Honoring and listening to your parents.'],
+  ['Hachnasat Orchim','הַכְנָסַת אוֹרְחִים','🏠','Welcoming guests into your home.'],['Bikur Cholim','בִּקּוּר חוֹלִים','🤒','Visiting and cheering up people who are sick.'],['Tikkun Olam','תִּקּוּן עוֹלָם','🌍','Making the world a better place.']];
+const MSTORIES=[['Maya puts coins in the tzedakah box.',0],['Ben helps a friend who fell down.',1],['Lily helps Mom set the table when she asks.',2],['Eli invites a new friend over for Shabbat dinner.',3],
+  ['Noah brings a get-well card to Grandma when she is sick.',4],['Ava picks up trash at the park.',5],['Sam shares his snack with a friend who forgot his.',1],['Dad and I bring food to the food drive.',0],['We clean up the beach.',5],['We make a guest feel at home.',3]];
+const SHABBAT=[['🧹','Get ready','On Friday we clean up, cook and get dressed for Shabbat.'],['🕯️','Light candles','We light the Shabbat candles before the sun goes down.'],['🧃','Kiddush','We say Kiddush over grape juice or wine.'],
+  ['🍞','Challah','We say HaMotzi and eat the challah.'],['🍲','Shabbat dinner','We eat a special meal with family and friends.'],['🌙','Havdalah','When Shabbat ends, we say Havdalah with a braided candle and sweet spices.']];
+const HOLIDAYS=[['🍎','Rosh Hashanah','The Jewish New Year. We dip apples in honey for a sweet year and hear the shofar.','apples in honey'],
+  ['🙏','Yom Kippur','A day to say sorry and try to do better. Grown-ups fast.','saying sorry'],
+  ['🛖','Sukkot','We build a sukkah and eat in it. We shake the lulav and etrog.','a sukkah'],
+  ['📜','Simchat Torah','We dance with the Torah and start reading it again from the beginning.','dancing with the Torah'],
+  ['🕎','Hanukkah','We light the menorah for 8 nights, spin dreidels and eat latkes.','the menorah'],
+  ['🌳','Tu BiShvat','The birthday of the trees. We plant trees and eat fruit.','the birthday of the trees'],
+  ['🎭','Purim','We hear the Megillah about Queen Esther, wear costumes and eat hamantaschen.','costumes and the Megillah'],
+  ['🫓','Passover','We have a seder, eat matzah and remember leaving Egypt.','matzah and the seder'],
+  ['🌸','Shavuot','We remember getting the Torah at Mount Sinai and eat dairy foods.','getting the Torah']];
+const STORIES=[['🌍','Creation','God made the world in six days and rested on the seventh day. That is Shabbat.'],['🚢','Noah’s Ark','Noah built a big ark. The animals came two by two. After the flood came a rainbow.'],
+  ['⛺','Abraham and Sarah','Abraham and Sarah kept their tent open on all sides to welcome guests.'],['🧥','Joseph’s Coat','Jacob gave his son Joseph a coat of many colors.'],
+  ['🧺','Baby Moses','Baby Moses was put in a basket on the Nile River. A princess found him.'],['🌊','Crossing the Sea','Moses led the people out of Egypt, and the sea split so they could cross.'],
+  ['📜','The Ten Commandments','At Mount Sinai, Moses brought the Ten Commandments to the people.']];
+const STORYQ=[['Who built the ark?','Noah',['Moses','Joseph']],['What came after the flood?','A rainbow',['Snow','A big fish']],['On which day did God rest?','The seventh day',['The first day','The third day']],
+  ['Who kept their tent open for guests?','Abraham and Sarah',['Noah','Joseph']],['What did Jacob give Joseph?','A coat of many colors',['A basket','A boat']],
+  ['Where was baby Moses put?','In a basket on the river',['In a tent','In an ark']],['What happened to the sea?','It split',['It froze','It turned red']],['Where did Moses get the Ten Commandments?','Mount Sinai',['The Nile River','The ark']]];
+const HEBGRADES=[['k','Kindergarten'],['1','1st grade'],['2','2nd grade']];
+const HEBUNITS={
+ k:[{id:'alefbet',icon:'א',heb:1,name:'Alef-Bet',sub:'Hear, trace and find the letters',go:()=>hebLetters()},
+    {id:'words',icon:'👋',name:'First words',sub:'Hello, family, colors, animals',go:()=>hebWordsMenu(HEBWORDS,'k')},
+    {id:'shabbat',icon:'🕯️',name:'Shabbat',sub:'What we do on Shabbat',go:()=>hebShabbat()}],
+ 1:[{id:'vowels',icon:'בָּ',heb:1,name:'Vowels',sub:'The little marks that make sounds',go:()=>hebVowels()},
+    {id:'sofit',icon:'ם',heb:1,name:'End letters',sub:'Letters that change at the end',go:()=>hebSofit()},
+    {id:'words1',icon:'🍎',name:'More words',sub:'Body, food, school, nature',go:()=>hebWordsMenu(HEBWORDS1,'1')},
+    {id:'brachot',icon:'🍞',name:'Blessings',sub:'Which blessing for which food',go:()=>hebBrachot()},
+    {id:'mitzvot',icon:'🤗',name:'Mitzvot',sub:'Good deeds we can do',go:()=>hebMitzvot()}],
+ 2:[{id:'read',icon:'📖',name:'Read it!',sub:'Read the word, find the picture',go:()=>hebRead()},
+    {id:'order',icon:'🔤',name:'Alef-Bet order',sub:'What letter comes next?',go:()=>hebOrderLetters()},
+    {id:'holidays',icon:'🕎',name:'Holidays',sub:'The Jewish year',go:()=>hebHolidays()},
+    {id:'stories',icon:'📜',name:'Torah stories',sub:'Noah, Abraham, Joseph, Moses',go:()=>hebStories()}]};
+const hebEnLines=()=>['Trace the letter','Find the letter','Which word starts with','Try again!','Put them in order!','Tap a card to hear it.','Which letter comes next?','Which one comes after',
+  ...HCONS.flatMap(c=>VSOUNDS.map(s=>c[2]+s)),'Which one says',...HVOW.map(v=>v[1]+' says '+v[2]+'.'),...HVOW.map(v=>v[1]),
+  ...SOFIT.flatMap(f=>[f[3],'Find the end letter for '+f[2]+'.','Which word ends with '+f[3]+'?',f[2]+' changes to '+f[3]+' at the end of a word.']),
+  ...BRACHOT.flatMap(b=>[b[0],b[0]+', '+b[3]+'.']),...BFOODS.map(f=>'Which blessing do we say on '+f[1]+'?'),
+  ...MITZVOT.flatMap(m=>[m[0],m[0]+'. '+m[3]]),...MSTORIES.map(s=>s[0]),'Which mitzvah is it?',
+  ...SHABBAT.flatMap(s=>[s[1],s[2]]),'Put Shabbat in order!',
+  ...HOLIDAYS.flatMap(h=>[h[1],h[2],'Which holiday has '+h[3]+'?']),'Put the holidays in order, starting with Rosh Hashanah!',
+  ...STORIES.flatMap(s=>[s[1],s[2]]),...STORYQ.flatMap(q=>[q[0],q[1],...q[2]]),'Read the word. Which picture is it?',
+  ...HEBWORDS1.flatMap(c=>[c.name,...c.w.map(w=>w[3])]),...HEBGRADES.map(g=>g[1]),'Hebrew and Jewish Studies'];
+let hebGrade='k',hebWordsBack=null;
+function openHeb(g){if(g)hebGrade=g;leaveGame();show('heb');loadHebPack();loadLearnPack();hebStars();const T=$('#hebTabs'),A=$('#hebArea');T.hidden=false;T.innerHTML='';A.innerHTML='';A.className='scroll';
+  HEBGRADES.forEach(([k,l])=>{const b=el('button','btn tab'+(k===hebGrade?' on':''),l);b.onclick=()=>{sfx.tap();say(l);openHeb(k)};T.append(b)});
+  const g2=el('div','hebunits');HEBUNITS[hebGrade].forEach(u=>{const d=hebDone('q:'+u.id)||hebDone('o:'+u.id)||(u.id==='alefbet'&&hebDone('f:all'))||(u.id.startsWith('words')&&(hebGrade==='k'?HEBWORDS:HEBWORDS1).some(c=>hebDone('w:'+c.id)));
+    const b=el('button','hebunit'+(d?' done':''));const ic=el('span','hui',u.icon);if(u.heb){ic.lang='he';ic.classList.add('he')}b.append(ic,el('b','',u.name),el('small','',d?'⭐ '+u.sub:u.sub));b.onclick=()=>{sfx.tap();say(u.name);u.go()};g2.append(b)});
+  A.append(g2)}
+function hebLetters(){leaveGame();show('heb');const A=hebArea();A.className='scroll';const back=el('button','btn','← Units');back.onclick=()=>{sfx.tap();openHeb()};const h=el('div','hebhead');h.append(back);A.append(h);
+  HEBSETS.forEach(s=>{const box=el('div','hebset'),h=el('div','hebhead'),p=el('button','btn sun',(hebDone('f:'+s.id)?'⭐ ':'')+'Find them ▶'),g=el('div','hebgrid');p.onclick=()=>{sfx.tap();hebFind(s)};h.append(el('b','',s.name),p);
+    s.rows.forEach(r=>{const b=el('button','hebl'+(hebDone('l:'+r[1])?' done':''));b.setAttribute('aria-label','Letter '+r[1]);b.append(he(r[0]),el('small','',r[1]));b.onclick=()=>{sfx.tap();hebTrace(r)};g.append(b)});box.append(h,g);A.append(box)});
+  const all=el('button','btn go quizbtn',(hebDone('f:all')?'⭐ ':'')+'Find them: all the letters');all.onclick=()=>{sfx.tap();hebFind({id:'all',rows:HEB})};A.append(all)}
+function hebWordsMenu(cats,g){hebWordsBack=()=>hebWordsMenu(cats,g);const A=hebArea();A.className='scroll';const back=el('button','btn','← Units');back.onclick=()=>{sfx.tap();openHeb()};const h=el('div','hebhead');h.append(back);
+  const gr=el('div','mlev');cats.forEach(c=>{const d=hebDone('w:'+c.id),b=el('button',d?'done':'');b.append(el('span','ltico',c.icon),document.createTextNode(c.name),el('small','',d?'⭐ Done':c.w.length+' words'));b.onclick=()=>{sfx.tap();hebCat(c)};gr.append(b)});A.append(h,gr)}
+/* a lesson page: cards to tap and hear, then the games for it */
+function hebLesson(title,cards,games){const A=hebArea();A.className='scroll';const h=el('div','hebhead'),back=el('button','btn','← Units');back.onclick=()=>{sfx.tap();openHeb()};h.append(back);
+  games.forEach(([label,id,fn])=>{const b=el('button','btn sun',(hebDone(id)?'⭐ ':'')+label);b.onclick=()=>{sfx.tap();fn()};h.append(b)});
+  const g=el('div','hebcards');cards.forEach(c=>{const b=el('button','hebcardb');b.append(el('span','em',c.em));if(c.he)b.append(he(c.he));b.append(el('b','',c.title));if(c.text)b.append(el('small','',c.text));b.onclick=()=>hebSay(...c.say);g.append(b)});
+  A.append(h,el('p','hebtip','Tap a card to hear it.'),g);say(title)}
+const hebOpt=(em,label,hebT)=>{const b=el('button','hebw');if(em)b.append(el('span','em',em));if(hebT)b.append(he(hebT));if(label)b.append(el('b','hebol',label));b.setAttribute('aria-label',label||hebT);return b};
+/* put things in order: tap them one after another */
+function hebOrder(id,items,prompt,backTo,backLabel){const A=hebArea(),me=gen,top=el('div','hebcard'),slots=el('div','hebslots'),tray=el('div','pick hebtray'),back=el('button','btn',backLabel);let k=0,miss=0;
+  top.append(el('div','lq',prompt),hebEar(prompt));back.onclick=()=>{sfx.tap();backTo()};items.forEach(()=>slots.append(el('i','hslot')));
+  const btns=items.map((it,i)=>{const b=hebOpt(it.em,it.label,it.he);b.onclick=()=>{if(i!==k){wobble(b);sfx.oops();say('Try again!');if(++miss>=2)btns[k].classList.add('hintq');return}
+    btns[k].classList.remove('hintq');miss=0;b.disabled=true;b.classList.add('ok');const s=slots.children[k];s.textContent='';s.append(it.he?he(it.he):el('span','em',it.em||''),el('small','',it.label||''));s.classList.add('on');tone(520+k*70,.1);it.say?hebSay(...it.say):say(it.label);
+    if(++k===items.length){const first=hebEarn(id);sfx.win();setTimeout(()=>{if(me!==gen)return;const c=pick(CHEERS),row=el('div','pick'),ag=el('button','btn go','Again');ag.onclick=()=>{sfx.tap();hebOrder(id,items,prompt,backTo,backLabel)};row.append(ag,back);
+      A.innerHTML='';A.append(el('div','bigl',first?'⭐':'👏'),el('div','msg',c+(first?' You earned a star!':'')),row);say(c)},900)}};return b});
+  shuffle([...btns]).forEach(b=>tray.append(b));A.append(top,slots,tray,back);say(prompt)}
+/* Kindergarten: Shabbat */
+function hebShabbat(){const back=hebShabbat;hebLesson('Shabbat',SHABBAT.map(s=>({em:s[0],title:s[1],text:s[2],say:[s[1],s[2]]})),
+  [['Put in order ▶','o:shabbat',()=>hebOrder('o:shabbat',SHABBAT.map(s=>({em:s[0],label:s[1]})),'Put Shabbat in order!',back,'← Shabbat')]])}
+/* 1st grade: vowels */
+function hebVowels(){const back=hebVowels,B=HCONS[0];
+  hebLesson('Vowels',HVOW.map(v=>({he:hsyl(B,v),em:'',title:v[1]+' · '+v[2],text:'Bet + '+v[1]+' = '+hsnd(B,v),say:[v[1]+' says '+v[2]+'.',hsnd(B,v)]})),
+  [['Play ▶','q:vowels',()=>{const deal=hebDeck(HCONS);hebQuiz('q:vowels',back,'← Vowels',()=>{const c=deal(),ss=shuffle(VSOUNDS).slice(0,3),right=ss[0],vs=ss.map(s=>{const opts=HVOW.filter(v=>v[2]===s);return pick(opts)});
+    return{q:'Which one says “'+c[2]+right+'”?',say:['Which one says',c[2]+right],opts:vs.map(v=>{const b=el('button','hebw big');b.append(he(hsyl(c,v)));b.setAttribute('aria-label',c[2]+v[2]);return b}),card:[he(hsyl(c,vs[0])),el('b','',c[1]+' + '+vs[0][1]+' = '+c[2]+right)],after:[c[2]+right]}})}]])}
+/* 1st grade: end letters */
+function hebSofit(){const back=hebSofit;
+  hebLesson('End letters',SOFIT.map(f=>({he:f[0]+' → '+f[1],em:f[6],title:f[3],text:f[4]+' · '+f[5]+' · '+f[7],say:[f[2]+' changes to '+f[3]+' at the end of a word.',f[4]]})),
+  [['Play ▶','q:sofit',()=>{const deal=hebDeck(SOFIT);hebQuiz('q:sofit',back,'← End letters',n=>{const f=deal(),others=sample(SOFIT.filter(x=>x!==f),2);
+    if(n%2===0)return{q:'Find the end letter for '+f[2]+' ('+f[0]+').',say:['Find the end letter for '+f[2]+'.'],opts:[f,...others].map(x=>{const b=el('button','hebw big');b.append(he(x[1]));b.setAttribute('aria-label',x[3]);return b}),card:[he(f[0]+' → '+f[1]),el('b','',f[3])],after:[f[3]]};
+    return{q:'Which word ends with '+f[3]+'?',say:['Which word ends with '+f[3]+'?'],opts:[f,...others].map(x=>hebOpt(x[6],'',x[4])),card:[he(f[4]),el('b','',f[5]+' · '+f[7])],after:[f[4]]}})}]])}
+/* 1st grade: blessings */
+function hebBrachot(){const back=hebBrachot;
+  hebLesson('Blessings',BRACHOT.map(b=>({em:b[2],he:b[1],title:b[0],text:b[3],say:[b[0]+', '+b[3]+'.']})),
+  [['Play ▶','q:brachot',()=>{const deal=hebDeck(BFOODS);hebQuiz('q:brachot',back,'← Blessings',()=>{const f=deal(),r=BRACHOT[f[2]],others=sample(BRACHOT.filter(x=>x!==r),2);
+    return{q:f[0]+' Which blessing do we say on '+f[1]+'?',say:['Which blessing do we say on '+f[1]+'?'],opts:[r,...others].map(x=>hebOpt(x[2],x[0],x[1])),card:[el('span','em',f[0]),el('b','',r[0]+', '+r[3]+'.')],after:[r[0]+', '+r[3]+'.']}})}]])}
+/* 1st grade: mitzvot */
+function hebMitzvot(){const back=hebMitzvot;
+  hebLesson('Mitzvot',MITZVOT.map(m=>({em:m[2],he:m[1],title:m[0],text:m[3],say:[m[0]+'. '+m[3]]})),
+  [['Play ▶','q:mitzvot',()=>{const deal=hebDeck(MSTORIES);hebQuiz('q:mitzvot',back,'← Mitzvot',()=>{const s=deal(),r=MITZVOT[s[1]],others=sample(MITZVOT.filter(x=>x!==r),2);
+    return{q:s[0]+' Which mitzvah is it?',say:[s[0],'Which mitzvah is it?'],opts:[r,...others].map(x=>hebOpt(x[2],x[0])),card:[el('span','em',r[2]),el('b','',r[0]+': '+r[3])],after:[r[0]+'. '+r[3]]}})}]])}
+/* 2nd grade: read the word (no picture), find the picture */
+function hebRead(){const words=[...HEBWORDS,...HEBWORDS1].filter(c=>c.id!=='numbers'&&c.id!=='colors').flatMap(c=>c.w).filter((w,i,a)=>a.findIndex(x=>x[0]===w[0])===i&&!/\s/.test(w[0])),deal=hebDeck(words);
+  hebQuiz('q:read',()=>openHeb(),'← Units',()=>{const w=deal(),others=sample(words.filter(x=>x[2]!==w[2]&&x[3]!==w[3]),2);
+    return{q:'Read the word. Which picture is it?',say:['Read the word. Which picture is it?'],top:he(w[0],'hebbig'),opts:[w,...others].map(x=>{const b=el('button','hebw');b.append(el('span','em',x[2]));b.setAttribute('aria-label',x[3]);return b}),card:[he(w[0]),el('b','',w[1]+' · '+w[3])],after:[w[0],w[3]]}})}
+/* 2nd grade: Alef-Bet order */
+function hebOrderLetters(){const back=()=>openHeb(),A=hebArea();A.className='scroll';const h=el('div','hebhead'),bk=el('button','btn','← Units');bk.onclick=()=>{sfx.tap();back()};
+  const q=el('button','btn sun',(hebDone('q:order')?'⭐ ':'')+'What comes next? ▶'),o=el('button','btn sun',(hebDone('o:order')?'⭐ ':'')+'Put in order ▶');h.append(bk,q,o);
+  q.onclick=()=>{sfx.tap();hebQuiz('q:order',hebOrderLetters,'← Alef-Bet order',()=>{const i=rnd(HEB.length-1),r=HEB[i],nx=HEB[i+1],others=sample(HEB.filter(x=>x!==nx&&x!==r),2);
+    return{q:'Which letter comes after '+r[1]+'?',say:['Which one comes after',r[2]],top:he(r[0]+' ← ?','hebbig'),opts:[nx,...others].map(x=>{const b=el('button','hebw big');b.append(he(x[0]));b.setAttribute('aria-label',x[1]);return b}),card:[he(r[0]+' '+nx[0]),el('b','',r[1]+', then '+nx[1])],after:[nx[2]]}})};
+  o.onclick=()=>{sfx.tap();const s=rnd(HEB.length-5),rows=HEB.slice(s,s+5);hebOrder('o:order',rows.map(r=>({he:r[0],label:r[1],say:[r[2]]})),'Put them in order!',hebOrderLetters,'← Alef-Bet order')};
+  const g=el('div','hebgrid');HEB.forEach(r=>{const b=el('button','hebl');b.append(he(r[0]),el('small','',r[1]));b.onclick=()=>hebSay(r[2]);g.append(b)});A.append(h,el('p','hebtip','The Alef-Bet goes from right to left. Tap a letter to hear it.'),g)}
+/* 2nd grade: holidays */
+function hebHolidays(){const back=hebHolidays;
+  hebLesson('Holidays',HOLIDAYS.map(x=>({em:x[0],title:x[1],text:x[2],say:[x[1],x[2]]})),
+  [['Play ▶','q:holidays',()=>{const deal=hebDeck(HOLIDAYS);hebQuiz('q:holidays',back,'← Holidays',()=>{const x=deal(),others=sample(HOLIDAYS.filter(y=>y!==x),2);
+     return{q:'Which holiday has '+x[3]+'?',say:['Which holiday has '+x[3]+'?'],opts:[x,...others].map(y=>hebOpt(y[0],y[1])),card:[el('span','em',x[0]),el('b','',x[1]+': '+x[2])],after:[x[1]]}})}],
+   ['Put in order ▶','o:holidays',()=>{const pickI=[0,...sample([1,2,3,4,5,6,7,8],4)].sort((a,b)=>a-b);hebOrder('o:holidays',pickI.map(i=>({em:HOLIDAYS[i][0],label:HOLIDAYS[i][1]})),'Put the holidays in order, starting with Rosh Hashanah!',back,'← Holidays')}]])}
+/* 2nd grade: Torah stories */
+function hebStories(){const back=hebStories;
+  hebLesson('Torah stories',STORIES.map(s=>({em:s[0],title:s[1],text:s[2],say:[s[1],s[2]]})),
+  [['Play ▶','q:stories',()=>{const deal=hebDeck(STORYQ);hebQuiz('q:stories',back,'← Torah stories',()=>{const q=deal();
+    return{q:q[0],say:[q[0]],opts:[q[1],...q[2]].map(t=>hebOpt('',t)),card:[el('b','',q[1])],after:[q[1]]}})}]])}
+
+$('#goHeb').onclick=()=>{sfx.tap();openHeb()};
 
 /* ---------- Cheetah Garage and the Golden Gate Bridge (trail games, on the Road Trip Trail) ----------
    Garage: Big Cheetah opens the garage door, the car gets washed, fixed, filled and painted, then he drives it out.
