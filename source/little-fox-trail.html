@@ -494,6 +494,47 @@ img.bear,img.cheetah,img.deer,img.baby{width:1em;height:1em;vertical-align:-.14e
 .sethead{margin:10px 0 4px;color:var(--soft);text-align:center}
 /* ---------- Christmas (body.xmas from Dec 1 to Jan 6, or when a grown-up turns it on) ---------- */
 body:not(.xmas) .xonly{display:none!important}
+body:not(.ny) .nyonly{display:none!important}body:not(.winter) .wonly{display:none!important}
+/* Party Paws (New Year) */
+body.ny #home,body.ny #door{background:linear-gradient(#E6DBFF,#FFF0DA 60%,#FFFDF7)}
+body.ny .d-trail{background:#F0546C}body.ny .d-art{background:#17A398}body.ny .d-learn{background:#E8961A}body.ny .d-games{background:#3D74D8}
+#home .nyline{font:800 clamp(1.35rem,3.6vw,1.8rem) var(--display);margin:-12px 0 -4px;max-width:none;background:linear-gradient(90deg,#E83E8C,#7A5BD6,#2F86E0,#E8961A);-webkit-background-clip:text;background-clip:text;color:transparent}
+#home .nyline small{display:block;font:700 1rem var(--body);color:var(--soft);-webkit-text-fill-color:var(--soft)}
+.phat{position:absolute;left:50%;top:-34%;width:34%;height:52%;transform:translateX(-50%) rotate(-8deg);pointer-events:none;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cpath d='M30 8 L54 82 L6 82 Z' fill='%237A5BD6'/%3E%3Cpath d='M22 32 L38 32 L41 42 L19 42Z' fill='%23FFD23F'/%3E%3Cpath d='M15 56 L45 56 L48 66 L12 66Z' fill='%23FF5E8A'/%3E%3Crect x='3' y='78' width='54' height='9' rx='4.5' fill='%2341C7B9'/%3E%3Ccircle cx='30' cy='8' r='8' fill='%23FFD23F'/%3E%3C/svg%3E")}
+.bunting{position:relative;display:flex;justify-content:space-between;width:min(100%,560px);height:30px;margin:-10px 0 -12px;padding:0 6px}
+.bunting::before{content:'';position:absolute;left:0;right:0;top:-10px;height:20px;border-bottom:2px solid #7A5BD6;border-radius:0 0 50% 50%}
+.bunting i{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:22px solid var(--c);position:relative;animation:flag 2s ease-in-out infinite alternate;transform-origin:50% 0}
+.bunting i:nth-child(5n+1){--c:#FF5E8A}.bunting i:nth-child(5n+2){--c:#FFD23F;animation-delay:.3s}.bunting i:nth-child(5n+3){--c:#41C7B9;animation-delay:.6s}.bunting i:nth-child(5n+4){--c:#7A5BD6;animation-delay:.9s}.bunting i:nth-child(5n){--c:#4DA3FF;animation-delay:1.2s}
+.bunting i:nth-child(odd){top:4px}.bunting i:nth-child(even){top:9px}
+@keyframes flag{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}body.nosnow #confetti{display:none}
+#confetti i{position:absolute;top:-20px;width:8px;height:13px;border-radius:2px;background:var(--c);animation:confall linear infinite}
+@keyframes confall{to{transform:translate(50px,calc(100vh + 40px)) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){#confetti i{animation-duration:45s!important}}
+.d-fw{background:#2B2F6B}.d-cd{background:#E8961A}.d-bl{background:#F0546C}.d-yr{background:#17A398}
+.fwstage{background:linear-gradient(#0E1338,#27306B 70%,#3C3F7A)!important}.fwcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fwb i{display:block;width:26px;height:46px;border-radius:13px 13px 4px 4px;background:var(--c);box-shadow:0 0 14px var(--c);position:relative}
+.fwb i::after{content:'';position:absolute;left:50%;bottom:-10px;width:4px;height:12px;margin-left:-2px;background:#8C5A33;border-radius:2px}
+.cdstage{background:linear-gradient(#1B2050,#3A3F86)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px}
+.cdhint{font:800 clamp(1.6rem,4.5vw,2.2rem) var(--display);color:var(--ink)}
+.cdclock{font:clamp(44px,8vh,70px)/1 var(--emoji)}
+.cdgrid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:620px}
+.cdn{width:clamp(54px,12vw,76px);height:clamp(54px,12vw,76px);border-radius:50%;border:0;background:#FFD23F;color:#1F3044;font:800 clamp(1.5rem,4vw,2.1rem) var(--display);box-shadow:0 4px 0 #B8901A;cursor:pointer}
+.cdn.ok{background:#3DDC6B;box-shadow:0 4px 0 #23964A;opacity:.6}.cdn.hintq{animation:advpulse 1s infinite}
+.cdbig{font:800 clamp(90px,20vh,170px)/1 var(--display);color:#FFD23F;position:relative;z-index:1}
+.blstage{background:linear-gradient(#BFE6F2,#FFF1DC)!important}
+.balloon{position:absolute;bottom:-130px;width:clamp(64px,13vw,86px);height:clamp(80px,16vw,106px);border:0;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 30%),var(--c);
+  color:#fff;font:800 clamp(1.5rem,4.2vw,2.2rem) var(--display);text-shadow:0 2px 0 rgba(0,0,0,.25);cursor:pointer;animation:floatup linear forwards;touch-action:manipulation}
+.balloon::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:34px;background:#7A8594}
+.balloon.pop{animation:none;transform:scale(1.4);opacity:0;transition:.25s}
+@keyframes floatup{to{transform:translateY(calc(-1 * (clamp(240px,40vh,460px) + 180px)))}}
+.yrstage{display:flex;align-items:center;justify-content:center;padding:10px}
+.yrslots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}
+.yrslot{min-height:clamp(74px,14vh,120px);border:3px dashed var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+.yrslot.on{border-style:solid;border-color:var(--leaf);background:#E3F4DC}.yrslot .em{font:clamp(26px,6vw,40px)/1.1 var(--emoji)}.yrslot small{font:700 clamp(.6rem,1.8vw,.85rem)/1.1 var(--body)}
+.yrb{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:clamp(84px,20vw,120px);padding:8px}.yrb .em{font:32px/1.1 var(--emoji)}.yrb b{font:800 1rem var(--display)}.yrb.hintq{animation:advpulse 1s infinite}
+.yrbig{display:flex;flex-direction:column;align-items:center;gap:6px}.yrbig .em{font:90px/1.1 var(--emoji)}.yrbig b{font:800 clamp(1.8rem,5vw,2.6rem) var(--display)}
 body.xmas #home,body.xmas #door{background:linear-gradient(#BFD9F2,#E3EFFA 62%,#fff)}
 #home{position:relative;isolation:isolate;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;justify-content:safe center;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #home>*{flex-shrink:0}
@@ -778,12 +819,12 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
 
 <section class="screen" id="home">
   <button class="btn round" id="gear" aria-label="Settings for grown-ups">⚙️</button>
-  <div id="snow" class="xonly" aria-hidden="true"></div>
-  <div class="hero" aria-hidden="true"><span class="hw"><img class="cheetah" alt=""><i class="hat xonly"></i></span><span class="hw"><img class="baby" alt=""><i class="hat xonly"></i></span></div>
+  <div id="snow" class="xonly" aria-hidden="true"></div><div id="confetti" class="nyonly" aria-hidden="true"></div>
+  <div class="hero" aria-hidden="true"><span class="hw"><img class="cheetah" alt=""><i class="hat xonly"></i><i class="phat nyonly"></i></span><span class="hw"><img class="baby" alt=""><i class="hat xonly"></i><i class="phat nyonly"></i></span></div>
   <h1>Baby Cheetah</h1>
-  <p class="xonly xmasline">🎄 Merry Christmas! 🎄</p>
+  <p class="xonly xmasline">🎄 Merry Christmas! 🎄</p><p class="nyonly nyline">🎉 Party Paws <span class="nyyr">2027</span>! 🎉<small>Happy New Year!</small></p>
   <div class="rewards"><button class="rw" id="rwStars">⭐ <b id="homeStars">0</b></button><button class="rw" id="goBank">🐷 <b id="homeCash">$0</b></button><button class="rw" id="goBook">📒 Stickers</button><button class="rw xonly" id="goAdvent">🗓️ <b>Calendar</b></button></div>
-  <div class="lights xonly" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bunting nyonly" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lights xonly" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="doors">
     <button class="door d-trail" id="goMap"><span class="di">▶️</span><b>Trail</b><small id="mapSub">Play a game at every stop</small></button>
     <button class="door d-art" id="goStudio"><span class="di">🎨</span><b>Art</b><small>Draw and trace</small></button>
@@ -802,14 +843,18 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
     <button class="door d-school" id="goSchool"><span class="di">🏫</span><b>School Week</b><small>Shapes, sounds, animals</small></button>
   </div>
   <div class="doorgrid" id="doorGames">
+    <button class="door d-fw nyonly" id="goFireworks"><span class="di">🎆</span><b>Fireworks Show</b><small>Launch the right colors</small></button>
+    <button class="door d-cd nyonly" id="goCountdown"><span class="di">⏰</span><b>Countdown to Midnight</b><small>10, 9, 8… Happy New Year!</small></button>
+    <button class="door d-bl nyonly" id="goBalloons"><span class="di">🎈</span><b>Balloon Pop</b><small>Pop the ones that match</small></button>
+    <button class="door d-yr nyonly" id="goYear"><span class="di">🗓️</span><b>My New Year</b><small>The 12 months in order</small></button>
     <button class="door d-tree xonly" id="goTree"><span class="di">🎄</span><b>Decorate the Tree</b><small>Hang ornaments, light it up</small></button>
     <button class="door d-sleigh xonly" id="goSleigh"><span class="di">🛷</span><b>Sleigh Ride</b><small>Tilt to deliver presents</small></button>
     <button class="door d-elf xonly" id="goElf"><span class="di">🧝</span><b>Elf Workshop</b><small>Count, wrap and deliver</small></button>
-    <button class="door d-snow xonly" id="goSnow"><span class="di">⛄</span><b>Build a Snowman</b><small>Stack, count and dress him</small></button>
-    <button class="door d-shovel xonly" id="goShovel"><span class="di">🪏</span><b>Shovel the Patio</b><small>Clear the snow, find the toys</small></button>
-    <button class="door d-snowball xonly" id="goSnowball"><span class="di">❄️</span><b>Snowball Fun</b><small>Throw snowballs, count the hits</small></button>
-    <button class="door d-sled xonly" id="goSled"><span class="di">🏔️</span><b>Sledding Hill</b><small>Steer the sled, catch stars</small></button>
-    <button class="door d-cocoa xonly" id="goCocoa"><span class="di">☕</span><b>Hot Cocoa</b><small>Stir it, add marshmallows</small></button>
+    <button class="door d-snow wonly" id="goSnow"><span class="di">⛄</span><b>Build a Snowman</b><small>Stack, count and dress him</small></button>
+    <button class="door d-shovel wonly" id="goShovel"><span class="di">🪏</span><b>Shovel the Patio</b><small>Clear the snow, find the toys</small></button>
+    <button class="door d-snowball wonly" id="goSnowball"><span class="di">❄️</span><b>Snowball Fun</b><small>Throw snowballs, count the hits</small></button>
+    <button class="door d-sled wonly" id="goSled"><span class="di">🏔️</span><b>Sledding Hill</b><small>Steer the sled, catch stars</small></button>
+    <button class="door d-cocoa wonly" id="goCocoa"><span class="di">☕</span><b>Hot Cocoa</b><small>Stir it, add marshmallows</small></button>
     <button class="door d-nat" id="goNat"><span class="di">🚙</span><b>Safari Drive</b><small>Animals and plants</small></button>
     <button class="door d-sci" id="goSci"><span class="di">🔬</span><b>Science Lab</b><small>Do experiments</small></button>
     <button class="door d-soc" id="goSoc"><span class="di">🏘️</span><b>My Town</b><small>Build a town, help people</small></button>
@@ -2436,7 +2481,7 @@ LEARN.soc.topics.push(
    {q:'Which country is our neighbor to the north?',a:'Canada',c:['Canada','Mexico','Brazil'],f:'Canada is north of the United States.'},
    {q:'Match the country to its famous place.',match:[['🇫🇷','Eiffel Tower'],['🇨🇳','Great Wall'],['🇪🇬','Pyramids'],['🇺🇸','Statue of Liberty']],f:'These are famous places around the world.'}]});
 
-const learnLines=()=>['Try again!',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.filter(q=>q.sort).flatMap(q=>q.sort.items.map(i=>i[0].replace(/^\S+\s/,''))))),...schoolLines(),'Look at the map.','This is','Who am I?',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.flatMap(q=>[...(q.parts||[q.q]),...(q.fs||[q.f])]))),...natAll().flatMap(a=>[a.say,a.clue]),...safLines(),...labLines(),...townLines(),...xmasLines(),...hebEnLines()];
+const learnLines=()=>['Try again!',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.filter(q=>q.sort).flatMap(q=>q.sort.items.map(i=>i[0].replace(/^\S+\s/,''))))),...schoolLines(),'Look at the map.','This is','Who am I?',...Object.values(LEARN).flatMap(s=>s.topics.flatMap(t=>t.qs.flatMap(q=>[...(q.parts||[q.q]),...(q.fs||[q.f])]))),...natAll().flatMap(a=>[a.say,a.clue]),...safLines(),...labLines(),...townLines(),...xmasLines(),...nyLines(),...hebEnLines()];
 let learnPackLoaded=false;
 function loadLearnPack(){if(learnPackLoaded)return;learnPackLoaded=true;try{fetch('voice-learn.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(pack,j||{})}).catch(()=>{learnPackLoaded=false})}catch(e){}}
 let learnSub='sci';
@@ -2909,8 +2954,12 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
    in the Art Studio. Grown-ups can force it on or off and turn the snow off (Settings). The Christmas games sit in the Games door:
    Decorate the Tree (calm), Santa's Sleigh Ride (Safari Drive's tilt steering) and Elf Workshop (one step at a time),
    plus an advent calendar on the home screen (one door a day, Dec 1 to 25). */
-const xmasDate=(d=new Date())=>d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6);
-const isXmas=()=>S.xmas==='on'||(S.xmas!=='off'&&xmasDate());
+/* the season: Christmas in December, Party Paws (New Year) in January, winter games December to February */
+const seasonNow=()=>{const o=S.xmas||'auto';if(o==='xmas')return 'xmas';if(o==='ny')return 'ny';if(o==='off')return '';const m=new Date().getMonth();return m===11?'xmas':m===0?'ny':''};
+const isXmas=()=>seasonNow()==='xmas',isNY=()=>seasonNow()==='ny';
+const isWinter=()=>!!seasonNow()||(S.xmas!=='off'&&new Date().getMonth()===1);
+const NY_IDS=['goFireworks','goCountdown','goBalloons','goYear'],WINTER_IDS=['goSnow','goShovel','goSnowball','goSled','goCocoa'];
+const seasonOff=k=>(XMAS_IDS.includes(k)&&!WINTER_IDS.includes(k)&&!isXmas())||(NY_IDS.includes(k)&&!isNY())||(WINTER_IDS.includes(k)&&!isWinter());
 const XMAS_IDS=['goTree','goSleigh','goElf','goSnow','goShovel','goSnowball','goSled','goCocoa','goAdvent'];
 const XMAS_DRAW=['a Christmas tree','a present','a candy cane','a stocking','an ornament','a gingerbread man','a reindeer','a Santa hat','a wreath','a mitten','a sled','a snow globe',
   'a gingerbread house','Santa Claus','Christmas lights','holly','cookies and milk','a fireplace','a toy train','a bow','a bell','a snowman','a snowflake','a candle','a tree with presents','Santa’s sleigh'];
@@ -2926,11 +2975,13 @@ const advDue=()=>{for(let k=1;k<=advOpenTo();k++)if(!advHas(k))return true;retur
 const ADVENT=['a snowflake','a stocking','a snowman','a bell','cookies and milk','a reindeer','a bow','a mitten','a candle','a sled','a candy cane','holly','an ornament',
   'a Santa hat','a gingerbread man','Christmas lights','a snow globe','a wreath','a toy train','a present','a gingerbread house','a fireplace','Santa’s sleigh','Santa Claus','a tree with presents'];
 const advSay=n=>'It is '+n+'!';
-function applyXmas(){const on=isXmas(),b=document.body;b.classList.toggle('xmas',on);b.classList.toggle('nosnow',S.snow===false);
+function applyXmas(){const on=isXmas(),ny=isNY(),b=document.body;b.classList.toggle('xmas',on);b.classList.toggle('ny',ny);b.classList.toggle('winter',isWinter());b.classList.toggle('nosnow',S.snow===false);
+  document.querySelectorAll('.nyyr').forEach(e=>e.textContent=nyYear());$('#goYear').querySelector('b').textContent='My '+nyYear()+' Year';
+  const cf=$('#confetti');if(cf&&!cf.childElementCount)for(let k=0;k<34;k++){const f=el('i');f.style.setProperty('--c',pick(['#FF5E8A','#FFD23F','#41C7B9','#7A5BD6','#4DA3FF','#FF8A3D']));f.style.left=(Math.random()*100).toFixed(1)+'%';f.style.animationDuration=(7+Math.random()*7).toFixed(1)+'s';f.style.animationDelay=(-Math.random()*14).toFixed(1)+'s';f.style.opacity=(.6+Math.random()*.4).toFixed(2);if(Math.random()<.35){f.style.borderRadius='50%';f.style.height='8px'}cf.append(f)}
   const sn=$('#snow');if(sn&&!sn.childElementCount)for(let k=0;k<26;k++){const f=el('i','',pick(['❄','❅','❆','•']));
     f.style.left=(Math.random()*100).toFixed(1)+'%';f.style.animationDuration=(8+Math.random()*8).toFixed(1)+'s';f.style.animationDelay=(-Math.random()*16).toFixed(1)+'s';
     f.style.fontSize=(12+rnd(16))+'px';f.style.opacity=(.55+Math.random()*.45).toFixed(2);sn.append(f)}
-  $('#gamesSub').textContent=on?'🎄 Christmas games!':'Safari · Lab · Town';
+  $('#gamesSub').textContent=on?'🎄 Christmas games!':ny?'🎉 New Year party games!':'Safari · Lab · Town';
   const a=$('#goAdvent'),d=new Date();if(a){a.querySelector('b').textContent=d.getMonth()===11&&d.getDate()<=25?'Day '+d.getDate():'Calendar';a.classList.toggle('due',on&&advDue())}}
 const xmasLines=()=>[...snowLines(),'Merry Christmas!','Ho ho ho! Thank you!','Surprise!','Not yet! Open it on its day.','Open today’s door!',...ADVENT.map(advSay),
   'Let’s decorate the tree!','How many presents are under the tree?','Put the star on the top!','Now decorate it any way you like!','Your tree is full!','Your tree is beautiful!','Count again!',
@@ -2945,6 +2996,91 @@ const xmasLines=()=>[...snowLines(),'Merry Christmas!','Ho ho ho! Thank you!','S
   'How many arms does he need?','Put on his hat!','Hello! I am your snowman!',
   'Welcome to the elf workshop!','Pick the wrapping paper!','Add a bow!','The box is full!','Santa says thank you!','Take it to house number',
   ...ELF_TOYS.flatMap(([e,many])=>[...[2,3,4,5,6,7].map(n=>'Put '+n+' '+many+' in the box!'),'Oops! Find the '+many+'.'])];
+
+/* ---------- Party Paws: the New Year season ----------
+   In January the Christmas look is put away and the app throws a New Year party: party hats, confetti, bunting and
+   four party games in the Games door. The winter games (snowman, shovel, snowballs, sledding, cocoa) stay all winter. */
+const nyYear=()=>{const d=new Date();return d.getMonth()===11?d.getFullYear()+1:d.getFullYear()};
+const FW_COLORS=[['red','#FF4D5E'],['blue','#4DA3FF'],['green','#3DDC6B'],['gold','#FFD23F'],['purple','#B57BFF'],['pink','#FF7BC8']];
+function partyTune(){if(!S.sound)return;const N=[[60,.5],[64,.5],[67,.5],[72,1],[67,.5],[72,2]];let t=0;N.forEach(([m,d])=>{const f=440*Math.pow(2,(m-69)/12);tone(f,d*.28,'triangle',.07,t);tone(f*2,d*.14,'sine',.025,t);t+=d*.22});
+  for(let k=0;k<6;k++)tone(300+rnd(900),.06,'square',.012,t+k*.05)}
+const seasonTune=()=>isNY()?partyTune():jingle();
+/* a little fireworks engine on a canvas laid over a stage */
+function fwCanvas(stage){const cv=el('canvas','fwcv');stage.append(cv);const x=cv.getContext('2d');let P=[],raf=0,W=0,H=0;
+  const fit=()=>{const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};fit();
+  const tick=()=>{x.clearRect(0,0,W,H);P=P.filter(p=>p.life>0);for(const p of P){p.life--;if(p.rocket){p.y+=p.vy;if(p.y<=p.ty){p.life=0;burst(p.x,p.y,p.c);p.done&&p.done()}x.fillStyle='#fff';x.fillRect(p.x-2,p.y,4,10);continue}
+      p.vx*=.97;p.vy=p.vy*.97+.06;p.x+=p.vx;p.y+=p.vy;x.globalAlpha=Math.max(0,p.life/p.max);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();x.globalAlpha=1}
+    raf=P.length?requestAnimationFrame(tick):0};
+  const run=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  const burst=(bx,by,c)=>{const n=42;for(let k=0;k<n;k++){const a=k/n*Math.PI*2,s=2.2+Math.random()*2.6;P.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c,r:2+Math.random()*1.6,life:55+rnd(25),max:80})}
+    tone(180+rnd(80),.25,'sawtooth',.03);tone(1400+rnd(600),.12,'sine',.02,.05);run()};
+  const launch=(c,done,fx)=>{if(!W)fit();const lx=fx!=null?fx:W*(.15+Math.random()*.7);P.push({rocket:1,x:lx,y:H,vy:-Math.max(6,H/40),ty:H*(.18+Math.random()*.3),c,life:200,done});tone(300,.3,'sine',.03);run()};
+  addCleanup(()=>{cancelAnimationFrame(raf);raf=0;P=[]});return {launch,burst,fit,size:()=>[W,H]}}
+
+/* 1. Fireworks Show: launch the right number of the right color */
+function openFireworks(){const G=xFrame('🎆 Fireworks Show','fwstage','ny:fireworks',openFireworks),{stage,ctl,line,nope,steps,dot,numAsk,finish,alive}=G;
+  const FW=fwCanvas(stage),count=el('div','sbcount');stage.append(count);const cols=sample(FW_COLORS,3);
+  const rounds=[[[cols[0],3+rnd(3)]],[[cols[1],4+rnd(4)]],[[cols[2],2+rnd(3)],[cols[0],2+rnd(3)]]];steps(rounds.length);let ri=0;
+  const round=()=>{if(ri>=rounds.length)return finish('🎆','What a fireworks show!');const R=rounds[ri],need=R.map(r=>r[1]),got=R.map(()=>0);
+    const label=()=>R.map((r,i)=>got[i]+' / '+r[1]+' '+r[0][0]).join(' · ');count.textContent=label();
+    ctl.innerHTML='';const tray=el('div','tray');
+    shuffle([...R.map(r=>r[0]),...sample(FW_COLORS.filter(c=>!R.some(r=>r[0]===c)),5-R.length)]).forEach(c=>{const b=el('button','btn trayb fwb');b.style.setProperty('--c',c[1]);b.innerHTML='<i></i>';b.setAttribute('aria-label',c[0]+' firework');
+      b.onclick=()=>{const i=R.findIndex(r=>r[0]===c);if(i<0)return nope(b,'Oops! That is '+c[0]+'.');if(got[i]>=need[i])return nope(b,'That is enough '+c[0]+'!');
+        got[i]++;count.textContent=label();FW.launch(c[1]);say(String(got[i]));
+        if(got.every((g,k)=>g>=need[k])){tray.querySelectorAll('button').forEach(x=>x.disabled=true);dot(ri);
+          setTimeout(()=>{if(!alive())return;if(R.length>1){const t=need[0]+need[1];line('How many fireworks in all?');numAsk(t,()=>{ri++;round()})}else{sfx.good();ri++;round()}},1500)}};tray.append(b)});
+    ctl.append(tray);if(R.length>1){G.banT.textContent='Launch '+R[0][1]+' '+R[0][0][0]+' and '+R[1][1]+' '+R[1][0][0]+' fireworks!';G.talk('Launch '+R[0][1]+' '+R[0][0][0]+' fireworks!','And '+R[1][1]+' '+R[1][0][0]+' fireworks!')}else line('Launch '+R[0][1]+' '+R[0][0][0]+' fireworks!')};
+  round()}
+
+/* 2. Countdown to Midnight: tap the numbers counting down, then the clock strikes twelve */
+function openCountdown(){const G=xFrame('⏰ Countdown to Midnight','cdstage','ny:countdown',openCountdown),{stage,ctl,line,nope,steps,dot,alive,finish}=G;
+  const s2=10+rnd(6);const rounds=[{from:10,to:1,by:1},{from:s2,to:s2-9,by:1},{from:20,to:2,by:2}];steps(3);let ri=0;
+  const round=()=>{if(ri>=rounds.length){stage.innerHTML='';const FW=fwCanvas(stage);const big=el('div','cdbig','🕛');stage.append(big);
+      let k=3;const go=()=>{if(!alive())return;if(k>0){big.textContent=String(k);say(String(k));tone(440,.2);k--;setTimeout(go,900)}else{big.textContent='🎉';for(let j=0;j<6;j++)setTimeout(()=>alive()&&FW.launch(pick(FW_COLORS)[1]),j*250);setTimeout(()=>finish('🥳','Happy New Year!'),1900)}};
+      ctl.innerHTML='';line('Three, two, one...');setTimeout(go,1200);return}
+    const R=rounds[ri],nums=[];for(let v=R.from;v>=R.to;v-=R.by)nums.push(v);let k=0,miss=0;stage.innerHTML='';const clock=el('div','cdclock','🕚');stage.append(clock);
+    const grid=el('div','cdgrid');const btns={};shuffle([...nums]).forEach(v=>{const b=el('button','cdn',String(v));btns[v]=b;
+      b.onclick=()=>{if(v!==nums[k]){miss++;nope(b,'Find '+nums[k]+'!');if(miss>=2)btns[nums[k]].classList.add('hintq');return}
+        miss=0;b.classList.remove('hintq');b.classList.add('ok');b.disabled=true;tone(900-k*40,.12);say(String(v));k++;
+        if(k===nums.length){dot(ri);sfx.good();ri++;setTimeout(()=>alive()&&round(),1200)}};grid.append(b)});
+    stage.append(grid);ctl.innerHTML='';ctl.append(el('div','cdhint',nums.slice(0,3).join(', ')+' …'));
+    line(R.by===2?'Count down by twos! Start at 20.':'Count down! Start at '+R.from+'.')};
+  round()}
+
+/* 3. Balloon Pop: balloons float up; pop only the ones that match */
+const BL_COLORS=['#FF4D5E','#4DA3FF','#3DDC6B','#FFD23F','#B57BFF','#FF8A3D'];
+function openBalloons(){const G=xFrame('🎈 Balloon Pop','blstage','ny:balloons',openBalloons),{stage,ctl,line,nope,steps,dot,finish,alive}=G;
+  const L='ABCDEFGHIJKLMNOPRSTW'.split(''),tl=pick(L),tn=2+rnd(8);
+  const rounds=[{say:'Pop '+(5)+' balloons with the letter '+tl+'!',need:5,show:tl,ok:v=>v===tl,gen:()=>Math.random()<.45?tl:pick(L.filter(x=>x!==tl))},
+    {say:'Pop '+(6)+' balloons with the number '+tn+'!',need:6,show:String(tn),ok:v=>v===String(tn),gen:()=>String(Math.random()<.45?tn:pick([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==tn)))},
+    {say:'Pop 6 balloons with numbers bigger than 10!',need:6,show:'> 10',ok:v=>+v>10,gen:()=>String(Math.random()<.5?11+rnd(9):1+rnd(10))}];
+  steps(3);let ri=0,hits=0,timer=null;const count=el('div','sbcount');stage.append(count);const stop=()=>{clearInterval(timer);timer=null};addCleanup(stop);
+  const spawn=()=>{if(!alive())return;const R=rounds[ri];if(!R||hits>=R.need)return;const v=R.gen(),b=el('button','balloon',v);b.style.setProperty('--c',pick(BL_COLORS));b.style.left=(6+Math.random()*80)+'%';
+    const dur=5200+rnd(1800);b.style.animationDuration=dur+'ms';b.setAttribute('aria-label','balloon '+v);stage.append(b);setTimeout(()=>b.remove(),dur+50);
+    b.onclick=()=>{if(b.dataset.p)return;if(!R.ok(v)){nope(b,'Oops! That one says '+v+'.');return}b.dataset.p=1;b.classList.add('pop');tone(700+hits*60,.08,'square',.03);hits++;count.textContent='🎈 '+hits+' / '+R.need;say(String(hits));setTimeout(()=>b.remove(),260);
+      if(hits>=R.need){stop();dot(ri);ri++;sfx.good();setTimeout(()=>{if(!alive())return;stage.querySelectorAll('.balloon').forEach(x=>x.remove());round()},1200)}}};
+  const round=()=>{if(ri>=rounds.length)return finish('🎈','Pop pop hooray!');const R=rounds[ri];hits=0;count.textContent='🎈 0 / '+R.need;ctl.innerHTML='';ctl.append(el('div','sbwant','🎈 '+R.show));line(R.say);setTimeout(spawn,500);timer=setInterval(spawn,900)};
+  round()}
+
+/* 4. My Year: the twelve months in order, then what comes next */
+const MONTHS=[['January','⛄'],['February','❤️'],['March','🌱'],['April','🌧️'],['May','🌷'],['June','☀️'],['July','🎆'],['August','🏖️'],['September','🍎'],['October','🎃'],['November','🍂'],['December','❄️']];
+function openYear(){const G=xFrame('🗓️ My '+nyYear()+' Year','yrstage','ny:year',openYear),{stage,ctl,line,nope,steps,dot,alive,finish}=G;steps(3);
+  const order=(from,to,next)=>{const items=MONTHS.slice(from,to);let k=0,miss=0;stage.innerHTML='';const row=el('div','yrslots');items.forEach(()=>row.append(el('i','yrslot')));stage.append(row);
+    ctl.innerHTML='';const tray=el('div','tray yrtray');const bs=items.map((m,i)=>{const b=el('button','btn yrb');b.append(el('span','em',m[1]),el('b','',m[0]));
+      b.onclick=()=>{if(i!==k){miss++;nope(b,'Try again!');if(miss>=2)bs[k].classList.add('hintq');return}miss=0;b.classList.remove('hintq');b.disabled=true;b.classList.add('ok');const s=row.children[k];s.append(el('span','em',m[1]),el('small','',m[0]));s.classList.add('on');say(m[0]);tone(520+k*60,.1);
+        if(++k===items.length){sfx.good();setTimeout(()=>alive()&&next(),1100)}};return b});shuffle([...bs]).forEach(b=>tray.append(b));ctl.append(tray)};
+  const qs=()=>{stage.innerHTML='';const big=el('div','yrbig');stage.append(big);let q=0;const ask=()=>{if(q>=3){dot(2);return finish('🗓️','You know the whole year!')}
+      const i=rnd(11),m=MONTHS[i],n=MONTHS[i+1];big.innerHTML='';big.append(el('span','em',m[1]),el('b','',m[0]+' → ?'));line('What month comes after '+m[0]+'?');
+      ctl.innerHTML='';const tray=el('div','tray');shuffle([n,...sample(MONTHS.filter(x=>x!==n&&x!==m),2)]).forEach(o=>{const b=el('button','btn yrb');b.append(el('span','em',o[1]),el('b','',o[0]));
+        b.onclick=()=>{if(o!==n)return nope(b,'Try again!');tray.querySelectorAll('button').forEach(x=>x.disabled=true);sfx.good();say(n[0]);q++;setTimeout(()=>alive()&&ask(),1000)};tray.append(b)});ctl.append(tray)};ask()};
+  line('Put the months in order! Start with January.');order(0,6,()=>{dot(0);line('Now the rest of the year! Start with July.');order(6,12,()=>{dot(1);qs()})})}
+const nyLines=()=>{const y=nyYear();return['Party Paws '+y+'!','Happy New Year!','What a fireworks show!','How many fireworks in all?','Pop pop hooray!','Three, two, one...','You know the whole year!',
+  'Put the months in order! Start with January.','Now the rest of the year! Start with July.',...MONTHS.map(m=>m[0]),...MONTHS.slice(0,11).map(m=>'What month comes after '+m[0]+'?'),
+  ...FW_COLORS.flatMap(([c])=>[...[2,3,4,5,6,7].map(n=>'Launch '+n+' '+c+' fireworks!'),'Oops! That is '+c+'.','That is enough '+c+'!']),
+  ...FW_COLORS.flatMap(([c])=>[2,3,4].map(n=>'And '+n+' '+c+' fireworks!')),
+  'Count down by twos! Start at 20.',...[10,11,12,13,14,15].map(n=>'Count down! Start at '+n+'.'),...[...Array(21).keys()].map(n=>'Find '+n+'!'),
+  ...'ABCDEFGHIJKLMNOPRSTW'.split('').map(l=>'Pop 5 balloons with the letter '+l+'!'),...[2,3,4,5,6,7,8,9].map(n=>'Pop 6 balloons with the number '+n+'!'),'Pop 6 balloons with numbers bigger than 10!',
+  ...'ABCDEFGHIJKLMNOPRSTW'.split('').map(l=>'Oops! That one says '+l+'.'),...[...Array(20).keys()].map(n=>'Oops! That one says '+(n+1)+'.')]};
 
 /* ---------- the advent calendar ---------- */
 function advPic(name,cls){const t=TRACE.find(x=>x[0]===name);const s=el('span',cls||'advpic');s.innerHTML='<svg viewBox="0 0 100 100"><path d="'+(t?t[1]:'')+'"/></svg>';return s}
@@ -3127,7 +3263,7 @@ function xFrame(title,stageCls,starId,again){leaveGame();loadLearnPack();show('l
   const steps=n=>{dots.innerHTML='';for(let i=0;i<n;i++)dots.append(el('i'))},dot=k=>{if(dots.children[k])dots.children[k].className='on'};
   const numAsk=(n,ok)=>{ctl.innerHTML='';const r=el('div','tray');shuffle([n-1,n,n+1].filter(v=>v>0)).forEach(v=>{const b=el('button','btn trayb num',String(v));
     b.onclick=()=>{if(v!==n)return nope(b,'Count again!');r.querySelectorAll('button').forEach(x=>x.disabled=true);say(String(n));sfx.good();setTimeout(()=>alive()&&ok(),900)};r.append(b)});ctl.append(r)};
-  const finish=async(emoji,text)=>{if(!alive())return;const res=earnStar(starId);sfx.win();jingle();banT.textContent=text;
+  const finish=async(emoji,text)=>{if(!alive())return;const res=earnStar(starId);sfx.win();seasonTune();banT.textContent=text;
     const c=el('div','labwin');c.append(el('div','ce',emoji),el('b','',text));if(res)c.append(el('div','campstar','⭐ +1 star'));stage.append(c);
     ctl.innerHTML='';const ag=el('button','btn go','Play again ↻');ag.onclick=()=>{sfx.tap();again()};ctl.append(ag);$('#starCount7').textContent='⭐ '+avail();
     await talk(text);if(res&&alive())say('You earned a star!')};
@@ -3631,16 +3767,17 @@ function sleighQs(){const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),out=[],push=q
 $('#goNat').onclick=()=>{sfx.tap();openSafari()};
 $('#goTree').onclick=()=>{sfx.tap();openTree()};$('#goSleigh').onclick=()=>{sfx.tap();loadLearnPack();safDrive('sleigh')};$('#goElf').onclick=()=>{sfx.tap();openElf()};$('#goSnow').onclick=()=>{sfx.tap();openSnowman()};$('#goShovel').onclick=()=>{sfx.tap();openShovel()};$('#goSnowball').onclick=()=>{sfx.tap();openSnowball()};$('#goSled').onclick=()=>{sfx.tap();openSled()};$('#goCocoa').onclick=()=>{sfx.tap();openCocoa()};$('#goAdvent').onclick=()=>{sfx.tap();openAdvent()};
 $('#goSoc').onclick=()=>{sfx.tap();openTown()};
+$('#goFireworks').onclick=()=>{sfx.tap();openFireworks()};$('#goCountdown').onclick=()=>{sfx.tap();openCountdown()};$('#goBalloons').onclick=()=>{sfx.tap();openBalloons()};$('#goYear').onclick=()=>{sfx.tap();openYear()};
 
 function openHome(){try{stopMic()}catch(e){}leaveGame();show('home');applyXmas();applyHide();$('#homeStars').textContent=avail();$('#homeCash').textContent=usd(S.cash-S.paidOut);const c=nextLevel();$('#mapSub').textContent=c===0?'Start the trail':c>=MAIN?'Play again':(c%PER===0?'Start the '+TRAILS[trailOf(c)].name:'Keep going · '+TRAILS[trailOf(c)].name.replace(' Trail','')+' stop '+(c%PER+1))}
-function drawSettings(){$('#setXmas').textContent='Christmas look: '+({on:'On',off:'Off'}[S.xmas]||'Automatic (Dec 1 to Jan 6)');$('#setSnow').textContent='Falling snow: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
+function drawSettings(){$('#setXmas').textContent='Holiday look: '+({xmas:'Christmas',ny:'Party Paws (New Year)',off:'Off'}[S.xmas]||'Automatic (Christmas in Dec, New Year in Jan)');$('#setSnow').textContent='Falling snow and confetti: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
   $('#setExport').hidden=!(window.claude&&window.claude.use);
   {const y=$('#setSync');y.hidden=!SYNC_URL;y.textContent=familyCode?'Saving to the family server: on':'Save on every device: off'}
   drawHide();$('#setRate').textContent='Trade rate: '+S.rate+(S.rate===1?' star':' stars')+' = $1';$('#setCap').textContent=S.replayCap?'Replay stars: up to '+S.replayCap+' a day':'Replay stars: off';
   const o=S.cash-S.paidOut,p=$('#setPay');delete p.dataset.arm;p.textContent=o>0?'Owed: '+usd(o)+' · tap when paid':'Nothing owed right now'}
 $('#setTilt').onclick=()=>{try{localStorage.removeItem(KEY+'-tilt')}catch(e){}for(const k in safCalMem)delete safCalMem[k];toast('Next drive will ask him to lean left again.')};
 $('#setRate').onclick=()=>{const o=[1,2,5,10,20];S.rate=o[(o.indexOf(S.rate)+1)%o.length];save();drawSettings()};
-$('#setXmas').onclick=()=>{const o=['auto','on','off'];S.xmas=o[(o.indexOf(S.xmas||'auto')+1)%3];save();applyXmas();drawSettings()};
+$('#setXmas').onclick=()=>{const o=['auto','xmas','ny','off'];const c=S.xmas==='on'?'auto':(S.xmas||'auto');S.xmas=o[(o.indexOf(c)+1)%4];save();applyXmas();drawSettings()};
 $('#setSnow').onclick=()=>{S.snow=S.snow===false;save();applyXmas();drawSettings()};
 $('#setCap').onclick=()=>{const o=[0,3,5,10];S.replayCap=o[(o.indexOf(S.replayCap)+1)%o.length];save();drawSettings()};
 $('#setPay').onclick=e=>{const o=S.cash-S.paidOut;if(o<=0)return;if(!e.target.dataset.arm){e.target.dataset.arm=1;e.target.textContent='Tap again: I paid '+usd(o);return}S.paidOut=S.cash;save();drawSettings();toast('Marked as paid')};
@@ -3706,10 +3843,10 @@ $('#goPics').onclick=()=>{leaveGame();openPics()};$('#picsBack').onclick=openStu
 /* ---------- Home doors ----------
    The home screen has four big doors (Trail, Art, Learn, Games); Learn and Games each open a screen with three games.
    Fewer choices at a time is easier for him. Grown-ups can hide any door or game in Settings (S.hide). */
-const DOORS=[['goMap','▶️ Trail'],['goStudio','🎨 Art'],['goLearn','📚 Learn'],['goGames','🎮 Games'],['goAbc','🔤 ABC'],['goMath','🔢 Math'],['goUsa','🗺️ USA Map'],['goSchool','🏫 School Week'],['goNat','🚙 Safari'],['goSci','🔬 Lab'],['goSoc','🏘️ Town'],['goTree','🎄 Tree'],['goSleigh','🛷 Sleigh'],['goElf','🧝 Elf'],['goSnow','⛄ Snowman'],['goShovel','🪏 Shovel'],['goSnowball','❄️ Snowballs'],['goSled','🏔️ Sledding'],['goCocoa','☕ Cocoa'],['goAdvent','🗓️ Calendar']];
+const DOORS=[['goMap','▶️ Trail'],['goStudio','🎨 Art'],['goLearn','📚 Learn'],['goGames','🎮 Games'],['goAbc','🔤 ABC'],['goMath','🔢 Math'],['goUsa','🗺️ USA Map'],['goSchool','🏫 School Week'],['goNat','🚙 Safari'],['goSci','🔬 Lab'],['goSoc','🏘️ Town'],['goTree','🎄 Tree'],['goSleigh','🛷 Sleigh'],['goElf','🧝 Elf'],['goSnow','⛄ Snowman'],['goShovel','🪏 Shovel'],['goSnowball','❄️ Snowballs'],['goSled','🏔️ Sledding'],['goCocoa','☕ Cocoa'],['goAdvent','🗓️ Calendar'],['goFireworks','🎆 Fireworks'],['goCountdown','⏰ Countdown'],['goBalloons','🎈 Balloons'],['goYear','🗓️ My Year']];
 function applyHide(){const h=S.hide||[];DOORS.forEach(([id])=>{const b=document.getElementById(id);if(b)b.hidden=h.includes(id)});
   /* a Learn or Games door with nothing left inside is hidden too */
-  for(const [door,kids] of [['goLearn',['goAbc','goMath','goUsa','goSchool']],['goGames',['goNat','goSci','goSoc','goTree','goSleigh','goElf','goSnow','goShovel','goSnowball','goSled','goCocoa']]])if(kids.every(k=>h.includes(k)||(XMAS_IDS.includes(k)&&!isXmas())))$('#'+door).hidden=true}
+  for(const [door,kids] of [['goLearn',['goAbc','goMath','goUsa','goSchool']],['goGames',['goNat','goSci','goSoc','goTree','goSleigh','goElf','goSnow','goShovel','goSnowball','goSled','goCocoa','goFireworks','goCountdown','goBalloons','goYear']]])if(kids.every(k=>h.includes(k)||seasonOff(k)))$('#'+door).hidden=true}
 function drawHide(){const box=$('#setHide');box.innerHTML='';const h=S.hide||[];
   DOORS.forEach(([id,name])=>{const b=el('button','btn'+(h.includes(id)?' off':''),name);b.onclick=()=>{S.hide=h.includes(id)?h.filter(x=>x!==id):[...h,id];
     if(['goMap','goStudio','goLearn','goGames'].every(k=>S.hide.includes(k)))S.hide=S.hide.filter(x=>x!=='goMap');save();drawHide()};box.append(b)})}
