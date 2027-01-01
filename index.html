@@ -2972,8 +2972,8 @@ function safDrive(id){leaveGame();const me=gen,alive=()=>me===gen&&!$('#safari')
    in the Art Studio. Grown-ups can force it on or off and turn the snow off (Settings). The Christmas games sit in the Games door:
    Decorate the Tree (calm), Santa's Sleigh Ride (Safari Drive's tilt steering) and Elf Workshop (one step at a time),
    plus an advent calendar on the home screen (one door a day, Dec 1 to 25). */
-/* the season: Christmas in December, Party Paws (New Year) in January, winter games December to February */
-const seasonNow=()=>{const o=S.xmas||'auto';if(o==='xmas')return 'xmas';if(o==='ny')return 'ny';if(o==='off')return '';const m=new Date().getMonth();return m===11?'xmas':m===0?'ny':''};
+/* the season: Christmas Dec 1 to 25, Party Paws (New Year) Dec 26 to Jan 31, winter games December to February */
+const seasonNow=()=>{const o=S.xmas||'auto';if(o==='xmas')return 'xmas';if(o==='ny')return 'ny';if(o==='off')return '';const d=new Date(),m=d.getMonth();return m===11&&d.getDate()<=25?'xmas':(m===11||m===0)?'ny':''};
 const isXmas=()=>seasonNow()==='xmas',isNY=()=>seasonNow()==='ny';
 const isWinter=()=>!!seasonNow()||(S.xmas!=='off'&&new Date().getMonth()===1);
 const NY_IDS=['goFireworks','goCountdown','goBalloons','goYear'],WINTER_IDS=['goSnow','goShovel','goSnowball','goSled','goCocoa'];
@@ -3788,7 +3788,7 @@ $('#goSoc').onclick=()=>{sfx.tap();openTown()};
 $('#goFireworks').onclick=()=>{sfx.tap();openFireworks()};$('#goCountdown').onclick=()=>{sfx.tap();openCountdown()};$('#goBalloons').onclick=()=>{sfx.tap();openBalloons()};$('#goYear').onclick=()=>{sfx.tap();openYear()};
 
 function openHome(){try{stopMic()}catch(e){}leaveGame();show('home');applyXmas();applyHide();$('#homeStars').textContent=avail();$('#homeCash').textContent=usd(S.cash-S.paidOut);const c=nextLevel();$('#mapSub').textContent=c===0?'Start the trail':c>=MAIN?'Play again':(c%PER===0?'Start the '+TRAILS[trailOf(c)].name:'Keep going · '+TRAILS[trailOf(c)].name.replace(' Trail','')+' stop '+(c%PER+1))}
-function drawSettings(){{const b=$('#setVer');b.hidden=!window.CBT_VERSION;if(window.CBT_VERSION)b.textContent='Version '+window.CBT_VERSION.slice(0,7)+' · tap to check for updates'}$('#setXmas').textContent='Holiday look: '+({xmas:'Christmas',ny:'Party Paws (New Year)',off:'Off'}[S.xmas]||'Automatic (Christmas in Dec, New Year in Jan)');$('#setSnow').textContent='Falling snow and confetti: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
+function drawSettings(){{const b=$('#setVer');b.hidden=!window.CBT_VERSION;if(window.CBT_VERSION)b.textContent='Version '+window.CBT_VERSION.slice(0,7)+' · tap to check for updates'}$('#setXmas').textContent='Holiday look: '+({xmas:'Christmas',ny:'Party Paws (New Year)',off:'Off'}[S.xmas]||'Automatic (Christmas to Dec 25, then New Year)');$('#setSnow').textContent='Falling snow and confetti: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
   $('#setExport').hidden=!(window.claude&&window.claude.use);
   {const y=$('#setSync');y.hidden=!SYNC_URL;y.textContent=familyCode?'Saving to the family server: on':'Save on every device: off'}
   drawHide();$('#setRate').textContent='Trade rate: '+S.rate+(S.rate===1?' star':' stars')+' = $1';$('#setCap').textContent=S.replayCap?'Replay stars: up to '+S.replayCap+' a day':'Replay stars: off';
@@ -4094,7 +4094,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='8f1eef08c5',last=0,busy=false;window.CBT_VERSION=MINE;
+  var MINE='7ddf42e4ea',last=0,busy=false;window.CBT_VERSION=MINE;
   /* download the whole new page first (no time limit), save it where the offline copy lives, then reload */
   function install(v,manual){if(busy)return;busy=true;var n=0;try{n=+sessionStorage.getItem('cbt-tries-'+v)||0}catch(e){}
     if(n>=3&&!manual){busy=false;return}try{sessionStorage.setItem('cbt-tries-'+v,n+1)}catch(e){}
