@@ -952,6 +952,7 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
   <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
   <p class="sethead">Grown-ups: tap a game to hide it (fewer choices on busy days)</p><div class="sethide" id="setHide"></div>
   <button class="btn setrow" id="setXmas"></button>
+  <button class="btn setrow" id="setVer" hidden></button>
   <button class="btn setrow" id="setSnow"></button>
   <button class="btn setrow" id="setTilt">Safari Drive: re-learn which way is left</button>
   <button class="btn setrow" id="setRate"></button>
@@ -3770,7 +3771,7 @@ $('#goSoc').onclick=()=>{sfx.tap();openTown()};
 $('#goFireworks').onclick=()=>{sfx.tap();openFireworks()};$('#goCountdown').onclick=()=>{sfx.tap();openCountdown()};$('#goBalloons').onclick=()=>{sfx.tap();openBalloons()};$('#goYear').onclick=()=>{sfx.tap();openYear()};
 
 function openHome(){try{stopMic()}catch(e){}leaveGame();show('home');applyXmas();applyHide();$('#homeStars').textContent=avail();$('#homeCash').textContent=usd(S.cash-S.paidOut);const c=nextLevel();$('#mapSub').textContent=c===0?'Start the trail':c>=MAIN?'Play again':(c%PER===0?'Start the '+TRAILS[trailOf(c)].name:'Keep going · '+TRAILS[trailOf(c)].name.replace(' Trail','')+' stop '+(c%PER+1))}
-function drawSettings(){$('#setXmas').textContent='Holiday look: '+({xmas:'Christmas',ny:'Party Paws (New Year)',off:'Off'}[S.xmas]||'Automatic (Christmas in Dec, New Year in Jan)');$('#setSnow').textContent='Falling snow and confetti: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
+function drawSettings(){{const b=$('#setVer');b.hidden=!window.CBT_VERSION;if(window.CBT_VERSION)b.textContent='Version '+window.CBT_VERSION.slice(0,7)+' · tap to check for updates'}$('#setXmas').textContent='Holiday look: '+({xmas:'Christmas',ny:'Party Paws (New Year)',off:'Off'}[S.xmas]||'Automatic (Christmas in Dec, New Year in Jan)');$('#setSnow').textContent='Falling snow and confetti: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
   $('#setExport').hidden=!(window.claude&&window.claude.use);
   {const y=$('#setSync');y.hidden=!SYNC_URL;y.textContent=familyCode?'Saving to the family server: on':'Save on every device: off'}
   drawHide();$('#setRate').textContent='Trade rate: '+S.rate+(S.rate===1?' star':' stars')+' = $1';$('#setCap').textContent=S.replayCap?'Replay stars: up to '+S.replayCap+' a day':'Replay stars: off';
@@ -3778,6 +3779,7 @@ function drawSettings(){$('#setXmas').textContent='Holiday look: '+({xmas:'Chris
 $('#setTilt').onclick=()=>{try{localStorage.removeItem(KEY+'-tilt')}catch(e){}for(const k in safCalMem)delete safCalMem[k];toast('Next drive will ask him to lean left again.')};
 $('#setRate').onclick=()=>{const o=[1,2,5,10,20];S.rate=o[(o.indexOf(S.rate)+1)%o.length];save();drawSettings()};
 $('#setXmas').onclick=()=>{const o=['auto','xmas','ny','off'];const c=S.xmas==='on'?'auto':(S.xmas||'auto');S.xmas=o[(o.indexOf(c)+1)%4];save();applyXmas();drawSettings()};
+$('#setVer').onclick=()=>{if(window.cbtCheck)window.cbtCheck()};
 $('#setSnow').onclick=()=>{S.snow=S.snow===false;save();applyXmas();drawSettings()};
 $('#setCap').onclick=()=>{const o=[0,3,5,10];S.replayCap=o[(o.indexOf(S.replayCap)+1)%o.length];save();drawSettings()};
 $('#setPay').onclick=e=>{const o=S.cash-S.paidOut;if(o<=0)return;if(!e.target.dataset.arm){e.target.dataset.arm=1;e.target.textContent='Tap again: I paid '+usd(o);return}S.paidOut=S.cash;save();drawSettings();toast('Marked as paid')};

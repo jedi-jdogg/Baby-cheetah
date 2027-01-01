@@ -11,7 +11,7 @@ self.addEventListener('fetch',e=>{
   if(u.pathname.endsWith('version.json'))return;               /* the update check always goes to the internet */
   if(u.origin===location.origin){
     const fresh=fetch(u.href,{cache:'no-cache'}).then(res=>keep(req,res));
-    const slow=new Promise((_,no)=>setTimeout(no,4000));
+    const slow=new Promise((_,no)=>setTimeout(no,req.mode==='navigate'?15000:4000));  /* the game page itself: wait longer, so a slow connection still gets the newest version */
     e.respondWith(Promise.race([fresh,slow]).catch(()=>saved(req).then(m=>m||fresh)));
   }else if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){
     e.respondWith(caches.match(req).then(m=>m||fetch(req).then(res=>keep(req,res))));

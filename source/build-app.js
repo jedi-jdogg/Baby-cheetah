@@ -25,22 +25,30 @@ const updater = `
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='${version}',last=0;
-  function check(){
-    if(Date.now()-last<60000)return;last=Date.now();
-    fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      var v=j&&j.version,tried='';
-      try{tried=sessionStorage.getItem('cbt-tried')||''}catch(e){}
-      if(!v||v===MINE||tried===v)return;
+  var MINE='${version}',last=0,busy=false;window.CBT_VERSION=MINE;
+  /* download the whole new page first (no time limit), save it where the offline copy lives, then reload */
+  function install(v,manual){if(busy)return;busy=true;var n=0;try{n=+sessionStorage.getItem('cbt-tries-'+v)||0}catch(e){}
+    if(n>=3&&!manual){busy=false;return}try{sessionStorage.setItem('cbt-tries-'+v,n+1)}catch(e){}
+    var t=document.createElement('div');t.textContent='✨ New version! Updating…';t.style.cssText='position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:99999;background:#1F3044;color:#fff;padding:10px 18px;border-radius:999px;font:700 16px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)';document.body.appendChild(t);
+    var home=new URL('./',location.href).href;
+    fetch(home+'?v='+v,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(txt){
+      if(txt.indexOf("MINE='"+v+"'")<0)throw 0;
+      var put=window.caches?caches.open('cbt-cache-v1').then(function(c){var h={headers:{'content-type':'text/html; charset=utf-8'}};return Promise.all([c.put(home,new Response(txt,h)),c.put(home+'index.html',new Response(txt,h))])}).catch(function(){}):Promise.resolve();
+      return put.then(function(){location.replace(home+'?v='+v)})
+    }).catch(function(){t.remove();busy=false;if(manual)alert('Could not download the update right now. Check the internet and try again.')})}
+  function check(manual){
+    if(!manual&&Date.now()-last<60000)return;last=Date.now();
+    return fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      var v=j&&j.version;if(!v||v===MINE){if(manual)alert('Baby Cheetah is up to date ('+MINE.slice(0,7)+').');return}
       (function go(){ /* only swap versions on the home screen, never in the middle of a game */
-        if(document.getElementById('home').hidden){setTimeout(go,3000);return}
-        try{sessionStorage.setItem('cbt-tried',v)}catch(e){}
-        location.reload();
-      })();
-    }).catch(function(){});
+        if(!manual&&document.getElementById('home').hidden){setTimeout(go,3000);return}
+        install(v,manual)})();
+    }).catch(function(){if(manual)alert('Could not reach the internet to check.')});
   }
+  window.cbtCheck=function(){last=0;check(true)};
   check();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+  window.addEventListener('pageshow',function(e){if(e.persisted){last=0;check()}});
 })();
 </script>`;
 
@@ -91,7 +99,7 @@ self.addEventListener('fetch',e=>{
   if(u.pathname.endsWith('version.json'))return;               /* the update check always goes to the internet */
   if(u.origin===location.origin){
     const fresh=fetch(u.href,{cache:'no-cache'}).then(res=>keep(req,res));
-    const slow=new Promise((_,no)=>setTimeout(no,4000));
+    const slow=new Promise((_,no)=>setTimeout(no,req.mode==='navigate'?15000:4000));  /* the game page itself: wait longer, so a slow connection still gets the newest version */
     e.respondWith(Promise.race([fresh,slow]).catch(()=>saved(req).then(m=>m||fresh)));
   }else if(/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname)){
     e.respondWith(caches.match(req).then(m=>m||fetch(req).then(res=>keep(req,res))));

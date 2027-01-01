@@ -969,6 +969,7 @@ body.xmas #trail::after{content:'';position:absolute;inset:0;pointer-events:none
   <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
   <p class="sethead">Grown-ups: tap a game to hide it (fewer choices on busy days)</p><div class="sethide" id="setHide"></div>
   <button class="btn setrow" id="setXmas"></button>
+  <button class="btn setrow" id="setVer" hidden></button>
   <button class="btn setrow" id="setSnow"></button>
   <button class="btn setrow" id="setTilt">Safari Drive: re-learn which way is left</button>
   <button class="btn setrow" id="setRate"></button>
@@ -3787,7 +3788,7 @@ $('#goSoc').onclick=()=>{sfx.tap();openTown()};
 $('#goFireworks').onclick=()=>{sfx.tap();openFireworks()};$('#goCountdown').onclick=()=>{sfx.tap();openCountdown()};$('#goBalloons').onclick=()=>{sfx.tap();openBalloons()};$('#goYear').onclick=()=>{sfx.tap();openYear()};
 
 function openHome(){try{stopMic()}catch(e){}leaveGame();show('home');applyXmas();applyHide();$('#homeStars').textContent=avail();$('#homeCash').textContent=usd(S.cash-S.paidOut);const c=nextLevel();$('#mapSub').textContent=c===0?'Start the trail':c>=MAIN?'Play again':(c%PER===0?'Start the '+TRAILS[trailOf(c)].name:'Keep going · '+TRAILS[trailOf(c)].name.replace(' Trail','')+' stop '+(c%PER+1))}
-function drawSettings(){$('#setXmas').textContent='Holiday look: '+({xmas:'Christmas',ny:'Party Paws (New Year)',off:'Off'}[S.xmas]||'Automatic (Christmas in Dec, New Year in Jan)');$('#setSnow').textContent='Falling snow and confetti: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
+function drawSettings(){{const b=$('#setVer');b.hidden=!window.CBT_VERSION;if(window.CBT_VERSION)b.textContent='Version '+window.CBT_VERSION.slice(0,7)+' · tap to check for updates'}$('#setXmas').textContent='Holiday look: '+({xmas:'Christmas',ny:'Party Paws (New Year)',off:'Off'}[S.xmas]||'Automatic (Christmas in Dec, New Year in Jan)');$('#setSnow').textContent='Falling snow and confetti: '+(S.snow===false?'Off':'On');$('#setSound').textContent='Sounds: '+(S.sound?'On':'Off');$('#setVoice').textContent='Read aloud: '+(S.voice?'On':'Off');{const v=bestVoice();$('#setWho').textContent='Voice: '+(v?v.name.replace(/\s*\(.*/,''):'device default')+(voices().length>1?' · tap to change':'')}if(TTS)$('#setWho').textContent='Voice: '+(S.cv||'rounded')+' (natural) · tap to change';$('#setOpen').textContent='All stops open: '+(S.open?'Yes':'No');$('#setReset').textContent='Start the trail over';
   $('#setExport').hidden=!(window.claude&&window.claude.use);
   {const y=$('#setSync');y.hidden=!SYNC_URL;y.textContent=familyCode?'Saving to the family server: on':'Save on every device: off'}
   drawHide();$('#setRate').textContent='Trade rate: '+S.rate+(S.rate===1?' star':' stars')+' = $1';$('#setCap').textContent=S.replayCap?'Replay stars: up to '+S.replayCap+' a day':'Replay stars: off';
@@ -3795,6 +3796,7 @@ function drawSettings(){$('#setXmas').textContent='Holiday look: '+({xmas:'Chris
 $('#setTilt').onclick=()=>{try{localStorage.removeItem(KEY+'-tilt')}catch(e){}for(const k in safCalMem)delete safCalMem[k];toast('Next drive will ask him to lean left again.')};
 $('#setRate').onclick=()=>{const o=[1,2,5,10,20];S.rate=o[(o.indexOf(S.rate)+1)%o.length];save();drawSettings()};
 $('#setXmas').onclick=()=>{const o=['auto','xmas','ny','off'];const c=S.xmas==='on'?'auto':(S.xmas||'auto');S.xmas=o[(o.indexOf(c)+1)%4];save();applyXmas();drawSettings()};
+$('#setVer').onclick=()=>{if(window.cbtCheck)window.cbtCheck()};
 $('#setSnow').onclick=()=>{S.snow=S.snow===false;save();applyXmas();drawSettings()};
 $('#setCap').onclick=()=>{const o=[0,3,5,10];S.replayCap=o[(o.indexOf(S.replayCap)+1)%o.length];save();drawSettings()};
 $('#setPay').onclick=e=>{const o=S.cash-S.paidOut;if(o<=0)return;if(!e.target.dataset.arm){e.target.dataset.arm=1;e.target.textContent='Tap again: I paid '+usd(o);return}S.paidOut=S.cash;save();drawSettings();toast('Marked as paid')};
@@ -4092,22 +4094,30 @@ if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='cff86cae01',last=0;
-  function check(){
-    if(Date.now()-last<60000)return;last=Date.now();
-    fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      var v=j&&j.version,tried='';
-      try{tried=sessionStorage.getItem('cbt-tried')||''}catch(e){}
-      if(!v||v===MINE||tried===v)return;
+  var MINE='8f1eef08c5',last=0,busy=false;window.CBT_VERSION=MINE;
+  /* download the whole new page first (no time limit), save it where the offline copy lives, then reload */
+  function install(v,manual){if(busy)return;busy=true;var n=0;try{n=+sessionStorage.getItem('cbt-tries-'+v)||0}catch(e){}
+    if(n>=3&&!manual){busy=false;return}try{sessionStorage.setItem('cbt-tries-'+v,n+1)}catch(e){}
+    var t=document.createElement('div');t.textContent='✨ New version! Updating…';t.style.cssText='position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:99999;background:#1F3044;color:#fff;padding:10px 18px;border-radius:999px;font:700 16px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)';document.body.appendChild(t);
+    var home=new URL('./',location.href).href;
+    fetch(home+'?v='+v,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(txt){
+      if(txt.indexOf("MINE='"+v+"'")<0)throw 0;
+      var put=window.caches?caches.open('cbt-cache-v1').then(function(c){var h={headers:{'content-type':'text/html; charset=utf-8'}};return Promise.all([c.put(home,new Response(txt,h)),c.put(home+'index.html',new Response(txt,h))])}).catch(function(){}):Promise.resolve();
+      return put.then(function(){location.replace(home+'?v='+v)})
+    }).catch(function(){t.remove();busy=false;if(manual)alert('Could not download the update right now. Check the internet and try again.')})}
+  function check(manual){
+    if(!manual&&Date.now()-last<60000)return;last=Date.now();
+    return fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      var v=j&&j.version;if(!v||v===MINE){if(manual)alert('Baby Cheetah is up to date ('+MINE.slice(0,7)+').');return}
       (function go(){ /* only swap versions on the home screen, never in the middle of a game */
-        if(document.getElementById('home').hidden){setTimeout(go,3000);return}
-        try{sessionStorage.setItem('cbt-tried',v)}catch(e){}
-        location.reload();
-      })();
-    }).catch(function(){});
+        if(!manual&&document.getElementById('home').hidden){setTimeout(go,3000);return}
+        install(v,manual)})();
+    }).catch(function(){if(manual)alert('Could not reach the internet to check.')});
   }
+  window.cbtCheck=function(){last=0;check(true)};
   check();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+  window.addEventListener('pageshow',function(e){if(e.persisted){last=0;check()}});
 })();
 </script>
 </body>
